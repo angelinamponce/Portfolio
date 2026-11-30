@@ -352,16 +352,33 @@ const DOVE_ASCII = {
   // in to where the front wing meets the belly (x 0.40 at y 0.665); each row of wing folds toward its own root.
   WING_BOTTOM: 0.665,
   rootX: y => y < 0.55 ? 0.56 : 0.56 - (y - 0.55) / (0.665 - 0.55) * 0.16,
+  // the hero dove (and the intro's, which lands on it) is sampled finer than the footer's: twice the columns and rows,
+  // characters half the size, the same artwork size
+  HERO_COLS: 112,
+  // the olive branch, for colour: the source image's ink flood-filled from a point on each leaf and on each part of the
+  // stem (shares of the image's width / height), kept out of the head by a box over the beak's base and a disc over
+  // its tip (radius as a share of the width), where the stem enters the beak
+  LEAF: { seeds: [[0.875, 0.389], [0.807, 0.568], [0.762, 0.538], [0.7988, 0.4581]], INK: 0.37,
+          box: [0.7826, 0.4948], disc: [0.7914, 0.4843, 0.0101] },
+  // the hover easter egg: a sombrero vueltiao, drawn onto its own ink map at the dove's head and sampled into
+  // characters exactly like the dove. As shares of the image's width (x, widths) and height (y, heights): the brim's
+  // centre (its y is snapped to a row boundary so the bands line up with the character rows), its tilt (clockwise,
+  // following the head's slope down to the beak), brim and crown sizes. The straw weave alternates dense and lighter
+  // rows (LIGHT ink: a gentle texture, so the colours stay strong); the colours are the Colombian flag's bands across the hat's height (FLAG: the
+  // yellow top half, then blue, then red on the brim). The brim stops short of the olive branch.
+  HAT: { x: 0.6946, y: 0.4, tilt: 6, brimW: 0.1964, brimH: 0.0667, crownW: 0.125, crownH: 0.12, LIGHT: 0.7, FLAG: [0.5, 0.75] },
 };
 const doveSamples = {};
-function sampleDove(src) {
-  if (doveSamples[src]) return doveSamples[src];
-  return doveSamples[src] = new Promise((resolve, reject) => {
-    const A = DOVE_ASCII, COLS = A.COLS, img = new Image();
+function sampleDove(src, COLS = DOVE_ASCII.COLS) {
+  const key = src + '|' + COLS;
+  if (doveSamples[key]) return doveSamples[key];
+  return doveSamples[key] = new Promise((resolve, reject) => {
+    const A = DOVE_ASCII, img = new Image();
     img.onerror = reject;
     img.onload = () => {
-      const ROWS = Math.round(COLS * (img.naturalHeight / img.naturalWidth) * A.CHAR_ASPECT);
-      const OW = COLS * 10, OH = Math.round(OW * img.naturalHeight / img.naturalWidth);
+      const aspect = img.naturalHeight / img.naturalWidth;
+      const ROWS = Math.round(COLS * aspect * A.CHAR_ASPECT);
+      const OW = COLS * 10, OH = Math.round(OW * aspect);
       const off = document.createElement('canvas'); off.width = OW; off.height = OH;
       const o = off.getContext('2d'); o.fillStyle = '#fff'; o.fillRect(0, 0, OW, OH); o.drawImage(img, 0, 0, OW, OH);
       const px = o.getImageData(0, 0, OW, OH).data, base = new Float32Array(OW * OH);
@@ -379,26 +396,82 @@ function sampleDove(src) {
         return m;
       };
       const cw = OW / COLS, ch = OH / ROWS;
-      const eyeR = Math.floor(A.EYE[1] * ROWS), eyeC = Math.round(A.EYE[0] * COLS);   // the eye pocket: two cells
-      const isEye = (r, c) => r === eyeR && (c === eyeC - 1 || c === eyeC);
-      const grid = m => {
+      // the eye pocket: the same patch of the image at every resolution (two cells at the footer's 56 columns)
+      const R0 = Math.round(A.COLS * aspect * A.CHAR_ASPECT), eyeR0 = Math.floor(A.EYE[1] * R0), eyeC0 = Math.round(A.EYE[0] * A.COLS);
+      const isEye = (r, c) => { const x = (c + 0.5) / COLS, y = (r + 0.5) / ROWS; return x >= (eyeC0 - 1) / A.COLS && x <= (eyeC0 + 1) / A.COLS && y >= eyeR0 / R0 && y <= (eyeR0 + 1) / R0; };
+      // a cell's share of the map, summed: fn(i) for every pixel index i in cell (r, c)
+      const eachPx = (r, c, fn) => { for (let y = Math.floor(r * ch); y < Math.floor((r + 1) * ch); y++) for (let x = Math.floor(c * cw); x < Math.floor((c + 1) * cw); x++) fn(y * OW + x); };
+      const grid = (m, eye = true) => {
         const out = [];
         for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
-          if (isEye(r, c)) { out.push({ r, c, ch: ' ', eye: true }); continue; }
           let sum = 0, n = 0;
-          for (let y = Math.floor(r * ch); y < Math.floor((r + 1) * ch); y++) for (let x = Math.floor(c * cw); x < Math.floor((c + 1) * cw); x++) { sum += m[y * OW + x]; n++; }
+          eachPx(r, c, i => { sum += m[i]; n++; });
           const ink = sum / n;
+          // (at a finer grid than the footer's the image's own round eye shows: only its light cells are the pocket)
+          if (eye && isEye(r, c) && (COLS === A.COLS || ink < 0.9)) { out.push({ r, c, ch: ' ', eye: true }); continue; }
           if (ink >= A.EMPTY) out.push({ r, c, ch: A.RAMP[Math.min(A.RAMP.length - 1, 1 + Math.floor(Math.pow(ink, A.GAMMA) * (A.RAMP.length - 1)))] });
         }
         return out;
       };
+      // the olive branch (see A.LEAF): a flood fill of the image's ink from the seeds, with the beak blocked off; a cell
+      // is 'leaf' when most of its ink is branch (the branch is right of the wings, so every wing keyframe shares this)
+      const L = A.LEAF, leaf = new Uint8Array(OW * OH), stack = [];
+      const blocked = (x, y) => (x < L.box[0] * OW && y < L.box[1] * OH) || Math.hypot(x - L.disc[0] * OW, y - L.disc[1] * OH) < L.disc[2] * OW;
+      L.seeds.forEach(([sx, sy]) => { const i = Math.round(sy * OH) * OW + Math.round(sx * OW); if (base[i] > L.INK) { leaf[i] = 1; stack.push(i); } });
+      while (stack.length) {
+        const i = stack.pop(), x = i % OW, y = (i - x) / OW;
+        for (const [nx, ny] of [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]]) {
+          if (nx < 0 || ny < 0 || nx >= OW || ny >= OH) continue;
+          const j = ny * OW + nx;
+          if (!leaf[j] && base[j] > L.INK && !blocked(nx, ny)) { leaf[j] = 1; stack.push(j); }
+        }
+      }
+      const partOf = k => { let all = 0, lf = 0; eachPx(k.r, k.c, i => { all += base[i]; if (leaf[i]) lf += base[i]; }); return lf > all / 2 ? 'leaf' : 'body'; };
       const frames = A.FOLDS.map(s => grid(folded(s)));
+      const parts = {}; frames[0].forEach(k => { parts[k.r * COLS + k.c] = partOf(k); });
+      frames.forEach(f => f.forEach(k => { k.part = parts[k.r * COLS + k.c] || 'body'; }));
       const midR = ROWS / 2, midC = COLS / 2, maxD = Math.hypot(midR, midC * A.CHAR_ASPECT);
       frames[0].forEach(k => { k.d = Math.hypot(k.r - midR, (k.c - midC) * A.CHAR_ASPECT) / maxD; });
-      resolve({ ROWS, COLS, frames });
+      // the hat (see A.HAT): its silhouette (brim ellipse + rounded crown) clips one-row weave bands, drawn in the hat's
+      // own tilted frame on a white map the size of the dove's, then turned into characters by the same grid(); a
+      // second map, the same shape filled with the flag's bands (one colour channel each), colours each cell
+      const H = A.HAT, hx = H.x * OW, hy = Math.round(H.y * ROWS) * ch;
+      const bw = H.brimW * OW / 2, bh = H.brimH * OH / 2, kw = H.crownW * OW / 2, kh = H.crownH * OH, top = -kh, tall = kh + bh;
+      const hatMap = paint => {
+        const cv = document.createElement('canvas'); cv.width = OW; cv.height = OH;
+        const h = cv.getContext('2d'); h.fillStyle = '#fff'; h.fillRect(0, 0, OW, OH);
+        h.translate(hx, hy); h.rotate(H.tilt * Math.PI / 180);
+        h.beginPath(); h.ellipse(0, 0, bw, bh, 0, 0, Math.PI * 2);
+        h.moveTo(-kw, 0); h.bezierCurveTo(-kw, -kh * 0.8, -kw * 0.55, -kh, 0, -kh); h.bezierCurveTo(kw * 0.55, -kh, kw, -kh * 0.8, kw, 0); h.closePath();
+        h.clip(); paint(h, (y0, y1, fill) => { h.fillStyle = fill; h.fillRect(-OW, y0, 3 * OW, y1 - y0); });
+        return h.getImageData(0, 0, OW, OH).data;
+      };
+      const light = Math.round(255 * (1 - H.LIGHT));
+      const weave = hatMap((h, band) => { for (let j = Math.floor(top / ch) - 1; j * ch < bh; j++) band(j * ch, (j + 1) * ch, j % 2 === 0 ? `rgb(${light},${light},${light})` : '#000'); });
+      // the flag's bands run level on screen (the hat's 6° tilt would otherwise cut them across the character rows),
+      // over the hat's full screen height, each boundary snapped to a row boundary
+      const t = H.tilt * Math.PI / 180, sTop = hy - kh * Math.cos(t), sBot = hy + Math.hypot(bw * Math.sin(t), bh * Math.cos(t));
+      const cut = f => Math.round((sTop + (sBot - sTop) * f) / ch) * ch;
+      const flag = hatMap((h, band) => { h.setTransform(1, 0, 0, 1, 0, 0); band(0, cut(H.FLAG[0]), '#f00'); band(cut(H.FLAG[0]), cut(H.FLAG[1]), '#0f0'); band(cut(H.FLAG[1]), OH, '#00f'); });
+      const hink = new Float32Array(OW * OH);
+      for (let i = 0; i < hink.length; i++) hink[i] = 1 - (0.299 * weave[i * 4] + 0.587 * weave[i * 4 + 1] + 0.114 * weave[i * 4 + 2]) / 255;
+      const hat = grid(hink, false), hmax = Math.hypot(tall, bw) || 1;
+      hat.forEach(k => {
+        const v = [0, 0, 0]; eachPx(k.r, k.c, i => { const mn = Math.min(flag[i * 4], flag[i * 4 + 1], flag[i * 4 + 2]); for (let q = 0; q < 3; q++) v[q] += flag[i * 4 + q] - mn; });   // each band's coverage (white counts for none)
+        k.part = ['hat-yellow', 'hat-blue', 'hat-red'][v.indexOf(Math.max(...v))];
+        k.hd = Math.min(1, Math.hypot((k.c + 0.5) * cw - hx, (k.r + 0.5) * ch - (hy + top + tall / 2)) / hmax);   // assembly order: centre first
+      });
+      // a finer grid's characters are small enough that a regular weight thins them out: semi-bold keeps their density
+      resolve({ ROWS, COLS, frames, hat, weight: COLS > A.COLS ? 600 : 400 });
     };
     img.src = src;
   });
+}
+// Per-region colours for an ASCII dove, from CSS custom properties on its canvas (--dove-body, --dove-leaf,
+// --hat-yellow, --hat-blue, --hat-red); a dove without them (the footer's) draws every region in its own text colour
+function dovePalette(el) {
+  const cs = getComputedStyle(el), base = cs.color, v = n => cs.getPropertyValue(n).trim() || base;
+  return { body: v('--dove-body'), leaf: v('--dove-leaf'), 'hat-yellow': v('--hat-yellow'), 'hat-blue': v('--hat-blue'), 'hat-red': v('--hat-red') };
 }
 // CSS-style cubic-bezier(x1, y1, x2, y2) easing as a function of x (0–1)
 function cubicBezier(x1, y1, x2, y2) {
@@ -430,37 +503,63 @@ function doveIdle({ blink, flutter, blinkEvery = [4000, 8000], flutterEvery = [1
   return { start() { if (!on) { on = true; schedule(); } } };
 }
 
+// fillStyle by colour region, set only when the region changes (cells come row by row, so that is rarely)
+function doveInk(ctx, pal) { let last = null; return part => { const c = pal[part || 'body']; if (c !== last) { ctx.fillStyle = c; last = c; } }; }
+
+// The hat's characters at amount a (0 gone – 1 on): each assembles like the intro's dove, centre first, dropping
+// into place and densifying from dots as it lands; reduced motion just fades the whole hat. Returns the character
+// list to draw: the frame with the hat's cells added (as { r, c, ch, a }) and the dove's cells under them left out.
+function doveWithHat(G, frame, a) {
+  if (!G.hat || a <= 0) return frame;
+  const A = DOVE_ASCII, on = new Set(), cells = [];
+  for (const k of G.hat) {
+    if (reduceMotion) { cells.push({ r: k.r, c: k.c, ch: k.ch, a, part: k.part }); on.add(k.r * G.COLS + k.c); continue; }
+    const p = Math.max(0, Math.min(1, (a - 0.35 * k.hd) / 0.65)); if (p <= 0) continue;
+    const e = doveEase.out(p);
+    cells.push({ r: k.r - (1 - e) * 1.6 * G.ROWS / 30, c: k.c, a: 0.3 + 0.7 * e, part: k.part,
+      ch: p < 0.35 ? '.' : A.RAMP[Math.max(1, Math.round(A.RAMP.indexOf(k.ch) * Math.min(1, (p - 0.35) / 0.5)))] });
+    if (p >= 0.5) on.add(k.r * G.COLS + k.c);
+  }
+  return frame.filter(k => !on.has(k.r * G.COLS + k.c)).concat(cells);
+}
+
 // ── ASCII dove on a canvas (data-src: the image). o.intro: assemble from scattered dots first (o.introMs long);
 //    o.blinkEvery / o.flutterEvery: the idle intervals. Returns { start, flutter }.
 function initAsciiBird(canvas, o = {}) {
   if (!canvas || !canvas.dataset.src) return null;
-  const { intro = true, introMs = 1800, blinkEvery, flutterEvery } = o;
+  const { intro = true, introMs = 1800, blinkEvery, flutterEvery, cols } = o;
   const A = DOVE_ASCII, ctx = canvas.getContext('2d'), FLUTTER = 560;
   let G = null, wantStart = false, started = false, mode = 'hidden', t0 = 0, raf = 0, blinkUntil = 0, flutterAt = -1;
   let cellW = 0, cellH = 0, font = '';
   // facing: 1 as drawn (looking right), -1 mirrored; a turn takes 150ms (the grid squeezes through edge-on)
   let face = 1, faceFrom = 1, faceAt = -1;
   const FLIP = 150, faceNow = now => faceAt < 0 ? face : faceFrom + (face - faceFrom) * doveEase.inOut(Math.min(1, (now - faceAt) / FLIP));
+  // the hat (the hover easter egg, see DOVE_ASCII.HAT): its amount eases to hatTo over HAT_IN / HAT_OUT ms
+  let hatTo = 0, hatFrom = 0, hatAt = -1;
+  const HAT_IN = 300, HAT_OUT = 220;
+  const hatNow = now => { if (hatAt < 0) return hatTo; const u = Math.min(1, (now - hatAt) / (hatTo ? HAT_IN : HAT_OUT)); if (u >= 1) hatAt = -1; return hatFrom + (hatTo - hatFrom) * u; };
   function resize() {
     const h = canvas.clientHeight || 120, dpr = window.devicePixelRatio || 1;
     cellH = h / G.ROWS; cellW = cellH * A.CHAR_ASPECT;
     canvas.style.width = (cellW * G.COLS) + 'px';
     canvas.width = Math.round(cellW * G.COLS * dpr); canvas.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    font = `${(cellH * 1.05).toFixed(2)}px ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace`;
+    font = `${G.weight} ${(cellH * 1.05).toFixed(2)}px ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace`;
     if (mode === 'idle') draw(performance.now());
   }
   function draw(now) {
     const W = cellW * G.COLS, H = cellH * G.ROWS;
-    ctx.clearRect(0, 0, W, H); ctx.font = font; ctx.textBaseline = 'top'; ctx.textAlign = 'center'; ctx.fillStyle = getComputedStyle(canvas).color;
+    ctx.clearRect(0, 0, W, H); ctx.font = font; ctx.textBaseline = 'top'; ctx.textAlign = 'center';
+    const ink = doveInk(ctx, dovePalette(canvas));
     const tIntro = mode === 'intro' ? now - t0 : Infinity;
     let frame = G.frames[0];
     if (flutterAt >= 0 && tIntro >= introMs) { const p = (now - flutterAt) / FLUTTER; if (p >= 1) flutterAt = -1; else frame = doveFoldFrame(G.frames, p); }
     const blinking = now < blinkUntil;
     const fx = faceNow(now); if (faceAt >= 0 && now - faceAt >= FLIP) faceAt = -1;
     ctx.save(); ctx.translate(W / 2, 0); ctx.scale(fx, 1); ctx.translate(-W / 2, 0);
+    if (tIntro >= introMs) frame = doveWithHat(G, frame, hatNow(now));
     for (const k of frame) {
-      let x = (k.c + 0.5) * cellW, y = k.r * cellH, glyph = k.ch, alpha = 1;
+      let x = (k.c + 0.5) * cellW, y = k.r * cellH, glyph = k.ch, alpha = k.a === undefined ? 1 : k.a;
       if (k.eye) { if (!blinking || tIntro < introMs) continue; glyph = '-'; }   // the eye is a gap; a blink fills it
       if (tIntro < introMs) {
         const p = doveEase.out(Math.max(0, Math.min(1, (tIntro - k.d * introMs * 0.39) / (introMs * 0.55))));
@@ -468,7 +567,7 @@ function initAsciiBird(canvas, o = {}) {
         glyph = p < 0.35 ? '.' : A.RAMP[Math.max(1, Math.round(A.RAMP.indexOf(glyph) * Math.min(1, (p - 0.35) / 0.5)))];
         alpha = 0.3 + 0.7 * p;
       }
-      ctx.globalAlpha = alpha * doveTone(glyph); ctx.fillText(glyph, x, y);
+      ink(k.part); ctx.globalAlpha = alpha * doveTone(glyph); ctx.fillText(glyph, x, y);
     }
     ctx.restore();
     ctx.globalAlpha = 1;
@@ -476,7 +575,7 @@ function initAsciiBird(canvas, o = {}) {
   const loop = now => {
     draw(now);
     if (mode === 'intro' && now - t0 >= introMs) { mode = 'idle'; idle.start(); }
-    raf = (mode === 'intro' || flutterAt >= 0 || now < blinkUntil || faceAt >= 0) ? requestAnimationFrame(loop) : 0;
+    raf = (mode === 'intro' || flutterAt >= 0 || now < blinkUntil || faceAt >= 0 || hatAt >= 0) ? requestAnimationFrame(loop) : 0;
   };
   const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
   const flutter = () => { if (mode === 'idle' && flutterAt < 0 && !reduceMotion) { flutterAt = performance.now(); kick(); } };
@@ -490,6 +589,13 @@ function initAsciiBird(canvas, o = {}) {
     if (instant || reduceMotion || mode !== 'idle') { face = dir; faceAt = -1; if (mode === 'idle') draw(now); return; }
     faceFrom = faceNow(now); face = dir; faceAt = now; kick();
   };
+  // put the hat on (true) or take it off; instant skips the assembly
+  const setHat = (on, instant) => {
+    const to = on ? 1 : 0, now = performance.now();
+    if (to === hatTo && hatAt < 0) return;
+    if (instant) { hatTo = to; hatAt = -1; if (mode === 'idle') draw(now); return; }
+    hatFrom = hatNow(now); hatTo = to; hatAt = now; kick();
+  };
   new MutationObserver(() => { if (mode === 'idle') draw(performance.now()); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   function start() {
     if (!G) { wantStart = true; return; }
@@ -499,8 +605,9 @@ function initAsciiBird(canvas, o = {}) {
     G.frames[0].forEach(k => { k.sx = Math.random(); k.sy = Math.random(); });
     mode = 'intro'; t0 = performance.now(); kick();
   }
-  sampleDove(canvas.dataset.src).then(g => { G = g; resize(); if (canvas.parentElement) canvas.parentElement.classList.add('is-live'); if (wantStart) start(); });
-  return { start, flutter, setFacing, get facing() { return face; }, busy: () => flutterAt >= 0 || faceAt >= 0, grid: () => G, canvas };
+  sampleDove(canvas.dataset.src, cols).then(g => { G = g; resize(); if (canvas.parentElement) canvas.parentElement.classList.add('is-live'); if (wantStart) start(); });
+  return { start, flutter, setFacing, get facing() { return face; }, busy: () => flutterAt >= 0 || faceAt >= 0, grid: () => G, canvas,
+    setHat, dress: (list, now = performance.now()) => doveWithHat(G, list, hatNow(now)) };
 }
 
 // ── Vector dove: the nav logo on every page. Traced from the same image (potrace), split into body and wings along
@@ -713,14 +820,15 @@ function heroDoveLife(dove) {
   const drawAt = ({ x, y, s = 1, rot = 0, fx = 1, list, alpha = 1, place }) => {
     const G = dove.grid(), P = perch(), cellH = P.h / G.ROWS, cellW = cellH * A.CHAR_ASPECT, W = cellW * G.COLS;
     clearOv(); g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    g.fillStyle = getComputedStyle(canvas).color; g.textBaseline = 'top'; g.textAlign = 'center';
-    g.font = `${(cellH * 1.05).toFixed(2)}px ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace`;
+    const ink = doveInk(g, dovePalette(canvas)); g.textBaseline = 'top'; g.textAlign = 'center';
+    g.font = `${G.weight} ${(cellH * 1.05).toFixed(2)}px ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace`;
     g.translate(x, y); g.rotate(rot); g.scale((Math.abs(fx) < 0.04 ? 0.04 * Math.sign(fx || 1) : fx) * s, s);
-    for (const k of (list || G.frames[0])) {
+    const base = list || G.frames[0];
+    for (const k of (busy === 'scatter' ? base : dove.dress(base))) {   // (the hat sits out a scatter: see the hat below)
       if (k.eye) continue;
-      let px = (k.c + 0.5) * cellW - W / 2, py = k.r * cellH - P.h / 2, glyph = k.ch, a = 1;
+      let px = (k.c + 0.5) * cellW - W / 2, py = k.r * cellH - P.h / 2, glyph = k.ch, a = k.a === undefined ? 1 : k.a;
       if (place) { const q = place(k, px, py); if (!q) continue; [px, py, glyph, a] = q; }
-      g.globalAlpha = alpha * a * doveTone(glyph); g.fillText(glyph, px, py);
+      ink(k.part); g.globalAlpha = alpha * a * doveTone(glyph); g.fillText(glyph, px, py);
     }
     g.globalAlpha = 1;
   };
@@ -845,6 +953,26 @@ function heroDoveLife(dove) {
   btn.addEventListener('click', scatter);
   btn.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !busy) dove.flutter(); });   // the hover flutter it always had (mouse only)
 
+  // ── the hat (easter egg, like the nav logo's): on while the mouse is over the dove or it has keyboard focus; a tap
+  //    (which also scatters it) brings it on once the dove has re-formed, for a moment. A click sets it aside during
+  //    the scatter and it re-assembles after.
+  let hovered = false, focused = false, tapped = false, hatTimer = 0, tapTimer = 0;
+  const SCATTER_MS = () => reduceMotion ? 700 : 1340;
+  const hatWanted = () => dove.setHat(hovered || focused || tapped);
+  btn.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hovered = true; hatWanted(); } });
+  btn.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { hovered = false; hatWanted(); } });
+  btn.addEventListener('focus', () => { focused = btn.matches(':focus-visible'); hatWanted(); });
+  btn.addEventListener('blur', () => { focused = false; hatWanted(); });
+  btn.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse') return;
+    clearTimeout(tapTimer); tapped = true;
+    tapTimer = setTimeout(() => { tapped = false; hatWanted(); }, SCATTER_MS() + 2000);
+  });
+  btn.addEventListener('click', () => {
+    dove.setHat(false, true); clearTimeout(hatTimer);
+    hatTimer = setTimeout(hatWanted, SCATTER_MS());
+  });
+
   // ── the cursor: facing and startle (mouse only)
   if (mouse) {
     let side = 1, faceTimer = 0, pending = false;
@@ -898,9 +1026,31 @@ try {
   Site.navDove = navDove;   // (a copied email sends it into a flutter too)
   if (navDove) document.querySelectorAll('#primary-nav a').forEach(a => a.addEventListener('click', navDove.flutter));
 } catch (e) { console.error('Nav dove failed', e); }
+// Easter egg: a sombrero vueltiao (Colombia's woven hat) drops onto the nav dove's head on hover or keyboard focus
+// (see .logo-hat), and on a tap for touch screens, where it stays a moment and lifts off. Decorative, so it is hidden
+// from screen readers: the logo link keeps its own name; the <title> just names the drawing in the source.
+try {
+  const wrap = document.querySelector('.logo-wrap[data-logo="bird"]'), mark = wrap && wrap.querySelector('.logo-mark');
+  if (mark) {
+    mark.insertAdjacentHTML('beforeend',
+      '<svg class="logo-hat" viewBox="-2 -2 52 30" aria-hidden="true" focusable="false"><title>Sombrero vueltiao</title>'
+      + '<defs><clipPath id="logoHatCrown"><path d="M15 21C15 11 18.5 5 24 5S33 11 33 21Z"/></clipPath></defs>'
+      + '<ellipse class="hat-straw" cx="24" cy="21" rx="23" ry="5.2"/>'                                        // brim
+      + '<ellipse class="hat-band" cx="24" cy="21.2" rx="17.6" ry="3.4"/>'                                     // brim band (dashed: the weave)
+      + '<path class="hat-straw" d="M15 21C15 11 18.5 5 24 5S33 11 33 21Z"/>'                                  // crown
+      + '<g clip-path="url(#logoHatCrown)"><rect class="hat-ink" x="10" y="10.6" width="28" height="2.5"/>'
+      + '<rect class="hat-ink" x="10" y="15.6" width="28" height="2.5"/></g></svg>');                           // crown bands
+    let lift = 0;
+    wrap.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'mouse') return;
+      wrap.classList.add('hat-on'); clearTimeout(lift);
+      lift = setTimeout(() => wrap.classList.remove('hat-on'), 1800);
+    });
+  }
+} catch (e) { console.error('Logo hat failed', e); }
 try {   // the hero's dove above the name: idle straight away (hidden under the intro while that plays), plus its
   // occasional loop, cursor awareness and click-to-scatter (heroDoveLife)
-  const heroDove = initAsciiBird(document.querySelector('.hero-dove'), { intro: false, hoverFlutter: false });
+  const heroDove = initAsciiBird(document.querySelector('.hero-dove'), { intro: false, hoverFlutter: false, cols: DOVE_ASCII.HERO_COLS });
   if (heroDove) { heroDove.start(); heroDoveLife(heroDove); }
 } catch (e) { console.error('Hero dove failed', e); }
 try {
@@ -948,7 +1098,7 @@ function runDoveIntro({ onDone, onReveal = () => {} }) {
   intro.querySelector('.intro-skip-btn').addEventListener('click', finish);
   armFailsafe(5500);   // whatever happens, the page is revealed (the CSS and <head> fail-safes follow at 6s)
 
-  sampleDove(canvas.dataset.src).then(G => { try { playIntro(G); } catch (e) { console.error('Intro failed; showing the page', e); finish(); } }, finish);
+  sampleDove(canvas.dataset.src, DOVE_ASCII.HERO_COLS).then(G => { try { playIntro(G); } catch (e) { console.error('Intro failed; showing the page', e); finish(); } }, finish);
   function playIntro(G) {
     if (done) return;
     const mobile = window.matchMedia('(max-width: 768px)').matches;
@@ -968,7 +1118,8 @@ function runDoveIntro({ onDone, onReveal = () => {} }) {
     const sizeCanvas = () => { vw = innerWidth; vh = innerHeight; canvas.width = Math.round(vw * dpr); canvas.height = Math.round(vh * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
     sizeCanvas();
     onResize = sizeCanvas; window.addEventListener('resize', onResize);
-    const gold = getComputedStyle(heroDove).color;   // the hero dove's gold, so the bird never changes colour
+    const gold = getComputedStyle(heroDove).color;   // the hero dove's gold, for the name's dots
+    const pal = dovePalette(heroDove);   // and its region colours, so the bird never changes colour when it lands
     // layout: the dove, with the name beside it (desktop) or centred under it (phones)
     const birdH = mobile ? Math.min(vh * 0.24, 190) : Math.min(vh * 0.34, 280);
     const cellH = birdH / G.ROWS, cellW = cellH * A.CHAR_ASPECT, birdW = cellW * G.COLS;
@@ -1069,9 +1220,10 @@ function runDoveIntro({ onDone, onReveal = () => {} }) {
 
     const cells = G.frames[0];
     cells.forEach(k => { k.sx = Math.random() * vw; k.sy = Math.random() * vh; });
-    const font = px => `${px.toFixed(2)}px ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace`;
+    const font = px => `${G.weight} ${px.toFixed(2)}px ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace`;
     const drawBird = list => {   // in the current transform, centred on the origin
-      for (const k of list) { if (k.eye) continue; ctx.globalAlpha = baseAlpha * doveTone(k.ch); ctx.fillText(k.ch, (k.c + 0.5) * cellW - birdW / 2, k.r * cellH - birdH / 2); }
+      const ink = doveInk(ctx, pal);
+      for (const k of list) { if (k.eye) continue; ink(k.part); ctx.globalAlpha = baseAlpha * doveTone(k.ch); ctx.fillText(k.ch, (k.c + 0.5) * cellW - birdW / 2, k.r * cellH - birdH / 2); }
     };
     let baseAlpha = 1, blurNow = '';
     const setBlur = px => { const v = px > 0.05 ? `blur(${px.toFixed(1)}px)` : ''; if (v !== blurNow) { canvas.style.filter = v; blurNow = v; } };
@@ -1103,6 +1255,7 @@ function runDoveIntro({ onDone, onReveal = () => {} }) {
       }
       if (t < T.out[0]) {
         // 1. assembling: scattered dots gather into the dove, densifying glyph by glyph
+        const ink = doveInk(ctx, pal);
         for (const k of cells) {
           if (k.eye) continue;
           let x = bx + (k.c + 0.5) * cellW, y = by + k.r * cellH, glyph = k.ch, alpha = 1;
@@ -1114,7 +1267,7 @@ function runDoveIntro({ onDone, onReveal = () => {} }) {
             glyph = p < 0.35 ? '.' : A.RAMP[Math.max(1, Math.round(A.RAMP.indexOf(glyph) * Math.min(1, (p - 0.35) / 0.5)))];
             alpha = 0.25 + 0.75 * p;
           }
-          ctx.globalAlpha = alpha * doveTone(glyph); ctx.fillText(glyph, x, y);
+          ink(k.part); ctx.globalAlpha = alpha * doveTone(glyph); ctx.fillText(glyph, x, y);
         }
       } else if (t < T.out[1]) {
         // 2. out toward the viewer: up a little, then down and off the right edge, growing faster as it nears
