@@ -44,3 +44,22 @@ Downloaded 2026-10-24 from Anthropic's official press kit, byte-for-byte as serv
 | File | Source | Notes |
 |---|---|---|
 | anthropic.svg | https://www.anthropic.com/press-kit (redirects to https://www-cdn.anthropic.com/ae59ca4ca194dac9c9dc3bc78c5829468cb0e8af.zip), file `Anthropic media resources/Anthropic logos/Anthropic logos/1 Anthropic logo/SVG/Anthropic logo - Slate.svg` | The Anthropic wordmark, 590×68 SVG with a viewBox, one path filled #141413 and no background (transparent). The strip tints it with CSS like the others. |
+
+## On-dark variants (logo strip)
+
+Made 2026-11-30 from the files above so the strip can show logos in colour straight on its dark green band. Only the
+brand's dark ink is changed, to the site's cream #EFEBE1; every other colour, shape and pixel is untouched. The
+originals stay as they are (the Leadership list still uses some of them).
+
+| File | Made from | Change |
+|---|---|---|
+| anthropic-on-dark.svg | anthropic.svg | Fill #141413 → #EFEBE1 |
+| mit-on-dark.svg | mit.svg | Fill #750014 → #EFEBE1 |
+| hackmit-on-dark.svg | hackmit.svg | Stroke #000 → #EFEBE1, and a root `fill="#EFEBE1"` for the paths that defaulted to black |
+| brightshore-on-dark.svg | brightshore.svg | Grey #6F7086 fills → #EFEBE1; the #7E9CBF blue kept |
+| seo-career-on-dark.png | seo-career.png | Black "Career" pixels → #EFEBE1 (alpha kept); red "SEO" kept |
+| cpc-on-dark.png | cpc.png | Navy #003478 pixels → #EFEBE1 (alpha kept; near-invisible background pixels left as is); green kept |
+| shpe-wordmark-on-dark.png | shpe-wordmark.png | Navy #14255A pixels → #EFEBE1 (alpha kept); orange and blue icon and orange tagline kept |
+
+Pixels were reassigned by nearest colour (dark ink vs. the brand colours kept). These are stand-ins, not official
+reversed logos; replace any of them with the brand's own dark-background file under the same name.

@@ -651,9 +651,10 @@ header {
 .stat-label { font-size: 9.5px; color: var(--on-dark-3); font-weight: 500; margin-top: 8px; letter-spacing: 1.4px; text-transform: uppercase; line-height: 1.35; }
 .stat-back-detail { font-size: 12.5px; color: var(--on-dark-2); line-height: 1.6; }
 
-/* Logo strip under the hero: logos from LOGOS (top of the script), each falling back to a serif wordmark. One
-   treatment for all: cream at 60%, full on hover. Without the marquee (reduced motion) they wrap, centred; two even
-   columns below 768px. */
+/* Logo strip under the hero: logos from LOGOS (top of the script), each falling back to a serif wordmark. Logos sit
+   straight on the green band in their brand colours; where a brand's dark ink would vanish on green, LOGOS points at
+   an "-on-dark" file with only those parts turned cream (#EFEBE1). Without the marquee (reduced motion) they wrap,
+   centred; two even columns below 768px. */
 .logo-strip { background: var(--hero-bg); border-top: 1px solid var(--line-dark); border-bottom: 1px solid var(--line-dark); padding: 30px 0 34px; }
 .logo-strip-label {
   text-align: center; font-size: 10px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase;
@@ -678,13 +679,9 @@ header {
 .logo-marquee:focus-visible { outline-offset: 6px; }
 @keyframes logoDrift { from { transform: translateX(calc(-1 * var(--set-w, 0px))); } to { transform: none; } }   /* duration: set by the script from the set's width */
 .logo-pair { gap: 12px; }   /* HackMIT + MIT read as one item */
-.logo-item { display: flex; align-items: center; opacity: 0.6; transition: opacity 0.25s; }
-.logo-slot:hover .logo-item { opacity: 1; }
-/* width and height come from LOGOS (explicit attributes, so nothing shifts); the file is tinted to cream */
-.logo-item img { display: block; max-width: 100%; object-fit: contain; filter: brightness(0) invert(94%) sepia(10%); }
-/* HackMIT's dense logo loses its inner detail at the shared treatment: a touch brighter and less transparent */
-.logo-item[data-logo="hackmit"] { opacity: 0.82; }
-.logo-item[data-logo="hackmit"] img { filter: brightness(0) invert(100%) sepia(8%); }
+.logo-item { display: flex; align-items: center; min-width: 0; }
+/* width and height come from LOGOS (explicit attributes, so nothing shifts); the file is shown in its own colours */
+.logo-item img { display: block; max-width: 100%; object-fit: contain; }
 /* CPC: just the round "cpc" emblem, clipped from the full logo file (emblem at x 109–844, y 144–879 of 2048×1024).
    The clip hides the name; the matching negative margins shrink the layout box to the 42px emblem, so spacing and
    centring work as for any other logo. */
@@ -2267,6 +2264,8 @@ dialog { color: inherit; }
 @media (max-width: 768px) {
   .logo-strip { --logo-gap: 40px; }
   .logo-strip:not(.is-marquee) .logo-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; }
+  .logo-strip:not(.is-marquee) .logo-row { grid-auto-flow: row dense; }
+  .logo-strip:not(.is-marquee) .logo-lockup { grid-column: 1 / -1; }   /* HARVARD + WECode is too wide for half a row; spanning it (dense flow fills the gap it leaves) evens the grid */
   .logo-word { font-size: 19px; }
   .section { padding: 96px 0; }
   .value-grid { grid-template-columns: 1fr; gap: 32px; }
