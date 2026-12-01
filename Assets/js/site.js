@@ -360,7 +360,7 @@ const DOVE_ASCII = {
   // its tip (radius as a share of the width), where the stem enters the beak
   LEAF: { seeds: [[0.875, 0.389], [0.807, 0.568], [0.762, 0.538], [0.7988, 0.4581]], INK: 0.37,
           box: [0.7826, 0.4948], disc: [0.7914, 0.4843, 0.0101] },
-  // the hover easter egg: a sombrero vueltiao (the nav logo's shape) in the Colombian flag's colours, drawn onto its own map at the dove's head and
+  // the hover easter egg: a Colombian woven hat (the nav logo's shape) in the Colombian flag's colours, drawn onto its own map at the dove's head and
   // measured into characters like the dove. As shares of the image's width (x, widths) and height (y, heights): the
   // brim's centre (its y snapped to a row boundary; the brim's lower edge rests on the head, just above the eye), its
   // tilt (clockwise, following the head's slope down to the beak), the brim (brimRows rows deep, about 2.3× the
@@ -1019,14 +1019,14 @@ try {
   Site.navDove = navDove;   // (a copied email sends it into a flutter too)
   if (navDove) document.querySelectorAll('#primary-nav a').forEach(a => a.addEventListener('click', navDove.flutter));
 } catch (e) { console.error('Nav dove failed', e); }
-// Easter egg: a sombrero vueltiao (Colombia's woven hat) drops onto the nav dove's head on hover or keyboard focus
+// Easter egg: a Colombian woven hat drops onto the nav dove's head on hover or keyboard focus
 // (see .logo-hat), and on a tap for touch screens, where it stays a moment and lifts off. Decorative, so it is hidden
 // from screen readers: the logo link keeps its own name; the <title> just names the drawing in the source.
 try {
   const wrap = document.querySelector('.logo-wrap[data-logo="bird"]'), mark = wrap && wrap.querySelector('.logo-mark');
   if (mark) {
     mark.insertAdjacentHTML('beforeend',
-      '<svg class="logo-hat" viewBox="-2 -2 52 30" aria-hidden="true" focusable="false"><title>Sombrero vueltiao</title>'
+      '<svg class="logo-hat" viewBox="-2 -2 52 30" aria-hidden="true" focusable="false"><title>Colombian woven hat</title>'
       + '<defs><clipPath id="logoHatCrown"><path d="M15 21C15 11 18.5 5 24 5S33 11 33 21Z"/></clipPath></defs>'
       + '<ellipse class="hat-straw" cx="24" cy="21" rx="23" ry="5.2"/>'                                        // brim
       + '<ellipse class="hat-band" cx="24" cy="21.2" rx="17.6" ry="3.4"/>'                                     // brim band (dashed: the weave)
