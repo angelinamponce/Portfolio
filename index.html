@@ -60,13 +60,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="Assets/css/site.css?v=62">
+  <link rel="stylesheet" href="Assets/css/site.css?v=80">
   <style>
     /* fragment URLs resolve against the stylesheet's location, so this one stays with the SVG filter it points at */
     .gpa-dot { filter: url(#glow); }
   </style>
 </head>
-<body>
+<body class="page-home">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="bird" viewBox="296 146 1097 1210">
@@ -273,7 +273,7 @@
               <span class="stat-label">StackHacks Membership Growth</span>
             </div>
             <div class="stat-face stat-back">
-              <span class="stat-back-detail">Co-Founder and President of StackHacks</span>
+              <span class="stat-back-detail">President and Co-Founder of StackHacks</span>
             </div>
           </div>
         </div>
@@ -299,7 +299,9 @@
 <section class="logo-strip" aria-labelledby="logoStripLabel">
   <div class="container">
     <h2 class="logo-strip-label" id="logoStripLabel">Experience, programs &amp; competitions</h2>
-    <div class="logo-marquee" role="group" aria-labelledby="logoStripLabel">
+  </div>
+  <!-- the marquee runs the full width of the screen (outside the container) -->
+  <div class="logo-marquee" role="group" aria-labelledby="logoStripLabel">
       <div class="logo-track">
         <ul class="logo-row">
           <li class="logo-slot logo-pair"><span class="logo-item" data-logo="hackmit"><span class="logo-word">HackMIT</span></span><span class="logo-item" data-logo="mit"><span class="logo-word">MIT</span></span></li>
@@ -313,7 +315,6 @@
           <li class="logo-slot"><span class="logo-item" data-logo="shpe"><span class="logo-word"><span aria-hidden="true">SHPE</span><span class="sr-only">Society of Hispanic Professional Engineers</span></span></span></li>
         </ul>
       </div>
-    </div>
   </div>
 </section>
 
@@ -321,11 +322,14 @@
   <div class="container">
     <div class="reveal">
       <div class="section-label" aria-hidden="true"></div>
+      <p class="section-eyebrow" lang="es" aria-hidden="true">Sobre mí</p>
       <h2 class="section-title">About Me</h2>
     </div>
     <div class="about-grid">
-      <div class="reveal reveal-delay-1">
-        <!-- opens in the site lightbox; the caption comes from data-lb-title / data-lb-desc -->
+      <div class="reveal reveal-delay-1 about-side">
+        <!-- the photo, the whole landscape file (the camera rig on the left shows the interview) with a thin gold edge;
+             it opens in the site lightbox, the lightbox caption from data-lb-title / data-lb-desc -->
+        <figure class="about-figure">
         <button type="button" class="about-shot" aria-haspopup="dialog" aria-label="View larger: Angelina Ponce in a grey blazer, smiling and giving a thumbs up beside a camera monitor during a filmed interview"
                 data-lb-title="ColorStack StackedUp Summit" data-lb-desc="Selected to be interviewed during the summit">
           <picture class="about-picture">
@@ -334,16 +338,22 @@
           </picture>
           <span class="conf-zoom" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg></span>
         </button>
+        </figure>
       </div>
       <div class="reveal reveal-delay-2">
         <div class="about-text">
-          <p>Hi, I'm Angelina, a senior at Binghamton University studying Economics with minors in Data Analytics and Computer Science. At the heart of my work is a simple goal: improving the well-being of others. That has taken me across finance, technology, and the non-profit world.</p>
-          <p>I'm most interested in the space where finance and AI innovation overlap. I've spent summers in private equity and asset management, and I've built AI-driven products at hackathons, including competitions hosted by the Massachusetts Institute of Technology and Anthropic, which I was selected to compete in.</p>
-          <p>Now I'm looking for a full-time role in asset and wealth management or AI, where I can make decisions that matter. Just as important to me is opening doors for others, especially people from minority communities, so they can break into this industry and the barriers they were born into don't decide where they end up.</p>
+          <p class="about-lead">Hi, my name is Angelina, and I am an Economics senior at Binghamton University.</p>
+          <p>I am passionate about the space where finance and AI meet, and about using both to open doors for people who have been shut out of them. I am driven by a desire to make decisions that improve people's financial well-being, grounded in hands-on experience in private equity and asset management and in building AI-driven products from the ground up.</p>
         </div>
       </div>
     </div>
   </div>
+</section>
+
+<!-- Achievements tape between the cream sections (after "Where I fit", which the script inserts after About), styled like a market ticker: items from TICKER (top of the script). The first set is read as a
+     list; the copies that make the loop seamless are hidden from screen readers. -->
+<section class="ticker" aria-label="Highlights">
+  <div class="ticker-viewport"><div class="ticker-track"><ul class="ticker-set"></ul></div></div>
 </section>
 
 <section class="section exp-section" id="experience">
@@ -399,7 +409,7 @@
         <div class="exp-card">
           <div class="exp-header">
             <div class="exp-title">
-              <h3>Co-Founder &amp; President</h3>
+              <h3>President &amp; Co-Founder</h3>
               <p class="exp-company"><a href="https://stackhacksbu.com/" target="_blank" rel="noopener noreferrer" aria-label="StackHacks (opens in a new tab)">StackHacks <svg class="i" aria-hidden="true"><use href="#i-external-link"/></svg></a></p>
               <p class="exp-location">Binghamton University</p>
               <button type="button" class="exp-photo" style="--pos: 42%" aria-label="View larger: Angelina Ponce with the StackHacks executive board at the end-of-year banquet"><span class="exp-photo-clip"><img src="Assets/img/stackhacks-leadership-640.jpg" width="640" height="448" loading="lazy" decoding="async" data-full="Assets/img/stackhacks-leadership-1241.jpg" alt="Angelina Ponce with the StackHacks executive board at the end-of-year banquet"><span class="exp-photo-zoom" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg>Enlarge</span></span></button>
@@ -862,7 +872,7 @@
 </footer>
 
 <script src="Assets/js/impact.js?v=53"></script>
-<script src="Assets/js/site.js?v=40"></script>
+<script src="Assets/js/site.js?v=44"></script>
 <script>
 // ── Site settings. Each optional piece stays hidden until its value is filled in.
 const SITE = {
@@ -872,9 +882,18 @@ const SITE = {
   openTo: '',                        // one line naming the exact roles you're applying for; shown under the "Where I fit" cards
   buildLogNote: '',                  // one line shown at the top of every "How I built it" section in the project modals
 };
+// ── Achievements tape under the hero: one string per item, written exactly as it should read. Words with a digit
+//    draw in gold, a leading ▲ (or ▼) in market green (or red), everything else in cream. Add, remove or reorder freely.
+const TICKER = [
+  'STACKHACKS ▲600% MEMBERSHIP',
+  'CPC $353M PORTFOLIO',
+  'HACKMIT TOP 10%',
+  'YHACK 4X FINALIST',
+  'LNTH PT $130.00',
+];
 // ── Logo strip. Fill in src (e.g. 'public/logos/cpc.svg') once a file is in the repo; until then, and if a file fails
 //    to load, the slot keeps its serif wordmark. src can list fallbacks, tried in order. w × h is the box the logo is
-//    fitted into (contained, never stretched): heights are set by optical weight, so the square, dense HackMIT mark
+//    fitted into (contained, never stretched), then scaled by the strip's --logo-scale (CSS): heights are set by optical weight, so the square, dense HackMIT mark
 //    starts at ~75% of the others. Logos sit on the green band in their own colours, so use transparent files that
 //    read on dark green: the "-on-dark" files are the originals with only their dark ink turned cream (#EFEBE1).
 const LOGOS = {
@@ -1033,6 +1052,7 @@ const introOn = document.documentElement.classList.contains('intro-on');
       if (!srcs.length) return;
       const img = new Image(cfg.w, cfg.h);
       img.alt = cfg.alt; img.decoding = 'async';
+      if (slot.closest('.logo-strip')) { img.style.width = `calc(${cfg.w}px * var(--logo-scale, 1))`; img.style.height = `calc(${cfg.h}px * var(--logo-scale, 1))`; }   // sized by the strip's --logo-scale
       img.onload = () => slot.replaceChildren(img);
       img.onerror = tryNext;
       img.src = srcs.shift();
@@ -1174,6 +1194,50 @@ sideDots.forEach(d => {
   });
 });
 
+
+// ── Achievements tape (see .ticker): TICKER rendered once, then repeated so each half of the track covers the strip;
+//    the track slides exactly one half, so the loop never jumps. Reduced motion: one static set, scrolled sideways.
+(function tickerTape() {
+  const band = document.querySelector('.ticker');
+  if (!band) return;
+  if (!TICKER.length) { band.hidden = true; return; }
+  const view = band.querySelector('.ticker-viewport'), track = band.querySelector('.ticker-track'), set = track.querySelector('.ticker-set');
+  const TICKER_SPEED = 40;   // on-screen px per second: slow enough to read
+  const span = (cls, text) => { const el = document.createElement('span'); el.className = cls; el.textContent = text; return el; };
+  TICKER.forEach(item => {
+    const li = document.createElement('li'); li.className = 'ticker-item';
+    item.trim().split(/(\s+)/).forEach(tok => {
+      if (!tok.trim()) { li.append(' '); return; }
+      const arrow = /^[▲▼]/.exec(tok);
+      if (arrow) { li.append(span(arrow[0] === '▲' ? 'ticker-up' : 'ticker-down', arrow[0])); tok = tok.slice(1); if (!tok) return; }
+      li.append(/\d/.test(tok) ? span('ticker-num', tok) : tok);
+    });
+    // the separator: a real character after every item (the last one too, so the loop's seam gets one as well)
+    const bar = span('ticker-sep', '|'); bar.setAttribute('aria-hidden', 'true'); li.append(bar);
+    set.appendChild(li);
+  });
+  if (reduceMotion) return;
+  band.classList.add('is-moving');
+  view.tabIndex = 0;   // so keyboard users can pause it by focusing it
+  view.setAttribute('aria-label', 'Highlights ticker (focus or hover to pause)');
+  let lastW = -1;
+  const fill = () => {
+    const boxW = view.clientWidth, setW = set.getBoundingClientRect().width / (set.currentCSSZoom || 1);
+    if (!setW || boxW === lastW) return;
+    lastW = boxW;
+    track.querySelectorAll('.ticker-set.is-copy').forEach(n => n.remove());
+    const n = Math.max(1, Math.ceil(boxW / setW));   // sets per half
+    for (let i = 1; i < n * 2; i++) {
+      const copy = set.cloneNode(true);
+      copy.classList.add('is-copy'); copy.setAttribute('aria-hidden', 'true');
+      track.appendChild(copy);
+    }
+    track.style.animationDuration = (n * setW * (set.currentCSSZoom || 1) / TICKER_SPEED).toFixed(2) + 's';
+  };
+  new ResizeObserver(fill).observe(view);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { lastW = -1; fill(); });
+  fill();
+})();
 
 // ── Logo strip marquee (see .is-marquee): fill the strip with enough copies of the set, and slide one set's width.
 //    The copies are rebuilt whenever the set's width changes (a logo file replacing its wordmark, a resize).

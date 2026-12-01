@@ -352,21 +352,20 @@ const DOVE_ASCII = {
   // in to where the front wing meets the belly (x 0.40 at y 0.665); each row of wing folds toward its own root.
   WING_BOTTOM: 0.665,
   rootX: y => y < 0.55 ? 0.56 : 0.56 - (y - 0.55) / (0.665 - 0.55) * 0.16,
-  // the hero dove (and the intro's, which lands on it) is sampled finer than the footer's: twice the columns and rows,
-  // characters half the size, the same artwork size
-  HERO_COLS: 112,
+  // the hero dove (and the intro's, which lands on it) is sampled finer than the footer's: 1.5× the columns and rows,
+  // characters two-thirds the size (fine enough for detail, large enough that each character still reads), same size
+  HERO_COLS: 84,
   // the olive branch, for colour: the source image's ink flood-filled from a point on each leaf and on each part of the
   // stem (shares of the image's width / height), kept out of the head by a box over the beak's base and a disc over
   // its tip (radius as a share of the width), where the stem enters the beak
   LEAF: { seeds: [[0.875, 0.389], [0.807, 0.568], [0.762, 0.538], [0.7988, 0.4581]], INK: 0.37,
           box: [0.7826, 0.4948], disc: [0.7914, 0.4843, 0.0101] },
-  // the hover easter egg: a sombrero vueltiao, drawn onto its own ink map at the dove's head and sampled into
-  // characters exactly like the dove. As shares of the image's width (x, widths) and height (y, heights): the brim's
-  // centre (its y is snapped to a row boundary so the bands line up with the character rows), its tilt (clockwise,
-  // following the head's slope down to the beak), brim and crown sizes. The straw weave alternates dense and lighter
-  // rows (LIGHT ink: a gentle texture, so the colours stay strong); the colours are the Colombian flag's bands across the hat's height (FLAG: the
-  // yellow top half, then blue, then red on the brim). The brim stops short of the olive branch.
-  HAT: { x: 0.6946, y: 0.4, tilt: 6, brimW: 0.1964, brimH: 0.0667, crownW: 0.125, crownH: 0.12, LIGHT: 0.7, FLAG: [0.5, 0.75] },
+  // the hover easter egg: a sombrero vueltiao (the nav logo's shape) in the Colombian flag's colours, drawn onto its own map at the dove's head and
+  // measured into characters like the dove. As shares of the image's width (x, widths) and height (y, heights): the
+  // brim's centre (its y snapped to a row boundary; the brim's lower edge rests on the head, just above the eye), its
+  // tilt (clockwise, following the head's slope down to the beak), the brim (brimRows rows deep, about 2.3× the
+  // crown's width) and the crown. The hat gives way to the olive branch wherever they meet, so the leaf never changes.
+  HAT: { x: 0.69, y: 0.4, tilt: 6, brimW: 0.28, brimRows: 2, crownW: 0.12, crownH: 0.12 },
 };
 const doveSamples = {};
 function sampleDove(src, COLS = DOVE_ASCII.COLS) {
@@ -432,37 +431,29 @@ function sampleDove(src, COLS = DOVE_ASCII.COLS) {
       frames.forEach(f => f.forEach(k => { k.part = parts[k.r * COLS + k.c] || 'body'; }));
       const midR = ROWS / 2, midC = COLS / 2, maxD = Math.hypot(midR, midC * A.CHAR_ASPECT);
       frames[0].forEach(k => { k.d = Math.hypot(k.r - midR, (k.c - midC) * A.CHAR_ASPECT) / maxD; });
-      // the hat (see A.HAT): its silhouette (brim ellipse + rounded crown) clips one-row weave bands, drawn in the hat's
-      // own tilted frame on a white map the size of the dove's, then turned into characters by the same grid(); a
-      // second map, the same shape filled with the flag's bands (one colour channel each), colours each cell
-      const H = A.HAT, hx = H.x * OW, hy = Math.round(H.y * ROWS) * ch;
-      const bw = H.brimW * OW / 2, bh = H.brimH * OH / 2, kw = H.crownW * OW / 2, kh = H.crownH * OH, top = -kh, tall = kh + bh;
-      const hatMap = paint => {
-        const cv = document.createElement('canvas'); cv.width = OW; cv.height = OH;
-        const h = cv.getContext('2d'); h.fillStyle = '#fff'; h.fillRect(0, 0, OW, OH);
-        h.translate(hx, hy); h.rotate(H.tilt * Math.PI / 180);
-        h.beginPath(); h.ellipse(0, 0, bw, bh, 0, 0, Math.PI * 2);
-        h.moveTo(-kw, 0); h.bezierCurveTo(-kw, -kh * 0.8, -kw * 0.55, -kh, 0, -kh); h.bezierCurveTo(kw * 0.55, -kh, kw, -kh * 0.8, kw, 0); h.closePath();
-        h.clip(); paint(h, (y0, y1, fill) => { h.fillStyle = fill; h.fillRect(-OW, y0, 3 * OW, y1 - y0); });
-        return h.getImageData(0, 0, OW, OH).data;
-      };
-      const light = Math.round(255 * (1 - H.LIGHT));
-      const weave = hatMap((h, band) => { for (let j = Math.floor(top / ch) - 1; j * ch < bh; j++) band(j * ch, (j + 1) * ch, j % 2 === 0 ? `rgb(${light},${light},${light})` : '#000'); });
-      // the flag's bands run level on screen (the hat's 6° tilt would otherwise cut them across the character rows),
-      // over the hat's full screen height, each boundary snapped to a row boundary
-      const t = H.tilt * Math.PI / 180, sTop = hy - kh * Math.cos(t), sBot = hy + Math.hypot(bw * Math.sin(t), bh * Math.cos(t));
-      const cut = f => Math.round((sTop + (sBot - sTop) * f) / ch) * ch;
-      const flag = hatMap((h, band) => { h.setTransform(1, 0, 0, 1, 0, 0); band(0, cut(H.FLAG[0]), '#f00'); band(cut(H.FLAG[0]), cut(H.FLAG[1]), '#0f0'); band(cut(H.FLAG[1]), OH, '#00f'); });
-      const hink = new Float32Array(OW * OH);
-      for (let i = 0; i < hink.length; i++) hink[i] = 1 - (0.299 * weave[i * 4] + 0.587 * weave[i * 4 + 1] + 0.114 * weave[i * 4 + 2]) / 255;
-      const hat = grid(hink, false), hmax = Math.hypot(tall, bw) || 1;
-      hat.forEach(k => {
-        const v = [0, 0, 0]; eachPx(k.r, k.c, i => { const mn = Math.min(flag[i * 4], flag[i * 4 + 1], flag[i * 4 + 2]); for (let q = 0; q < 3; q++) v[q] += flag[i * 4 + q] - mn; });   // each band's coverage (white counts for none)
-        k.part = ['hat-yellow', 'hat-blue', 'hat-red'][v.indexOf(Math.max(...v))];
-        k.hd = Math.min(1, Math.hypot((k.c + 0.5) * cw - hx, (k.r + 0.5) * ch - (hy + top + tall / 2)) / hmax);   // assembly order: centre first
-      });
-      // a finer grid's characters are small enough that a regular weight thins them out: semi-bold keeps their density
-      resolve({ ROWS, COLS, frames, hat, weight: COLS > A.COLS ? 600 : 400 });
+      // the hat (see A.HAT): its silhouette (a wide flat brim ellipse + a rounded crown), tilted, drawn on a white map
+      // the size of the dove's and measured per cell like the dove (how much of the cell it covers sets the glyph).
+      // Coloured row by row in the Colombian flag's bands, level on screen and counted up from the brim's lower edge:
+      // the brim red, then the crown blue below and yellow above (yellow about half the hat, as on the flag)
+      const H = A.HAT, rb = Math.round(H.y * ROWS), hx = H.x * OW, hy = rb * ch;
+      const bw = H.brimW * OW / 2, bh = H.brimRows * ch / 2, kw = H.crownW * OW / 2, kh = H.crownH * OH, tall = kh + bh;
+      const hm = document.createElement('canvas'); hm.width = OW; hm.height = OH;
+      const h = hm.getContext('2d'); h.fillStyle = '#fff'; h.fillRect(0, 0, OW, OH);
+      h.translate(hx, hy); h.rotate(H.tilt * Math.PI / 180); h.fillStyle = '#000';
+      h.beginPath(); h.ellipse(0, 0, bw, bh, 0, 0, Math.PI * 2);
+      h.moveTo(-kw, 0); h.bezierCurveTo(-kw, -kh * 0.8, -kw * 0.55, -kh, 0, -kh); h.bezierCurveTo(kw * 0.55, -kh, kw, -kh * 0.8, kw, 0); h.closePath();
+      h.fill('nonzero');
+      const hd = h.getImageData(0, 0, OW, OH).data, hink = new Float32Array(OW * OH);
+      for (let i = 0; i < hink.length; i++) hink[i] = 1 - hd[i * 4] / 255;
+      // band by row: k = rows above the brim's lower row; the brim (its two rows, and the bit the tilt dips below) red,
+      // the crown's lower two rows blue, the rest of the crown yellow
+      const band = r => { const k = rb - r; return k <= 1 ? 'hat-red' : k <= 3 ? 'hat-blue' : 'hat-yellow'; };
+      const hat = grid(hink, false).map(k => ({ r: k.r, c: k.c, ch: k.ch, part: band(k.r) }));
+      const hmax = Math.hypot(tall, bw) || 1;
+      hat.forEach(k => { k.hd = Math.min(1, Math.hypot((k.c + 0.5) * cw - hx, (k.r + 0.5) * ch - (hy - kh + tall / 2)) / hmax); });   // assembly order: centre first
+      // a finer grid's characters are small enough that a regular weight thins them out: bold keeps them bright and dense
+      // (and drawn a touch larger in their cells, so the gaps between rows don't read as lines)
+      resolve({ ROWS, COLS, frames, hat, weight: COLS > A.COLS ? 700 : 400, glyph: COLS > A.COLS ? 1.12 : 1.05 });
     };
     img.src = src;
   });
@@ -511,8 +502,10 @@ function doveInk(ctx, pal) { let last = null; return part => { const c = pal[par
 // list to draw: the frame with the hat's cells added (as { r, c, ch, a }) and the dove's cells under them left out.
 function doveWithHat(G, frame, a) {
   if (!G.hat || a <= 0) return frame;
-  const A = DOVE_ASCII, on = new Set(), cells = [];
+  const A = DOVE_ASCII, on = new Set(), cells = [], leaf = new Set();
+  for (const k of frame) if (k.part === 'leaf') leaf.add(k.r * G.COLS + k.c);   // the hat gives way to the olive branch
   for (const k of G.hat) {
+    if (leaf.has(k.r * G.COLS + k.c)) continue;
     if (reduceMotion) { cells.push({ r: k.r, c: k.c, ch: k.ch, a, part: k.part }); on.add(k.r * G.COLS + k.c); continue; }
     const p = Math.max(0, Math.min(1, (a - 0.35 * k.hd) / 0.65)); if (p <= 0) continue;
     const e = doveEase.out(p);
@@ -544,7 +537,7 @@ function initAsciiBird(canvas, o = {}) {
     canvas.style.width = (cellW * G.COLS) + 'px';
     canvas.width = Math.round(cellW * G.COLS * dpr); canvas.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    font = `${G.weight} ${(cellH * 1.05).toFixed(2)}px ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace`;
+    font = `${G.weight} ${(cellH * G.glyph).toFixed(2)}px ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace`;
     if (mode === 'idle') draw(performance.now());
   }
   function draw(now) {
@@ -821,7 +814,7 @@ function heroDoveLife(dove) {
     const G = dove.grid(), P = perch(), cellH = P.h / G.ROWS, cellW = cellH * A.CHAR_ASPECT, W = cellW * G.COLS;
     clearOv(); g.setTransform(dpr, 0, 0, dpr, 0, 0);
     const ink = doveInk(g, dovePalette(canvas)); g.textBaseline = 'top'; g.textAlign = 'center';
-    g.font = `${G.weight} ${(cellH * 1.05).toFixed(2)}px ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace`;
+    g.font = `${G.weight} ${(cellH * G.glyph).toFixed(2)}px ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace`;
     g.translate(x, y); g.rotate(rot); g.scale((Math.abs(fx) < 0.04 ? 0.04 * Math.sign(fx || 1) : fx) * s, s);
     const base = list || G.frames[0];
     for (const k of (busy === 'scatter' ? base : dove.dress(base))) {   // (the hat sits out a scatter: see the hat below)
@@ -1237,7 +1230,7 @@ function runDoveIntro({ onDone, onReveal = () => {} }) {
       clock += last === null ? 0 : Math.max(0, now - last); last = now;
       const master = anims[0] && anims[0].currentTime;
       const t = typeof master === 'number' ? master : clock;
-      ctx.clearRect(0, 0, vw, vh); ctx.textBaseline = 'top'; ctx.textAlign = 'center'; ctx.fillStyle = gold; ctx.font = font(cellH * 1.05);
+      ctx.clearRect(0, 0, vw, vh); ctx.textBaseline = 'top'; ctx.textAlign = 'center'; ctx.fillStyle = gold; ctx.font = font(cellH * G.glyph);
       if (!revealed && t >= T.reveal) { revealed = true; try { onReveal(); } catch (e) { console.error(e); } }   // the hero's entrance, under the pan
       if (!handedName && t >= T.pan[1]) { handedName = true; heroName.style.opacity = '1'; }   // the intro name has landed on it: swap
       if (t >= T.nameDots[0] && t < T.sharpen[1]) {

@@ -62,6 +62,9 @@
   --radius-sm:   8px;
   --nav-h:       76px;
   --content-scale: 0.9;   /* size of everything after the hero; 1 = original */
+  /* the page width: the nav bar's, shared by the homepage's sections (see .page-home .container) */
+  --page-max:    1320px;
+  --page-pad:    48px;
   --shadow-sm:   0 1px 4px rgba(14,31,22,0.06), 0 2px 12px rgba(14,31,22,0.04);
   --shadow-md:   0 4px 24px rgba(14,31,22,0.09), 0 1px 4px rgba(14,31,22,0.05);
   --shadow-lg:   0 16px 56px rgba(14,31,22,0.14), 0 4px 16px rgba(14,31,22,0.06);
@@ -195,8 +198,8 @@ header.scrolled {
   box-shadow: 0 1px 32px rgba(14,31,22,0.07);
 }
 .header-inner {
-  max-width: 1320px; margin: 0 auto;
-  padding: 0 48px;
+  max-width: var(--page-max); margin: 0 auto;
+  padding: 0 var(--page-pad);
   display: flex; align-items: center;
   justify-content: space-between;
   height: var(--nav-h);
@@ -403,9 +406,9 @@ header:not(.scrolled):not(.header--plain) .recruiter-pill:hover { background: tr
 @keyframes heroBirdBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(var(--bob)); } }
 .hero-dove { display: block; height: var(--bird-h); color: var(--dove-gold); }
 /* the hero dove's colours by region (read by site.js; the hero is green in both themes, so one set serves both):
-   cream body, a bright olive green for the branch (6.8:1 on the hero), and the hat in the Colombian flag's bands.
-   The flag's blue (#003893) is lightened to #3B6FD6 so it reads on the dark green (1.6:1 → 3.6:1); the yellow
-   (11.6:1) and red (3.0:1) are the flag's own. */
+   cream body (the nav logo's dove colour), a bright olive green for the branch (6.8:1 on the hero), and the hat in the
+   Colombian flag's bands. The flag's blue (#003893) is lightened to #3B6FD6 so it reads on the dark green
+   (1.6:1 → 3.6:1); the yellow (11.6:1) and red (3.0:1) are the flag's own. */
 .hero-dove { --dove-body: var(--cream); --dove-leaf: #7FB069; --hat-yellow: #FCD116; --hat-blue: #3B6FD6; --hat-red: #CE1126; }
 .hero-bird-static {
   position: absolute; left: 0; top: 0; margin: 0; color: var(--dove-gold); white-space: pre;
@@ -675,34 +678,77 @@ header {
 .stat-label { font-size: 9.5px; color: var(--on-dark-3); font-weight: 500; margin-top: 8px; letter-spacing: 1.4px; text-transform: uppercase; line-height: 1.35; }
 .stat-back-detail { font-size: 12.5px; color: var(--on-dark-2); line-height: 1.6; }
 
+/* Achievements tape under the hero (TICKER, top of the script), styled like a market ticker: a thin band on the hero's
+   green, small uppercase monospace, names in cream, figures in gold, ▲ in a muted market green (6.6:1 on the band),
+   thin bars between items. The script repeats the set so each half of the track covers the band and slides one half,
+   linear and forever (so the loop never jumps); hover or keyboard focus pauses it. Reduced motion (or no script):
+   one static set that scrolls sideways. */
+.ticker { --tk-up: #5DB27C; --tk-down: #E07A6E; background: var(--forest); border-block: 1px solid var(--line-dark); padding: 13px 0; }
+/* it sits between two page sections, a full-width divider band: deep green on the cream page, a step up from the
+   page (with its hairlines) on the dark one */
+[data-theme="dark"] .ticker { background: var(--green-800); border-color: var(--line-dark-strong); }
+.ticker + .section { padding-top: 88px; }   /* the same space below the band as "Where I fit" leaves above it (88px) */
+.ticker[hidden] { display: none; }
+.ticker-viewport { overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--line-dark-strong) transparent; }
+.ticker-track { display: flex; width: max-content; }
+.ticker-set { list-style: none; margin: 0; padding: 0 0 0 24px; display: flex; flex-shrink: 0; }
+.ticker-item {
+  display: block; white-space: pre;   /* inline layout (a flex row would drop the spaces between words) */
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: calc(12px / var(--content-scale)); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--cream);
+}
+/* the separator is a character (a 1px bar drawn in CSS could drop out at some sub-pixel positions as the tape moves) */
+.ticker-sep { margin: 0 22px; color: rgba(245,239,227,0.34); }
+.ticker:not(.is-moving) .ticker-item:last-child .ticker-sep { visibility: hidden; }   /* static row: nothing after the last item */
+.ticker-num { color: var(--brass-hi); }
+.ticker-up, .ticker-down { margin-right: 1px; font-size: 0.85em; }
+.ticker-up { color: var(--tk-up); }
+.ticker-down { color: var(--tk-down); }
+.ticker.is-moving .ticker-viewport {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%);
+          mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%);
+}
+.ticker.is-moving .ticker-set { padding-left: 0; }
+.ticker.is-moving .ticker-track { animation: tickerMove 60s linear infinite; will-change: transform; }   /* duration: set by the script from the set's width */
+.ticker.is-moving .ticker-viewport:hover .ticker-track,
+.ticker.is-moving .ticker-viewport:focus .ticker-track { animation-play-state: paused; }
+.ticker-viewport:focus-visible { outline: 2px solid var(--brass-hi); outline-offset: 4px; }
+@keyframes tickerMove { to { transform: translateX(-50%); } }
+
 /* Logo strip under the hero: logos from LOGOS (top of the script), each falling back to a serif wordmark. Logos sit
    straight on the green band in their brand colours; where a brand's dark ink would vanish on green, LOGOS points at
-   an "-on-dark" file with only those parts turned cream (#EFEBE1). Without the marquee (reduced motion) they wrap,
-   centred; two even columns below 768px. */
+   an "-on-dark" file with only those parts turned cream (#EFEBE1). The marquee runs the full width of the screen;
+   --logo-scale sizes every logo (LOGOS boxes × the scale), larger on desktop, smaller on phones. Without the marquee
+   (reduced motion) the logos sit in one static row that scrolls sideways (centred when it fits). */
 .logo-strip { background: var(--hero-bg); border-top: 1px solid var(--line-dark); border-bottom: 1px solid var(--line-dark); padding: 30px 0 34px; }
 .logo-strip-label {
   text-align: center; font-size: 10px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase;
   color: var(--brass-hi); margin: 0 0 18px;
 }
-.logo-row { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px var(--logo-gap); }
-.logo-strip { --logo-gap: 56px; }
-.logo-slot { min-height: 56px; display: flex; align-items: center; justify-content: center; }   /* the tallest logo box, so nothing shifts as files load */
+.logo-row { list-style: none; display: flex; flex-wrap: nowrap; justify-content: center; align-items: center; gap: var(--logo-gap); }
+.logo-strip { --logo-gap: 88px; --logo-scale: 1.4; --logo-fade: min(10%, 180px); }
+@media (max-width: 1280px) { .logo-strip { --logo-gap: 72px; --logo-scale: 1.25; } }   /* laptops */
+.logo-slot { min-height: calc(52px * var(--logo-scale)); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }   /* the tallest logo box, so nothing shifts as files load */
+.logo-strip:not(.is-marquee) .logo-marquee { overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--line-dark-strong) transparent; }
+.logo-strip:not(.is-marquee) .logo-track { width: max-content; margin-inline: auto; padding: 0 32px 6px; }
 /* Marquee (the script adds .is-marquee unless reduced motion is on; without it the row above stays static and
    centred). The set is repeated until the strip is covered at every point of the loop (copies are aria-hidden),
    each set ends with one gap of padding so copies tile exactly, and the track slides one set's width left to
    right, linear, forever. Hover or keyboard focus pauses it. */
 .logo-strip.is-marquee .logo-marquee {
-  overflow: hidden; border-radius: 4px;
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
-          mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--logo-fade), #000 calc(100% - var(--logo-fade)), transparent 100%);
+          mask-image: linear-gradient(to right, transparent 0, #000 var(--logo-fade), #000 calc(100% - var(--logo-fade)), transparent 100%);
 }
 .logo-strip.is-marquee .logo-track { display: flex; width: max-content; animation: logoDrift 35s linear infinite; will-change: transform; }
-.logo-strip.is-marquee .logo-row { display: flex; flex-wrap: nowrap; flex-shrink: 0; padding-right: var(--logo-gap); }
+.logo-strip.is-marquee .logo-row { flex-shrink: 0; padding-right: var(--logo-gap); }
 .logo-strip.is-marquee .logo-marquee:hover .logo-track,
 .logo-strip.is-marquee .logo-marquee:focus-within .logo-track { animation-play-state: paused; }
 .logo-marquee:focus-visible { outline-offset: 6px; }
 @keyframes logoDrift { from { transform: translateX(calc(-1 * var(--set-w, 0px))); } to { transform: none; } }   /* duration: set by the script from the set's width */
-.logo-pair { gap: 12px; }   /* HackMIT + MIT read as one item */
+.logo-pair { gap: calc(12px * var(--logo-scale)); }   /* HackMIT + MIT read as one item */
 .logo-item { display: flex; align-items: center; min-width: 0; }
 /* width and height come from LOGOS (explicit attributes, so nothing shifts); the file is shown in its own colours */
 .logo-item img { display: block; max-width: 100%; object-fit: contain; }
@@ -711,18 +757,18 @@ header {
    centring work as for any other logo. */
 .logo-item[data-logo="cpc"] img {
   clip-path: inset(14.06% 58.74% 14.06% 5.32%);
-  margin: -8.23px -68.73px -8.23px -6.23px;
+  margin: calc(-8.23px * var(--logo-scale)) calc(-68.73px * var(--logo-scale)) calc(-8.23px * var(--logo-scale)) calc(-6.23px * var(--logo-scale));
   max-width: none;   /* the box is emblem-sized, but the image itself must keep its full width */
 }
 .logo-item[data-logo="wecode"] img { object-fit: cover; }   /* the file is a square with wide margins: show the lettering band */
 /* "HARVARD" before the WECode mark (the asset has no university name): bold caps,
    in the strip's cream; the image's alt already says "Harvard WECode", so this text is hidden from screen readers */
 .logo-prefix {
-  font-family: var(--font-body); font-size: 20px; font-weight: 600; line-height: 1;
+  font-family: var(--font-body); font-size: calc(20px * var(--logo-scale)); font-weight: 600; line-height: 1;
   letter-spacing: 0.08em; text-transform: uppercase; color: #efe7d8;
 }
-.logo-lockup { gap: 8px; }   /* HARVARD and the mark read as one logo, tighter than the HackMIT + MIT pair */
-.logo-lockup .logo-prefix { margin-right: -5px; }   /* the mark's file has ~5px of empty margin on its left; the visible gap stays 8px */
+.logo-lockup { gap: calc(8px * var(--logo-scale)); }   /* HARVARD and the mark read as one logo, tighter than the HackMIT + MIT pair */
+.logo-lockup .logo-prefix { margin-right: calc(-5px * var(--logo-scale)); }   /* the mark's file has ~5px of empty margin on its left; the visible gap stays 8px */
 .logo-word {
   font-family: var(--font-display); font-size: 23px; font-weight: 600; letter-spacing: 0.4px;
   color: var(--cream); text-align: center; line-height: 1.15;
@@ -731,11 +777,40 @@ header {
 /* Sections are open, editorial pages: no card surfaces, items separated by --rule hairlines. Content inside a
    section is drawn straight on the page, so the "on cream" ink, brass and line tokens take the page's values. */
 .section { padding: 140px 0; }
+/* the homepage: one rhythm between sections (the same padding top and bottom, so every gap is equal; ~173px on screen),
+   "Where I fit" and the band after the ticker included */
+.page-home .section, .page-home .section.fit-section, .page-home .ticker + .section { padding: 96px 0; }
+.page-home #about.section { padding: 120px 0; }   /* a little more air around About */
 .section:not(.contact-section) {
   --ink: var(--page-ink); --ink-2: var(--page-ink-2); --ink-3: var(--page-ink-3);
   --brass-ink: var(--page-accent); --line: var(--rule); --focus: var(--page-accent);
 }
 .container { max-width: 1320px; margin: 0 auto; padding: 0 48px; }
+/* The homepage: every section's container spans the nav bar's width (--page-max / --page-pad), centred; the sections sit
+   inside .content-zoom, so the sizes are divided by its scale to land on the nav's edges exactly. The Impact teaser
+   keeps its own width. */
+.page-home .content-zoom .container:not(.impact-teaser-inner) {
+  max-width: calc(var(--page-max) / var(--content-scale));
+  padding-left: calc(var(--page-pad) / var(--content-scale)); padding-right: calc(var(--page-pad) / var(--content-scale));
+}
+/* and the section headers (mark, eyebrow, title, subtitle) are centred (matched by their title: the reveal classes are
+   dropped once the entrance plays) */
+.page-home .section > .container > :first-child:has(> .section-title) { text-align: center; }
+.page-home .section > .container > :first-child:has(> .section-title) .section-sub { margin-left: auto; margin-right: auto; }
+/* the wider sections still keep long lines to a reading width */
+.page-home .exp-bullets { max-width: calc(780px / var(--content-scale)); }
+.page-home .edu-card { max-width: none; }
+.page-home .edu-card > :first-child { max-width: calc(760px / var(--content-scale)); }
+/* Conferences: the header is wrapped with its route map (.conf-head); centre it in a symmetric grid, the map in the
+   right-hand column (an empty one on the left keeps the header truly centred); stacked, the map centres under it */
+.page-home .conf-head { grid-template-columns: minmax(0, 1fr) minmax(0, 560px) minmax(0, 1fr); }
+.page-home .conf-head > :first-child { grid-column: 2; text-align: center; }
+.page-home .conf-head > :first-child .section-sub { margin-left: auto; margin-right: auto; }
+.page-home .conf-head .route-map { grid-column: 3; justify-self: end; }
+@media (max-width: 1100px) {
+  .page-home .conf-head { grid-template-columns: minmax(0, 1fr); }
+  .page-home .conf-head > :first-child, .page-home .conf-head .route-map { grid-column: 1; justify-self: center; }
+}
 
 .section-label {
   display: inline-flex; align-items: center; gap: 14px;
@@ -809,27 +884,46 @@ header {
 .reveal-delay-4 { --d: 320ms; }
 .reveal-delay-5 { --d: 400ms; }
 
-/* Photo on the left, story and fact sheet on the right; both columns start at the same top edge */
+/* About: the standard section header (the constellation mark, a "SOBRE MÍ" eyebrow, the title), centred, then the
+   photo and its caption beside the story */
+/* two columns across the full container: the photo ~45%, the story ~55%, 64px apart, both starting at the same top edge;
+   stacked (photo, then story) on tablets and phones */
 .about-grid {
-  display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr);
-  gap: 72px; align-items: start; margin-top: 56px;
+  display: grid; grid-template-columns: minmax(0, 45fr) minmax(0, 55fr); gap: calc(64px / var(--content-scale));
+  align-items: center; margin-top: calc(48px / var(--content-scale));   /* the shorter story centred against the photo */
 }
+@media (max-width: 1024px) { .about-grid { grid-template-columns: minmax(0, 1fr); gap: calc(36px / var(--content-scale)); } }
+/* The photo: the whole landscape file (4:3), so the camera rig on the left that shows the interview stays in frame, with
+   one thin gold edge, the cards' 4px corners and a soft shadow */
+.about-figure { width: 100%; margin: 0; }
 /* The About photo opens in the lightbox, like the conference photos: zoom-in cursor, the expand cue on hover or
    keyboard focus, and the same slow zoom on the photo (clipped to the frame's rounded corners) */
 .about-shot {
-  display: block; width: 100%; max-width: 480px; padding: 0; border: 0; background: none; font: inherit; color: inherit;
-  position: relative; border-radius: 12px; overflow: hidden; cursor: zoom-in;
+  display: block; width: 100%; padding: 0; background: none; font: inherit; color: inherit;
+  position: relative; overflow: hidden; cursor: zoom-in;   /* the expand cue sits in its top-right corner, 12px in */
+  border: 1px solid var(--brass); border-radius: 4px;
+  box-shadow: 0 34px 64px -30px rgba(14,31,22,0.38), 0 12px 26px -16px rgba(14,31,22,0.16);   /* soft and deep: lifted off the page */
 }
+[data-theme="dark"] .about-shot { box-shadow: 0 36px 70px -28px rgba(0,0,0,0.7), 0 12px 28px -14px rgba(0,0,0,0.4); }
 .about-shot .about-photo { transition: transform 0.75s cubic-bezier(.22,1,.36,1); }
 .about-shot:hover .about-photo, .about-shot:focus-visible .about-photo { transform: scale(1.04); }
 .about-picture { display: block; }
-.about-photo {
-  display: block; width: 100%; max-width: 480px; height: auto; aspect-ratio: 4 / 3;
-  object-fit: cover; object-position: center;
-  border-radius: 12px; border: 1px solid var(--brass);
-}
-.about-text p { font-size: var(--fs-body); line-height: 1.7; color: var(--page-ink-2); margin-bottom: 20px; font-weight: 300; max-width: 34rem; }
+.about-photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }   /* the whole file: the camera rig on the left, room on her right */
+.about-text { max-width: none; }
+.about-text p { font-size: var(--fs-body); line-height: 1.7; color: var(--page-ink-2); margin-bottom: 20px; font-weight: 300; }
 .about-text p:last-child { margin-bottom: 0; }
+/* "Sobre mí" just above the heading, styled like the site's other eyebrow labels */
+.section-eyebrow {
+  font-size: var(--fs-label); font-weight: 600; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--page-accent); margin: 0 0 12px;
+}
+/* the lead: the opening line in the body font, a step larger and darker than the paragraphs; the story's last clause
+   keeps the body font, in gold */
+.content-zoom .about-text .about-lead {
+  font-family: var(--font-display); font-weight: 600; letter-spacing: -0.3px;   /* the headings' serif, upright: the column's focal point */
+  font-size: clamp(calc(28px / var(--content-scale)), calc(2.6vw / var(--content-scale)), calc(38px / var(--content-scale))); line-height: 1.18;
+  color: var(--page-ink); margin-bottom: calc(26px / var(--content-scale));
+}
 #about .section-title, #experience .section-title, #projects .section-title,
 #skills .section-title, #conferences .section-title, #education .section-title { line-height: 1.15; }
 /* Optional pieces driven by SITE (top of the script): they stay hidden until their data is filled in */
@@ -2214,7 +2308,7 @@ dialog { color: inherit; }
    Body text is floored at 14px on screen: copy that was 14px+ never renders smaller than 14px, and copy
    that was already under 14px keeps its current on-screen size. Divide by the scale to undo the zoom. */
 .content-zoom { zoom: var(--content-scale); }
-.content-zoom .about-text p       { font-size: max(15px, calc(14px / var(--content-scale))); }
+.content-zoom .about-text p       { font-size: calc(18px / var(--content-scale)); line-height: 1.75; }   /* 18px on screen: the About block is wider */
 .content-zoom .section-sub        { font-size: max(16px, calc(15px / var(--content-scale))); }
 .content-zoom .exp-bullets li     { font-size: calc(13.5px / var(--content-scale)); }
 .content-zoom .impact-story       { font-size: max(14px, calc(13.5px / var(--content-scale))); }
@@ -2259,7 +2353,7 @@ dialog { color: inherit; }
 @media (min-width: 1181px) { .logo-name { white-space: nowrap; } }
 @media (min-width: 1181px) and (max-width: 1440px) {
   nav a { padding: 9px 9px; letter-spacing: 0.2px; }
-  .header-inner { padding: 0 32px; }
+  :root { --page-pad: 32px; }
 }
 @media (max-width: 1240px) {
   .showcase-arrow { --arrow: 36px; }
@@ -2286,15 +2380,16 @@ dialog { color: inherit; }
   .conf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 768px) {
-  .logo-strip { --logo-gap: 40px; }
-  .logo-strip:not(.is-marquee) .logo-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; }
-  .logo-strip:not(.is-marquee) .logo-row { grid-auto-flow: row dense; }
-  .logo-strip:not(.is-marquee) .logo-lockup { grid-column: 1 / -1; }   /* HARVARD + WECode is too wide for half a row; spanning it (dense flow fills the gap it leaves) evens the grid */
+  .logo-strip { --logo-gap: 52px; --logo-scale: 1.1; --logo-fade: 12%; }
+  .logo-strip:not(.is-marquee) .logo-track { padding: 0 20px 6px; }
   .logo-word { font-size: 19px; }
   .section { padding: 96px 0; }
+  .page-home .section, .page-home .section.fit-section, .page-home .ticker + .section { padding: 72px 0; }
   .value-grid { grid-template-columns: 1fr; gap: 32px; }
   .about-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; margin-top: 44px; }
-  .about-photo, .about-shot { max-width: none; }
+  /* stacked: header, the arch (centred, with room on the right for its outline), "Off the clock", then the story */
+  .about-grid { gap: 40px; margin-top: 40px; }   /* the photo spans the content width, the story below */
+  .ticker-sep { margin: 0 16px; }
   .skills-grid, .conf-grid { margin-top: 44px; }
   /* Experience: one column, the date above the role */
   .timeline { margin-top: 48px; }
@@ -2354,7 +2449,7 @@ dialog { color: inherit; }
   .hero-left { padding: 110px 24px 52px; }
   .hero-id { flex-direction: column; align-items: flex-start; }
   .hero-id li + li::before { display: none; }
-  .header-inner { padding: 0 20px; }
+  :root { --page-pad: 20px; }
   .container { padding: 0 24px; }
   .modal-inner { padding: 30px 22px 26px; }
   .lightbox-prev, .lightbox-next { top: auto; bottom: 24px; transform: none; }
@@ -2377,7 +2472,6 @@ dialog { color: inherit; }
 }
 @media (max-width: 400px) {
   .logo-wrap > div:last-child { display: none; }
-  .logo-strip:not(.is-marquee) .logo-row { gap: 16px 10px; }
   .logo-word { font-size: 16px; letter-spacing: 0.2px; }
 }
 
