@@ -330,10 +330,10 @@ header:not(.scrolled):not(.header--plain) .recruiter-pill:hover { background: tr
 }
 @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.25} }
 
-/* One green canvas for the whole hero (both themes): mesh, grid, a brass glow behind the portrait, light grain and
+/* One green canvas for the whole hero (both themes): mesh, a brass glow behind the portrait, light grain and
    the chart-to-network motif sit behind the two columns */
 .hero {
-  min-height: 100vh;
+  min-height: 0;   /* sized by its content (the Impact page's hero still fills the screen, below) */
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
   position: relative; overflow: hidden;
@@ -361,10 +361,9 @@ header:not(.scrolled):not(.header--plain) .recruiter-pill:hover { background: tr
 
 .hero-left {
   --hero-pad-x: clamp(40px, 5vw, 80px);
-  min-height: 100vh;
   display: flex; flex-direction: column;
   justify-content: center; align-items: center;
-  padding: calc(var(--nav-h) + 72px) var(--hero-pad-x) 80px;
+  padding: calc(var(--nav-h) + 40px) var(--hero-pad-x) 56px;
   position: relative; z-index: 1;
 }
 
@@ -379,22 +378,6 @@ header:not(.scrolled):not(.header--plain) .recruiter-pill:hover { background: tr
 @keyframes meshPulse {
   from { opacity: 0.7; }
   to   { opacity: 1; }
-}
-
-.hero-grid {
-  position: absolute; inset: 0; z-index: 0; pointer-events: none;
-  background-image:
-    linear-gradient(rgba(245,239,227,0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(245,239,227,0.035) 1px, transparent 1px);
-  background-size: 60px 60px;
-}
-
-.hero-corner {
-  position: absolute; top: calc(var(--nav-h) + 28px); right: 28px;
-  font-family: var(--font-body); font-variant-numeric: tabular-nums;
-  font-size: 9px; color: rgba(212,181,125,0.35);
-  letter-spacing: 2px; text-transform: uppercase; z-index: 2;
-  writing-mode: vertical-rl;
 }
 
 /* The hero dove above the name (initAsciiBird in Assets/js/site.js): gold ASCII on the green hero (dense glyphs full
@@ -522,7 +505,7 @@ header:not(.scrolled):not(.header--plain) .recruiter-pill:hover { background: tr
 .hero-right {
   display: flex; flex-direction: column;
   justify-content: center; align-items: center;
-  padding: calc(var(--nav-h) + 48px) 56px 64px 56px;
+  padding: calc(var(--nav-h) + 40px) 56px 56px 56px;
   position: relative; z-index: 1;
   --shot-w: clamp(240px, 27vw, 430px);
 }
@@ -780,7 +763,7 @@ header {
 /* the homepage: one rhythm between sections (the same padding top and bottom, so every gap is equal; ~173px on screen),
    "Where I fit" and the band after the ticker included */
 .page-home .section, .page-home .section.fit-section, .page-home .ticker + .section { padding: 96px 0; }
-.page-home #about.section { padding: 120px 0; }   /* a little more air around About */
+.page-home #about.section { padding: 120px 0 48px; }   /* a little more air above About; "Where I fit" follows close below, as its companion */
 .section:not(.contact-section) {
   --ink: var(--page-ink); --ink-2: var(--page-ink-2); --ink-3: var(--page-ink-3);
   --brass-ink: var(--page-accent); --line: var(--rule); --focus: var(--page-accent);
@@ -938,46 +921,74 @@ header {
 .testimonials .highlight-box { margin: 0; }
 .testimonials blockquote { margin: 0; }
 .testimonials figcaption { margin-top: 10px; font: 600 11px var(--font-body); font-style: normal; letter-spacing: 1.2px; text-transform: uppercase; color: var(--page-accent); }
-/* "Where I fit" (FIT_ROLES at the top of the script): role lanes on the value-card style, each bullet links to its proof */
+/* "Where I fit" (#fit in the markup): four lane cards, 2 × 2 across the nav's width (one column on phones), the two in
+   a row equally tall. Each card: cream, its top edge the constellation line, then the icon in a tinted circle, the title
+   with a short underline, the pitch, a hairline and the evidence links. Each lane has one jewel-tone accent (--acc:
+   emerald, sapphire, bronze, oxblood) for its outline, constellation, icon, underline and arrows; on the dark page the
+   accents are lightened so they stay visible. */
 .section.fit-section { padding: 40px 0 88px; }
+.page-home .section.fit-section { padding-top: 48px; }
 .fit-section .section-sub { max-width: 640px; }
-.fit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 48px; }   /* four lanes: 2 × 2 */
-/* a lane's card: a hairline border (its top edge is the constellation rule), generous padding; on hover a faint gold
-   glow and a 2px lift (a transform, so nothing around it moves) */
-.fit-lane { display: flex; }
-.fit-card {
-  position: relative; flex: 1; padding: 40px; border: 1px solid var(--page-line); border-top-color: transparent; border-radius: 4px;
-  transition: transform 0.35s cubic-bezier(.22,1,.36,1), box-shadow 0.35s ease, border-color 0.35s ease;
+.lane-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; margin-top: 56px; }   /* the two cards in a row share a height */
+.lane {
+  --acc: #1F5A3F; --lane-bg: #fbf8f2;
+  position: relative; display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: 40px;
+  background: var(--lane-bg); border-radius: 10px;
+  border: 1.5px solid color-mix(in srgb, var(--acc) 40%, transparent); border-top-color: transparent;   /* the constellation is its top edge */
+  box-shadow: 0 10px 28px -18px rgba(40,30,15,0.18);
+  transition: translate 0.35s cubic-bezier(.22,1,.36,1), box-shadow 0.35s ease, border-color 0.35s ease;
 }
-.fit-card:hover { transform: translateY(-2px); border-color: rgba(184,150,92,0.32); border-top-color: transparent; box-shadow: 0 18px 44px -24px rgba(212,181,125,0.35), 0 0 0 1px rgba(212,181,125,0.06); }
-.c-rule { position: absolute; left: -1px; right: -1px; top: -6px; height: 12px; pointer-events: none; color: var(--brass); }
+.lane[data-color="blue"]  { --acc: #2A4A80; }
+.lane[data-color="ochre"] { --acc: #9A7330; }
+.lane[data-color="red"]   { --acc: #7A2C30; }
+[data-theme="dark"] .lane { --lane-bg: #15221b; --acc-dark: color-mix(in srgb, var(--acc) 58%, #f5efe3); box-shadow: 0 12px 30px -18px rgba(0,0,0,0.6); border-color: color-mix(in srgb, var(--acc-dark) 40%, transparent); border-top-color: transparent; }
+/* hover: a 3px lift (the translate property, so it never fights the scroll reveal's transform), a soft shadow, and the
+   outline in full colour */
+.lane:hover { translate: 0 -3px; border-color: var(--acc); border-top-color: transparent; box-shadow: 0 20px 40px -20px rgba(40,30,15,0.28); }
+[data-theme="dark"] .lane:hover { border-color: var(--acc-dark); border-top-color: transparent; box-shadow: 0 22px 44px -20px rgba(0,0,0,0.7); }
+/* the accent, resolved per theme */
+.lane { --a: var(--acc); }
+[data-theme="dark"] .lane { --a: var(--acc-dark); }
+/* the icon in a small circle tinted with the accent */
+.lane .fit-icon { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 20px; border-radius: 50%; color: var(--a); background: color-mix(in srgb, var(--a) 10%, transparent); }
+.fit-glyph { display: block; width: 26px; height: 26px; overflow: visible; }
+.fit-glyph path { fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linejoin: round; stroke-linecap: round; }
+.fit-glyph circle { fill: currentColor; }
+.lane-title { font-family: var(--font-display); font-size: clamp(22px, 1.9vw, 27px); font-weight: 600; line-height: 1.2; letter-spacing: -0.2px; color: var(--page-ink); }
+.lane-title::after { content: ''; display: block; width: 40px; height: 2px; margin-top: 12px; border-radius: 1px; background: var(--a); }   /* the short underline */
+.lane-pitch { margin-top: 16px; font-size: 15px; line-height: 1.65; color: var(--page-ink-3); text-wrap: pretty; }
+.lane .fit-evidence { list-style: none; display: grid; gap: 12px; width: 100%; margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--page-line); }
+.lane .fit-evidence li { font-size: 15px; line-height: 1.6; }
+/* the constellation line along the top edge, in the accent: drawn left to right (.is-drawn), each dot popping in as the
+   line reaches it */
+.c-rule { position: absolute; left: -1.5px; right: -1.5px; top: -6px; height: 12px; pointer-events: none; color: var(--a); }
 .c-rule svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; clip-path: inset(0 100% 0 0); transition: clip-path 0.7s cubic-bezier(.65,0,.35,1) calc(var(--i, 0) * 150ms); }
-.c-rule path { fill: none; stroke: currentColor; stroke-width: 1; stroke-opacity: 0.6; vector-effect: non-scaling-stroke; }
+.c-rule path { fill: none; stroke: currentColor; stroke-width: 1.4; vector-effect: non-scaling-stroke; }
 .c-rule i {
-  position: absolute; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; background: currentColor;
+  position: absolute; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%; background: currentColor;
   transform: scale(0); transition: transform 0.3s cubic-bezier(.34,1.56,.64,1) calc(var(--i, 0) * 150ms + var(--at) * 650ms);
 }
-.c-rule i.is-big { width: 6px; height: 6px; margin: -3px 0 0 -3px; }
+.c-rule i.is-big { width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; }
 .c-rule.is-drawn svg { clip-path: inset(0 0 0 0); }
 .c-rule.is-drawn i { transform: scale(1); }
-@media (prefers-reduced-motion: reduce) { .c-rule svg, .c-rule i { transition: none; } .fit-card { transition: none; } .fit-card:hover { transform: none; } }
-.fit-icon { margin-bottom: 18px; color: var(--page-accent); }
-.fit-glyph { display: block; width: 28px; height: 28px; overflow: visible; }
-.fit-glyph path { fill: none; stroke: currentColor; stroke-width: 1; stroke-linejoin: round; stroke-linecap: round; stroke-opacity: 0.85; }
-.fit-glyph circle { fill: currentColor; }
-.fit-title { font-family: var(--font-display); font-size: clamp(21px, 1.7vw, 24px); font-weight: 600; line-height: 1.2; color: var(--page-ink); margin-bottom: 10px; letter-spacing: -0.2px; }
-.fit-pitch { font-size: 13.5px; line-height: 1.65; color: var(--page-ink-3); font-weight: 300; text-wrap: pretty; }
-.fit-evidence { list-style: none; margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--page-line); display: grid; gap: 12px; }
-.fit-evidence li { font-size: 13px; line-height: 1.6; }
-/* evidence links: plain text with a gold arrow; on hover the text brightens, a gold underline appears and the arrow
-   steps right */
-.fit-evidence a { position: relative; display: inline-block; padding-left: 20px; color: var(--page-ink-2); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; text-decoration-thickness: 1px; transition: color 0.2s ease, text-decoration-color 0.2s ease; }
-.fit-evidence a::before { content: '→'; position: absolute; left: 0; top: 0; color: var(--page-accent); transition: transform 0.2s ease; }
-.fit-evidence a:hover { color: var(--page-ink); text-decoration-color: var(--page-accent); }
+.lane:nth-child(2) .c-rule { --i: 1; } .lane:nth-child(3) .c-rule { --i: 2; } .lane:nth-child(4) .c-rule { --i: 3; }
+/* evidence links: plain text with an arrow in the lane's accent; on hover the text darkens, an underline in the accent
+   appears and the arrow steps right */
+.fit-evidence a { position: relative; display: inline-block; padding-left: 22px; color: var(--page-ink-2); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; text-decoration-thickness: 1px; transition: color 0.2s ease, text-decoration-color 0.2s ease; }
+.fit-evidence a::before { content: '→'; position: absolute; left: 0; top: 0; color: var(--a, var(--page-accent)); transition: transform 0.2s ease; }
+.fit-evidence a:hover { color: var(--page-ink); text-decoration-color: var(--a, var(--page-accent)); }
 .fit-evidence a:hover::before { transform: translateX(4px); }
 .fit-evidence a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 2px; color: var(--page-ink); }
 .fit-open { margin-top: 26px; font-size: 13.5px; color: var(--page-ink-2); }
 .fit-open strong { font-size: 10px; font-weight: 700; letter-spacing: 2.2px; text-transform: uppercase; color: var(--page-accent); margin-right: 10px; }
+@media (max-width: 640px) {
+  .lane-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 44px; }
+  .lane { padding: 32px 24px 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lane, .c-rule svg, .c-rule i { transition: none; }
+  .lane:hover { translate: none; }
+}
 .highlight-box {
   border-left: 1px solid var(--brass);
   padding: 4px 0 4px 26px; margin-top: 36px; max-width: 680px;
@@ -1636,7 +1647,7 @@ html.globe-grabbing, html.globe-grabbing * { cursor: grabbing !important; -webki
 /* Desktop and tablet: the hero fills the first screen (below the fixed header), text and drawing centred together in
    it, so nothing below it shows until you scroll (the Highlights follow). The hero sits inside .content-zoom, so screen
    sizes are divided by --content-scale. --art-h is the drawing's height on screen. */
-.hero.hero--page { --art-h: clamp(560px, calc(100svh - var(--nav-h) - 140px), 680px); }
+.hero.hero--page { min-height: 100vh; --art-h: clamp(560px, calc(100svh - var(--nav-h) - 140px), 680px); }
 .hero--page .hero-left {
   position: relative; display: flex; flex-direction: column; --focus: var(--page-accent);
   padding: calc(var(--nav-h) / var(--content-scale)) 0 0;
@@ -2343,6 +2354,8 @@ dialog { color: inherit; }
 .content-zoom .value-card p,
 .content-zoom .org-item span,
 .content-zoom .fit-evidence li    { font-size: max(13px, calc(12.5px / var(--content-scale))); }
+.content-zoom .lane-pitch,
+.content-zoom .lane .fit-evidence li { font-size: calc(15px / var(--content-scale)); }   /* "Where I fit": 15px on screen */
 @media (max-width: 899px) { :root { --content-scale: 1; } }
 
 /* ─── RESPONSIVE ─── */
@@ -2396,8 +2409,6 @@ dialog { color: inherit; }
   .skills-grid { grid-template-columns: 1fr; }
   .edu-card { grid-template-columns: 1fr; }
   .value-grid { grid-template-columns: repeat(2, 1fr); }
-  .fit-grid { grid-template-columns: 1fr; }
-  .fit-card { padding: 32px 26px; }
   #side-nav, #quick-view { display: none; }
   .hero-right { padding: 56px 32px 72px; }
   .conf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -2408,6 +2419,7 @@ dialog { color: inherit; }
   .logo-word { font-size: 19px; }
   .section { padding: 96px 0; }
   .page-home .section, .page-home .section.fit-section, .page-home .ticker + .section { padding: 72px 0; }
+  .page-home .section.fit-section { padding-top: 40px; }
   .value-grid { grid-template-columns: 1fr; gap: 32px; }
   .about-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; margin-top: 44px; }
   /* stacked: header, the arch (centred, with room on the right for its outline), "Off the clock", then the story */
@@ -2487,7 +2499,6 @@ dialog { color: inherit; }
   .logo-name { font-size: 16px; }
   .logo-wrap { gap: 10px; }
   .recruiter-pill::before { display: none; }
-  .hero-corner { display: none; }
   .filter-tab { padding: 7px 14px; }
 }
 @media (max-width: 400px) {
@@ -2506,8 +2517,8 @@ dialog { color: inherit; }
 }
 
 /* ── Intro overlay (runDoveIntro in Assets/js/site.js; first visit in a session, ~3s). Decorative and aria-hidden;
-   it never locks scrolling and the hero renders underneath from the start. Layers: the hero's green ground with its
-   grid (.intro-bg, which fades to reveal the page), the ASCII dove on a full-screen canvas, the name (a copy of the
+   it never locks scrolling and the hero renders underneath from the start. Layers: the hero's green ground
+   (.intro-bg, which fades to reveal the page), the ASCII dove on a full-screen canvas, the name (a copy of the
    hero name, so it can land exactly on it) and the role. If the script never runs, the CSS failsafe clears it. ── */
 #intro { display: none; }
 .intro-on #intro {
@@ -2516,16 +2527,12 @@ dialog { color: inherit; }
 }
 @keyframes introFailsafe { to { opacity: 0; visibility: hidden; pointer-events: none; } }
 .intro-bg { position: absolute; inset: 0; background: var(--hero-bg); }
-.intro-bg::before, .intro-bg::after { content: ''; position: absolute; inset: 0; pointer-events: none; }
+.intro-bg::before { content: ''; position: absolute; inset: 0; pointer-events: none; }
 .intro-bg::before {
   background:
     radial-gradient(circle at 50% 46%, rgba(212,181,125,0.12) 0%, rgba(184,150,92,0.05) 26%, transparent 52%),
     radial-gradient(ellipse 80% 60% at 20% 30%, rgba(26,48,36,0.55) 0%, transparent 60%),
     radial-gradient(ellipse 100% 100% at 50% 100%, rgba(7,16,11,0.6) 0%, transparent 70%);
-}
-.intro-bg::after {
-  background-image: linear-gradient(rgba(245,239,227,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(245,239,227,0.035) 1px, transparent 1px);
-  background-size: 60px 60px;
 }
 .intro-canvas { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; }   /* above the name: the dove flies out toward the viewer, in front of it */
 /* while the hero waits off to the right for the camera pan, its overflow must not widen the page (phones would zoom out) */

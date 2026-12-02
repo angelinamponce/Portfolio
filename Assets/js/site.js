@@ -773,7 +773,7 @@ document.addEventListener('DOMContentLoaded', initSectionMarks);
 //      over the top (an ellipse ~1.3× the name's width, spline-smoothed), banking into the turns, flapping harder as it
 //      climbs and gliding down, then lands on its perch with one broad beat and a soft settle (every 30–45s; 45–60s and
 //      a tighter loop on phones)
-//    · watches the cursor (mouse only): turns to face it when it has been on the other side for a moment, and hops
+//    · watches the cursor (mouse only): always faces right (like the nav dove), and hops
 //      8–12px away (one or two beats) when it comes within ~120px, settling back ~1.5s after it leaves (once per 4s)
 //    · scatters into gold dots when clicked / tapped / activated with Enter or Space, then re-forms (the intro's
 //      formation)
@@ -946,37 +946,21 @@ function heroDoveLife(dove) {
   btn.addEventListener('click', scatter);
   btn.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !busy) dove.flutter(); });   // the hover flutter it always had (mouse only)
 
-  // ── the hat (easter egg, like the nav logo's): on while the mouse is over the dove or it has keyboard focus; a tap
-  //    (which also scatters it) brings it on once the dove has re-formed, for a moment. A click sets it aside during
-  //    the scatter and it re-assembles after.
-  let hovered = false, focused = false, tapped = false, hatTimer = 0, tapTimer = 0;
+  // ── the hat: always on the perched dove. A click sets it aside during the scatter and it re-assembles after.
+  let hatTimer = 0;
   const SCATTER_MS = () => reduceMotion ? 700 : 1340;
-  const hatWanted = () => dove.setHat(hovered || focused || tapped);
-  btn.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hovered = true; hatWanted(); } });
-  btn.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { hovered = false; hatWanted(); } });
-  btn.addEventListener('focus', () => { focused = btn.matches(':focus-visible'); hatWanted(); });
-  btn.addEventListener('blur', () => { focused = false; hatWanted(); });
-  btn.addEventListener('pointerdown', e => {
-    if (e.pointerType === 'mouse') return;
-    clearTimeout(tapTimer); tapped = true;
-    tapTimer = setTimeout(() => { tapped = false; hatWanted(); }, SCATTER_MS() + 2000);
-  });
+  dove.setHat(true, true);
   btn.addEventListener('click', () => {
     dove.setHat(false, true); clearTimeout(hatTimer);
-    hatTimer = setTimeout(hatWanted, SCATTER_MS());
+    hatTimer = setTimeout(() => dove.setHat(true), SCATTER_MS());
   });
 
-  // ── the cursor: facing and startle (mouse only)
+  // ── the cursor: startle (mouse only). The perched dove always faces right, like the nav logo's dove.
   if (mouse) {
-    let side = 1, faceTimer = 0, pending = false;
+    let pending = false;
     const check = () => {
       pending = false;
       if (introOn() || !heroInView) return;
-      const P = perch(), want = mx < P.x - P.w * 0.15 ? -1 : mx > P.x + P.w * 0.15 ? 1 : side;
-      if (want !== side) {   // turn after the cursor has stayed on the other side for a moment
-        side = want; clearTimeout(faceTimer);
-        faceTimer = setTimeout(() => { if (!busy) dove.setFacing(side); }, side === -1 ? 1000 : 400);
-      }
       if (nearBird(mx, my, 120) && performance.now() - lastStartle > 4000) startle(mx, my);
     };
     window.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; if (!pending) { pending = true; requestAnimationFrame(check); } }, { passive: true });

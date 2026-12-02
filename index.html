@@ -60,7 +60,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="Assets/css/site.css?v=86">
+  <link rel="stylesheet" href="Assets/css/site.css?v=111">
   <style>
     /* fragment URLs resolve against the stylesheet's location, so this one stays with the SVG filter it points at */
     .gpa-dot { filter: url(#glow); }
@@ -188,10 +188,8 @@
 <main id="main" tabindex="-1">
 <section class="hero" id="hero">
   <div class="hero-mesh"></div>
-  <div class="hero-grid"></div>
   <div class="hero-glow"></div>
   <svg class="hero-motif" id="heroMotif" viewBox="0 0 1000 600" preserveAspectRatio="xMaxYMid meet" aria-hidden="true" focusable="false"></svg>
-  <div class="hero-corner" aria-hidden="true">Angelina Ponce · 2026</div>
   <div class="hero-left">
     <div class="hero-content">
       <!-- The dove above the name (decorative). The canvas is drawn by site.js (initAsciiBird); the text copy below is
@@ -351,7 +349,65 @@
   </div>
 </section>
 
-<!-- Achievements tape between the cream sections (after "Where I fit", which the script inserts after About), styled like a market ticker: items from TICKER (top of the script). The first set is read as a
+<!-- "Where I fit": four lane cards (icons and constellation lines drawn by the page script). Bullets link to their
+     proof: href is an anchor, data-project a project card's data-id (opens its modal). -->
+<section class="section fit-section" id="fit" aria-labelledby="fitTitle">
+  <div class="container">
+    <div class="sec-head reveal">
+      <h2 class="section-title" id="fitTitle">Where I <span class="accent--underline">fit</span></h2>
+      <div class="sec-divider" aria-hidden="true"><svg viewBox="0 0 56 14" width="56" height="14" focusable="false"><path d="M4 8 16 5 28 8 40 5 52 8"/><circle cx="4" cy="8" r="1.3"/><circle cx="16" cy="5" r="1.5"/><circle cx="28" cy="8" r="2.4"/><circle cx="40" cy="5" r="1.5"/><circle cx="52" cy="8" r="1.3"/></svg></div>
+      <p class="section-sub">Four lanes where my experience lines up, each linked to the work behind it.</p>
+    </div>
+    <!-- four lane cards, 2 × 2 (one column on phones), the two in a row equally tall: the constellation line along the top
+         edge (drawn by the page script), the icon, the title with a short underline, the pitch and the evidence links;
+         each card in its own jewel-tone accent (data-color) -->
+    <div class="lane-grid">
+      <article class="lane reveal reveal-delay-1" data-color="green" aria-labelledby="fit-title-0">
+        <span class="fit-icon" data-icon="trending-up" aria-hidden="true"></span>
+        <h3 class="lane-title" id="fit-title-0">Asset &amp; Wealth Management</h3>
+        <p class="lane-pitch">Asset management experience backed by equity research and finance training.</p>
+        <ul class="fit-evidence">
+          <li><a href="#exp-cpc">Asset Management Summer Analyst at Community Preservation Corporation</a></li>
+          <li><a href="#projects" data-project="equity" aria-haspopup="dialog">Lantheus (LNTH) equity research: WACC 9.8%, $130.00 price target</a></li>
+          <li><a href="#skills">SEO Careers Alternative Investment Banking track</a></li>
+        </ul>
+      </article>
+      <article class="lane reveal reveal-delay-2" data-color="blue" aria-labelledby="fit-title-1">
+        <span class="fit-icon" data-icon="code" aria-hidden="true"></span>
+        <h3 class="lane-title" id="fit-title-1">Product &amp; AI Builder</h3>
+        <p class="lane-pitch">Full-stack products built at hackathons, from AI literacy to prediction markets to financial planning.</p>
+        <ul class="fit-evidence">
+          <li><a href="#projects" data-project="promptforward" aria-haspopup="dialog">PromptForward: AI literacy platform that scores every prompt on efficiency (HackMIT 2026)</a></li>
+          <li><a href="#projects" data-project="polyhedge" aria-haspopup="dialog">PolyHedge: YHack finalist across five sponsor tracks</a></li>
+          <li><a href="#projects" data-project="prosperity" aria-haspopup="dialog">Prosperity: full-stack financial planning platform built in 24 hours (HackMIT 2025)</a></li>
+        </ul>
+      </article>
+      <article class="lane reveal reveal-delay-1" data-color="ochre" aria-labelledby="fit-title-2">
+        <span class="fit-icon" data-icon="layers" aria-hidden="true"></span>
+        <h3 class="lane-title" id="fit-title-2">Strategy &amp; Operations</h3>
+        <p class="lane-pitch">Portfolio monitoring, cost analysis and pipeline organization, plus building and running a student organization.</p>
+        <ul class="fit-evidence">
+          <li><a href="#exp-cpc">Monitored a $353M, 10,000+ unit portfolio with monthly DSCR analysis and watchlist tracking (CPC)</a></li>
+          <li><a href="#exp-brightshore">Organized and categorized a deal pipeline and ran a Microsoft licensing analysis projecting ~15% cost savings (Brightshore Capital)</a></li>
+          <li><a href="#exp-stackhacks">Manage a 10-member executive board and built an internship program from scratch (StackHacks)</a></li>
+        </ul>
+      </article>
+      <article class="lane reveal reveal-delay-2" data-color="red" aria-labelledby="fit-title-3">
+        <span class="fit-icon" data-icon="heart" aria-hidden="true"></span>
+        <h3 class="lane-title" id="fit-title-3">Mission-Driven AI &amp; Impact</h3>
+        <p class="lane-pitch">Bringing finance and AI to organizations that serve communities the market reaches last.</p>
+        <ul class="fit-evidence">
+          <li><a href="/impact/#impact-cpc">Affordable housing asset management across 35,000+ rent-regulated units (CPC)</a></li>
+          <li><a href="/impact/#impact-code-with-claude">Built a deepfake-safety tool on the Safety &amp; Rights track (Anthropic Code with Claude: Women in AI Hackathon)</a></li>
+          <li><a href="/impact/#impact-stackhacks">Co-founded StackHacks to open software engineering to underrepresented students</a></li>
+          <li><a href="/impact/">12+ years of community commitments, from Operation Smile to meal packing</a></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Achievements tape between the cream sections (after "Where I fit"), styled like a market ticker: items from TICKER (top of the script). The first set is read as a
      list; the copies that make the loop seamless are hidden from screen readers. -->
 <section class="ticker" aria-label="Highlights">
   <div class="ticker-viewport"><div class="ticker-track"><ul class="ticker-set"></ul></div></div>
@@ -637,7 +693,7 @@
       </div>
       <div class="skill-card skill-card-compact reveal reveal-delay-2">
         <h3>Competitions &amp; Recognition</h3>
-        <div class="skill-tags"><span class="skill-tag is-linked" data-projects="prosperity" tabindex="0" role="button" aria-label="HackMIT '26 &amp; '25: highlight related projects">HackMIT '26 &amp; '25</span><span class="skill-tag is-linked" data-projects="equity" tabindex="0" role="button" aria-label="Barclays Equity Research: highlight related projects">Barclays Equity Research</span><span class="skill-tag is-linked" data-projects="nike" tabindex="0" role="button" aria-label="EY TechX: highlight related projects">EY TechX</span><span class="skill-tag">BofA M&amp;A Competition</span></div>
+        <div class="skill-tags"><span class="skill-tag is-linked" data-projects="prosperity" tabindex="0" role="button" aria-label="HackMIT '26 &amp; '25: highlight related projects">HackMIT '26 &amp; '25</span><span class="skill-tag is-linked" data-projects="equity" tabindex="0" role="button" aria-label="Barclays Equity Research: highlight related projects">Barclays Equity Research</span><span class="skill-tag is-linked" data-projects="nike" tabindex="0" role="button" aria-label="EY TechX: highlight related projects">EY TechX</span></div>
       </div>
       </div>
       <div class="skill-card skill-card-lead reveal reveal-delay-2">
@@ -881,7 +937,7 @@
 </footer>
 
 <script src="Assets/js/impact.js?v=53"></script>
-<script src="Assets/js/site.js?v=45"></script>
+<script src="Assets/js/site.js?v=46"></script>
 <script>
 // ── Site settings. Each optional piece stays hidden until its value is filled in.
 const SITE = {
@@ -919,9 +975,8 @@ const LOGOS = {
   wecode:      { src: 'public/logos/wecode.png',      alt: 'Harvard WECode',                               w: 78,  h: 34 },  // a square file with wide margins: cropped to its lettering (see .logo-item[data-logo="wecode"]); reversed artwork, made for dark backgrounds
   anthropic:   { src: 'public/logos/anthropic-on-dark.svg', alt: 'Anthropic',                                    w: 122, h: 14 },  // all caps: its cap height matches the x-height of ColorStack and SEO Career
 };
-// ── "Where I fit": one card per lane, shown right after About (nothing renders when this is empty).
-// Each evidence bullet links to its proof: href is an anchor on the page, project is a project card's data-id (opens its modal).
-// The lane icons, redrawn in the constellation style: thin lines with small dots at the joints (one dot a little larger)
+// ── "Where I fit" (the #fit section in the markup): the lane icons, drawn into each card's .fit-icon[data-icon].
+// Redrawn in the constellation style: thin lines with small dots at the joints (one dot a little larger)
 const fitIcon = (lines, dots, big) => `<svg class="fit-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${lines.map(d => `<path d="${d}"/>`).join('')}${dots.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i === big ? 1.6 : 1.05}"/>`).join('')}</svg>`;
 const FIT_ICONS = {
   'trending-up': fitIcon(['M2.5 18.5 8.5 12.5 13 15.5 21 7', 'M15.5 7H21V12.5'], [[2.5, 18.5], [8.5, 12.5], [13, 15.5], [21, 7], [15.5, 7], [21, 12.5]], 3),
@@ -930,49 +985,6 @@ const FIT_ICONS = {
   heart: fitIcon(['M12 20.5 4 12.5 2.8 8.4 4.8 4.8 8.6 4 12 7.4 15.4 4 19.2 4.8 21.2 8.4 20 12.5Z'], [[12, 20.5], [4, 12.5], [2.8, 8.4], [4.8, 4.8], [8.6, 4], [12, 7.4], [15.4, 4], [19.2, 4.8], [21.2, 8.4], [20, 12.5]], 5),
   briefcase: fitIcon(['M3 8H21V19H3Z', 'M9 8V5H15V8'], [[3, 8], [21, 8], [21, 19], [3, 19], [9, 5], [15, 5]], 0),
 };
-const FIT_ROLES = [
-  {
-    title: 'Asset & Wealth Management',
-    icon: 'trending-up',
-    pitch: 'Asset management experience backed by equity research and finance training.',
-    evidence: [
-      { text: 'Asset Management Summer Analyst at Community Preservation Corporation', href: '#exp-cpc' },
-      { text: 'Lantheus (LNTH) equity research: WACC 9.8%, $130.00 price target', project: 'equity' },
-      { text: 'SEO Careers Alternative Investment Banking track and the BofA M&A Competition', href: '#skills' },
-    ],
-  },
-  {
-    title: 'Product & AI Builder',
-    icon: 'code',
-    pitch: 'Full-stack products built at hackathons, from AI literacy to prediction markets to financial planning.',
-    evidence: [
-      { text: 'PromptForward: AI literacy platform that scores every prompt on efficiency (HackMIT 2026)', project: 'promptforward' },
-      { text: 'PolyHedge: YHack finalist across five sponsor tracks', project: 'polyhedge' },
-      { text: 'Prosperity: full-stack financial planning platform built in 24 hours (HackMIT 2025)', project: 'prosperity' },
-    ],
-  },
-  {
-    title: 'Strategy & Operations',
-    icon: 'layers',
-    pitch: 'Portfolio monitoring, cost analysis and pipeline organization, plus building and running a student organization.',
-    evidence: [
-      { text: 'Monitored a $353M, 10,000+ unit portfolio with monthly DSCR analysis and watchlist tracking (CPC)', href: '#exp-cpc' },
-      { text: 'Organized and categorized a deal pipeline and ran a Microsoft licensing analysis projecting ~15% cost savings (Brightshore Capital)', href: '#exp-brightshore' },
-      { text: 'Manage a 10-member executive board and built an internship program from scratch (StackHacks)', href: '#exp-stackhacks' },
-    ],
-  },
-  {
-    title: 'Mission-Driven AI & Impact',
-    icon: 'heart',
-    pitch: 'Bringing finance and AI to organizations that serve communities the market reaches last.',
-    evidence: [   // each links to its row on /impact
-      { text: 'Affordable housing asset management across 35,000+ rent-regulated units (CPC)', href: '/impact/#impact-cpc' },
-      { text: 'Built a deepfake-safety tool on the Safety & Rights track (Anthropic Code with Claude: Women in AI Hackathon)', href: '/impact/#impact-code-with-claude' },
-      { text: 'Co-founded StackHacks to open software engineering to underrepresented students', href: '/impact/#impact-stackhacks' },
-      { text: '12+ years of community commitments, from Operation Smile to meal packing', href: '/impact/' },
-    ],
-  },
-];
 // ── "How I built it" in the project modals, keyed by project id. Every field is optional and an empty one renders
 // nothing; a project with no entry gets no section at all. Text fields take a string or a list of strings;
 // links is a list of { label, href }. The GitHub commit history link is added from the card's data-github.
@@ -1012,48 +1024,25 @@ const introOn = document.documentElement.classList.contains('intro-on');
       cap.textContent = [name, role].filter(Boolean).join(' · ');
       fig.append(q, cap); list.appendChild(fig);
     });
-    if (list.children.length && about) about.after(sec);
+    const after = document.getElementById('fit') || about;   // after "Where I fit", which sits directly under About
+    if (list.children.length && after) after.after(sec);
   }
-  // "Where I fit" goes in after testimonials so it lands directly under About
-  const about = document.getElementById('about');
-  if (FIT_ROLES.length && about) {
-    const sec = document.createElement('section');
-    sec.className = 'section fit-section'; sec.id = 'fit'; sec.setAttribute('aria-labelledby', 'fitTitle');
-    sec.innerHTML = '<div class="container"><div class="sec-head reveal"><h2 class="section-title" id="fitTitle">Where I <span class="accent--underline">fit</span></h2>' + SEC_DIVIDER
-      + '<p class="section-sub">Four lanes where my experience lines up, each linked to the work behind it.</p></div><div class="fit-grid"></div></div>';
-    const grid = sec.querySelector('.fit-grid');
-    // each lane: a card (the article keeps the scroll reveal; the inner card takes the hover lift) with a constellation
-    // rule drawn across its top, a constellation-style icon, the title, the pitch and its evidence links
-    FIT_ROLES.forEach(({ title, icon, pitch, evidence = [] }, i) => {
-      const lane = document.createElement('article'), card = document.createElement('div'), ic = document.createElement('div'), h = document.createElement('h3'), p = document.createElement('p'), ul = document.createElement('ul');
-      lane.className = `fit-lane reveal reveal-delay-${i % 2 + 1}`; lane.style.setProperty('--i', i);
-      card.className = 'fit-card'; card.innerHTML = constellationRule('fit-' + i);
-      ic.className = 'fit-icon'; ic.innerHTML = FIT_ICONS[icon] || FIT_ICONS.briefcase;
-      h.className = 'fit-title'; h.textContent = title; p.className = 'fit-pitch'; p.textContent = pitch || '';
-      ul.className = 'fit-evidence';
-      evidence.forEach(({ text, href, project }) => {
-        if (!text) return;
-        const li = document.createElement('li'), a = document.createElement('a');
-        a.textContent = text;
-        a.href = project ? '#projects' : href;
-        if (project) { a.dataset.project = project; a.setAttribute('aria-haspopup', 'dialog'); }
-        li.appendChild(a); ul.appendChild(li);
-      });
-      card.append(ic, h, p);
-      if (ul.children.length) card.appendChild(ul);
-      lane.appendChild(card); grid.appendChild(lane);
-    });
-    // the rules draw across the cards' tops, ~150ms apart, once the grid comes into view
-    const rules = grid.querySelectorAll('.c-rule');
+  // "Where I fit" (the #fit section): the lane icons, and a constellation line along each card's top edge, drawn
+  // across the cards (~150ms apart) once the grid comes into view
+  const fit = document.getElementById('fit');
+  if (fit) {
+    fit.querySelectorAll('.fit-icon[data-icon]').forEach(el => { el.innerHTML = FIT_ICONS[el.dataset.icon] || FIT_ICONS.briefcase; });
+    const grid = fit.querySelector('.lane-grid');
+    fit.querySelectorAll('.lane').forEach((card, i) => card.insertAdjacentHTML('afterbegin', constellationRule('fit-' + i)));
+    const rules = fit.querySelectorAll('.c-rule');
     if (reduceMotion) rules.forEach(r => r.classList.add('is-drawn'));
     else DoveKit.inViewOnce(grid, () => rules.forEach(r => r.classList.add('is-drawn')), { threshold: 0.2 });
     if (SITE.openTo) {
-      const open = document.createElement('p'), label = document.createElement('strong');
-      open.className = 'fit-open reveal'; label.textContent = 'Open to';
-      open.append(label, SITE.openTo);
-      grid.after(open);
+      const line = document.createElement('p'), label = document.createElement('strong');
+      line.className = 'fit-open reveal'; label.textContent = 'Open to';
+      line.append(label, SITE.openTo);
+      grid.after(line);
     }
-    about.after(sec);
   }
   // Logo strip: swap a wordmark for its logo only once the file has loaded, so a missing file never shows a broken image
   document.querySelectorAll('.logo-item').forEach(slot => {
