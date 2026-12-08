@@ -1400,7 +1400,7 @@ function logoMarquee(strip) {
   const track = marquee.querySelector('.logo-track'), set = track.querySelector('.logo-row');
   strip.classList.add('is-marquee');
   marquee.tabIndex = 0;   // so keyboard users can pause it by focusing it
-  const LOGO_SPEED = 26;   // on-screen px per second
+  const LOGO_SPEED = +strip.dataset.logoSpeed || 26;   // on-screen px per second (a strip can set its own: data-logo-speed)
   let lastKey = '';   // the set as last copied (its markup and padding): copies are rebuilt whenever it changes
   const fill = () => {
     // The set gets a touch of extra end padding so its width on screen (after the page's content zoom) is a whole

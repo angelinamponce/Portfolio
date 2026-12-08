@@ -3,16 +3,15 @@
 // photos there. Keep each id in step with the page's anchors (impact-<id> for case studies, commit-<id> for
 // commitments), which the search and the homepage links jump to. Text goes in as text, never as HTML.
 
-// The /impact page hero: the heading, the italic subtitle under it, and the paragraph below the divider (the page's
+// The /impact page hero: the heading and the subtitle under it (the page's
 // HTML holds the same text as a no-script fallback; what's here wins). The page <title> is set in impact/index.html.
 const IMPACT_PAGE = {
   title: 'Impact',
   subtitle: 'Getting resources to the people markets underserve',
-  sub: 'I use finance and AI to strengthen the organizations that serve communities the market reaches last.',
 };
-// Fills the /impact hero from IMPACT_PAGE (elements with data-impact="title" / "subtitle" / "sub")
+// Fills the /impact hero from IMPACT_PAGE (elements with data-impact="title" / "subtitle")
 function renderImpactHero() {
-  for (const k of ['title', 'subtitle', 'sub']) {
+  for (const k of ['title', 'subtitle']) {
     const el = document.querySelector(`[data-impact="${k}"]`);
     if (el && IMPACT_PAGE[k]) el.textContent = IMPACT_PAGE[k];
   }

@@ -1367,14 +1367,6 @@ header {
 .ix { --ix-radius: var(--radius-sm); }
 .ix-mirror .section { padding: 96px 0; }
 
-/* 1. the statement: centred, a little larger than a section title, over the ornament divider */
-.ix-mirror .ix-intro { padding-bottom: 80px; }
-.ix-statement {
-  max-width: 30ch; margin: 0 auto 26px; font-family: var(--font-display); font-weight: 500;
-  font-size: clamp(36px, 3.9vw, 58px); line-height: 1.16; letter-spacing: -0.5px; color: var(--page-ink); text-wrap: balance;
-}
-.ix-statement em { font-style: italic; color: var(--page-accent); }
-
 /* 2. the stat band: full bleed on the hero's green, four figures in the hero's stat style (a hairline over each),
    the numerals in gold */
 .ix-band { background: var(--hero-bg); border-block: 1px solid var(--line-dark); padding: 60px 0 64px; }
@@ -1397,16 +1389,20 @@ header {
 .ix-cpc .project-tags { margin-top: 24px; }
 .ix-cpc .tag:hover { background: none; color: inherit; }   /* labels here, not filters */
 
-/* 3b. the three lane cards: their rows shared (subgrid): media, icon + headline, org, copy, figures, cause */
-.ix-lanes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); column-gap: 24px; margin-top: 96px; }
-.lane.ix-lane { display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 0; align-items: start; padding: 0 30px 30px; }
+/* 3b. the three lane cards, stacked as full-width rows like the CPC block: the image or panel on the left (40%,
+   filling the row's height), the text on the right; the constellation rule stays along each card's top edge */
+.ix-lanes { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 56px; margin-top: 96px; }
+.lane.ix-lane { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: repeat(4, auto) 1fr;
+  align-items: start; padding: 0; }
 .lane.ix-lane, .lane.ix-lane:hover { translate: none; }
 .ix-lane .c-rule { z-index: 3; }
-.ix-lane > :nth-child(2) { grid-row: 1; } .ix-lane-head { grid-row: 2; } .ix-lane-org { grid-row: 3; }
-.ix-lane-copy { grid-row: 4; } .ix-points { grid-row: 5; } .ix-cause { grid-row: 6; }
-.ix-lane .ix-lane-media { width: calc(100% + 60px); margin: 0 -30px 26px; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 9px 9px 0 0; }
-.ix-lane .conf-img-wrap.ix-lane-media { aspect-ratio: 4 / 3; }
-.ix-lane .conf-img { --zoom: 1; transition: none; }
+.ix-lane > :not(.c-rule):not(.ix-lane-media) { grid-column: 2; margin-inline: 48px; }
+.ix-lane .ix-lane-media { grid-column: 1; grid-row: 1 / -1; align-self: stretch; width: auto; height: 100%; min-height: 320px; margin: 0;
+  aspect-ratio: auto; overflow: hidden; border-radius: 9px 0 0 9px; }
+.ix-lane .conf-img-wrap.ix-lane-media { aspect-ratio: auto; }
+.ix-lane .conf-img { --zoom: 1; transition: none; position: absolute; inset: 0; }
+.ix-lane-head { margin-top: 40px; }
+.ix-cause { padding-bottom: 40px; }
 .ix-lane-head { display: flex; align-items: center; gap: 14px; }
 .lane .ix-lane-head .fit-icon { flex: none; margin: 0; width: 44px; height: 44px; }
 .ix-lane .lane-title { font-size: clamp(20px, 1.6vw, 24px); }
@@ -1418,68 +1414,89 @@ header {
 .ix-points[hidden] { display: none; }
 .ix-points li { position: relative; padding-left: 22px; font-size: 15px; line-height: 1.55; color: var(--page-ink-2); }
 .ix-points li::before { content: '→'; position: absolute; left: 0; color: var(--a); }
-.ix-cause { align-self: end; margin: 26px 0 0; font-size: 11px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: var(--page-accent); }
-/* the dark green panels (Pathways, the hackathon): a faint dot grid and a glow, the drawing in the page gold */
+.ix-cause { align-self: end; margin-top: 26px; margin-bottom: 0; font-size: 11px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: var(--page-accent); }
+/* the dark green panels (Pathways, the hackathon): a faint dot grid and a glow behind the placeholder logo */
 .ix-lane-panel { position: relative; display: grid; place-items: center; background: var(--hero-bg); color: var(--brass-hi); isolation: isolate; }
 .ix-lane-panel::before { content: ''; position: absolute; inset: 0; z-index: -1;
   background: radial-gradient(circle, color-mix(in srgb, var(--brass-hi) 16%, transparent) 1px, transparent 1.5px) 0 0 / 22px 22px;
   mask-image: linear-gradient(45deg, transparent 15%, #000 85%); -webkit-mask-image: linear-gradient(45deg, transparent 15%, #000 85%); }
 .ix-lane-panel::after { content: ''; position: absolute; z-index: -1; width: 70%; aspect-ratio: 1; border-radius: 50%;
   background: radial-gradient(circle, color-mix(in srgb, var(--brass-hi) 15%, transparent), transparent 68%); }
-.ix-house { width: 48%; height: auto; overflow: visible; }
-.ix-house path { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
-.ix-house .hs-main { stroke-width: 1.5; stroke-opacity: 0.9; } .ix-house .hs-detail { stroke-width: 1.1; stroke-opacity: 0.62; } .ix-house .hs-fine { stroke-width: 0.9; stroke-opacity: 0.42; }
-.ix-house circle { fill: currentColor; }
-.ix-ai-panel .ix-panel-logo { position: absolute; left: 7%; top: 8.5%; width: 30%; height: auto; }
-.ix-ai-panel .ix-panel-art { position: absolute; right: 7%; top: 54%; height: 74%; aspect-ratio: 1; transform: translateY(-50%); }
-.ix-ai-panel .ix-panel-art::before { display: none; }
-.ix-ai-panel::after { left: auto; right: 2%; top: 14%; width: 62%; }
-.ix-face { display: block; width: 100%; height: 100%; overflow: visible; color: var(--brass-hi); }
-.ix-face { --fa-main: 1.4; --fa-detail: 1.02; --fa-fine: 0.84; --fa-dot: 1.46; --fa-sm: 1.13; --fa-joint: 2.28; --fa-pupil: 1.88; --fa-ring: 2.04;
-  display: block; width: 100%; height: 100%; overflow: visible; color: var(--brass-hi); }
-.ix-face .fa-l { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
-.ix-face .fa-main { stroke-width: var(--fa-main); stroke-opacity: 0.8; }
-.ix-face .fa-detail { stroke-width: var(--fa-detail); stroke-opacity: 0.72; }
-.ix-face .fa-fine { stroke-width: var(--fa-fine); stroke-opacity: 0.6; }
-.ix-face .fa-frag .fa-l { stroke-opacity: 0.66; }
-.ix-face .fa-bar { stroke-opacity: 0.45; }
-.ix-face .fa-d { fill: currentColor; r: var(--fa-dot); }
-.ix-face .fa-sm { r: var(--fa-sm); }
-.ix-face .fa-joint { r: var(--fa-joint); }
-.ix-face .fa-pupil { r: var(--fa-pupil); }
-.ix-face .fa-drift .fa-d { r: var(--fa-sm); }
-.ix-face .fa-o1 { opacity: 0.85; } .ix-face .fa-o2 { opacity: 0.6; } .ix-face .fa-o3 { opacity: 0.38; }
-.ix-face .fa-ring { fill: var(--hero-bg); stroke: currentColor; stroke-width: var(--fa-detail); r: var(--fa-ring); }
-.ix-face .fa-check-ring { fill: var(--hero-bg); stroke: currentColor; stroke-width: var(--fa-detail); }
-.ix-face .fa-check-mark { stroke-width: var(--fa-main); stroke-opacity: 1; }
-.ix-face .fa-dots circle, .ix-face .fa-drift circle, .ix-face .fa-check { transform-box: fill-box; transform-origin: center; }
-/* the screenshot, once there is one (see the TODO in the markup): it fills the slot on its own */
-.ix-ai-panel .ix-panel-shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.ix-ai-panel:has(.ix-panel-shot) .ix-panel-logo, .ix-ai-panel:has(.ix-panel-shot) .ix-panel-art,
-.ix-ai-panel:has(.ix-panel-shot)::before, .ix-ai-panel:has(.ix-panel-shot)::after { display: none; }
+/* placeholder logos (until there are photos): centred on a solid panel in a tint that suits each brand, ~45% of its
+   width, in their own colours. The panels stay light in dark mode too, like a photo, so the logos keep their contrast. */
+.ix-panel-ph .ix-ph-logo { width: 45%; height: auto; max-height: 50%; object-fit: contain; }
+.ix-panel-ph::before, .ix-panel-ph::after { display: none; }   /* no dot grid or glow on the solid panels */
+.ix-panel-pathways { background: #fbeadc; }    /* a pale peach, so the orange mark pops */
+.ix-panel-anthropic { background: #f0eee6; }   /* a warm ivory, behind the dark wordmark */
+[data-theme="dark"] .ix-panel-pathways { background: #f3dfcd; }    /* a touch deeper, so the panels don't glare on the dark page */
+[data-theme="dark"] .ix-panel-anthropic { background: #e8e4d8; }
 
 /* 4. long-term commitments: an Experience row, then Earlier Experience rows with a photo in the logo's place */
 .ix-commitments .timeline-item { scroll-margin-top: calc(var(--nav-h) / var(--content-scale) + 24px); }
 .exp-company.ix-org-gold { color: var(--brass-ink); font-weight: 700; }
 [data-theme="dark"] .exp-company.ix-org-gold { color: var(--page-accent); }
-.ix-commitments .exp-photo img { object-position: right center; }
+.ix-commitments .exp-company { font-size: 15px; }   /* org names and roles a size up */
+.ix-commitments .exp-location { font-size: 13.5px; }
+/* Operation Smile's photo, larger and whole (its own shape, no crop), in the thin gold outline */
+.ix-commitments .exp-photo { width: 100%; max-width: 300px; height: auto; margin-top: 20px; }
+.ix-commitments .exp-photo-clip { height: auto; }
+.ix-commitments .exp-photo img { height: auto; object-fit: contain; }
 .ix-earlier-row { scroll-margin-top: calc(var(--nav-h) / var(--content-scale) + 24px); }
-.exp-earlier-logo.ix-earlier-shot { width: 56px; height: 56px; padding: 0; overflow: hidden; cursor: zoom-in; border: 1px solid var(--img-line); border-radius: 4px; background: var(--green-800); }
-.ix-earlier-shot img { object-fit: cover; transform: scale(var(--ix-zoom, 1)); transform-origin: var(--ix-origin, 50% 50%); }
+/* the other four: one landscape 3:2 frame for all (the Mothers for Others photo's shape, 20% larger), each photo
+   cropped to fill it (object-position inline where the faces sit high in a photo) */
+.exp-earlier-logo.ix-earlier-shot { width: 182px; max-width: 100%; height: auto; aspect-ratio: 3 / 2; padding: 0; overflow: hidden; cursor: zoom-in; border: 1px solid var(--img-line); border-radius: 0; background: var(--green-800); }
+.ix-earlier-shot img { width: 100%; height: 100%; object-fit: cover; }
+.ix-earlier-shot:hover { border-color: var(--img-line-hover); }
+.ix-commitments .exp-earlier-body { gap: 24px; }
+.ix-commitments .exp-earlier-row + .exp-earlier-row { margin-top: 44px; }
+.ix-commitments .exp-earlier-year { margin-top: 4px; }
+.ix-commitments .exp-earlier-role { font-size: 16px; line-height: 1.5; }
+.ix-commitments .exp-earlier-desc { font-size: 15.5px; line-height: 1.65; margin-top: 6px; }
 .ix-earlier-shot:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .exp-earlier-role strong { font-weight: 600; color: var(--page-ink); }
 
-/* 5. organizations: the home page's logo strip */
-.ix-orgs { margin-top: 24px; }
+/* 1. organizations, right under the hero: the home page's logo strip (its marquee and markup), made quiet. On the page
+   background between two hairlines, smaller logos with more room, all in one muted grey (their own colours on hover),
+   a small light label. It sits at the foot of the landing screen (.ix-landing). The slower speed is
+   data-logo-speed in the markup. */
+.logo-strip.ix-orgs { --logo-gap: 112px; --logo-scale: 1.08; background: var(--page); border-block: 1px solid var(--page-line);
+  padding: 28px 0 32px; }
+.ix-orgs .logo-strip-label { font-size: 9px; font-weight: 500; letter-spacing: 2.6px; color: var(--page-ink-3); margin-bottom: 16px; }
+.ix-orgs .logo-on-dark { display: none; }
+[data-theme="dark"] .ix-orgs .logo-on-dark { display: block; }
+[data-theme="dark"] .ix-orgs .logo-on-light { display: none; }
+.ix-orgs .logo-item img { filter: grayscale(1); opacity: 0.55; transition: filter 0.3s ease, opacity 0.3s ease; }
+[data-theme="dark"] .ix-orgs .logo-item img { filter: grayscale(1) brightness(1.7); opacity: 0.6; }   /* coloured marks lifted to the same light grey as the cream ones */
+.ix-orgs .logo-item:hover img, [data-theme="dark"] .ix-orgs .logo-item:hover img { filter: none; opacity: 1; }
+.ix-orgs:not(.is-marquee) .logo-marquee { overflow: visible; }   /* reduced motion: one static row, centred (wrapping on narrow screens) */
+.ix-orgs:not(.is-marquee) .logo-track { width: auto; padding: 0 24px; }
+.ix-orgs:not(.is-marquee) .logo-row { flex-wrap: wrap; row-gap: 28px; }
+@media (prefers-reduced-motion: reduce) { .ix-orgs .logo-item img { transition: none; } }
+/* the stat band to Featured Work: room for each to land */
+.ix-mirror .ix-work { padding-top: 136px; }
 
 /* nothing moves on hover here (the page's motion is the reveal, the count-up and the marquee) */
 .ix-mirror .about-shot:hover .about-photo, .ix-mirror .about-shot:focus-visible .about-photo,
 .ix-mirror .exp-photo:hover img { transform: none; }
 
-@media (max-width: 1100px) {
-  .ix-lanes { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 32px; max-width: 640px; margin-inline: auto; }
-  .lane.ix-lane { grid-row: auto; grid-template-rows: none; }
-  .ix-lane > * { grid-row: auto !important; }
+@media (max-width: 1024px) {
+  .ix-lane > :not(.c-rule):not(.ix-lane-media) { margin-inline: 32px; }
+  .ix-lane-head { margin-top: 32px; } .ix-cause { padding-bottom: 32px; }
+}
+/* under 768px: the image back on top (4:3), the text below it */
+@media (max-width: 768px) {   /* phones: each photo above its text, the column's full width */
+  .ix-commitments .exp-photo { max-width: none; }
+  .ix-commitments .exp-earlier-body { flex-direction: column; gap: 14px; }
+  .ix-commitments .exp-earlier-logo.ix-earlier-shot { width: 100%; }
+  .ix-commitments .exp-earlier-row + .exp-earlier-row { margin-top: 36px; }
+}
+@media (max-width: 767px) {
+  .ix-lanes { row-gap: 32px; }
+  .lane.ix-lane { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .ix-lane > :not(.c-rule):not(.ix-lane-media) { grid-column: 1; margin-inline: 24px; }
+  .ix-lane .ix-lane-media { grid-row: auto; height: auto; min-height: 0; aspect-ratio: 4 / 3; border-radius: 9px 9px 0 0; }
+  .ix-lane .conf-img-wrap.ix-lane-media { aspect-ratio: 4 / 3; }
+  .ix-lane-head { margin-top: 24px; } .ix-cause { padding-bottom: 26px; }
 }
 @media (max-width: 900px) {
   .ix-mirror .showcase-stage { grid-template-columns: minmax(0, 1fr); row-gap: 32px; }
@@ -1487,13 +1504,11 @@ header {
 }
 @media (max-width: 640px) {
   .ix-mirror .section { padding: 72px 0; }
-  .ix-statement { font-size: clamp(30px, 8.4vw, 38px); }
+  .ix-mirror .ix-work { padding-top: 96px; }
+  .logo-strip.ix-orgs { --logo-gap: 64px; --logo-scale: 0.92; }
   .ix-band { padding: 44px 0 48px; }
   .ix-band-stats { gap: 32px 22px; }
   .stat-num-big.ix-band-num { font-size: calc(2.3rem / var(--content-scale)); }
-  .lane.ix-lane { padding: 0 24px 26px; }
-  .ix-lane .ix-lane-media { width: calc(100% + 48px); margin: 0 -24px 22px; }
-  .ix-ai-panel .ix-panel-logo { width: 34%; }
 }
 
 /* ── Hands-and-globe constellation (renderImpactConstellation; now drawn only in the homepage's Mission-Driven band): the homepage hero motif's dot-and-line style, on the page
@@ -1628,19 +1643,22 @@ html.globe-grabbing, html.globe-grabbing * { cursor: grabbing !important; -webki
    one hairline under it. Not the homepage's green hero: no mesh, glow, grain or grid. */
 .hero.hero--page { min-height: 0; display: block; background: var(--page); }
 .hero.hero--page::after { display: none; }
-/* Desktop and tablet: the hero fills the first screen (below the fixed header), text and drawing centred together in
-   it, so nothing below it shows until you scroll (the Highlights follow). The hero sits inside .content-zoom, so screen
-   sizes are divided by --content-scale. --art-h is the drawing's height on screen. */
-.hero.hero--page { min-height: 100vh; --art-h: clamp(560px, calc(100svh - var(--nav-h) - 140px), 680px); }
-.hero--page .hero-left {
-  position: relative; display: flex; flex-direction: column; --focus: var(--page-accent);
-  padding: calc(var(--nav-h) / var(--content-scale)) 0 0;
-  min-height: calc(100vh / var(--content-scale));
-  min-height: calc(100svh / var(--content-scale));
-}
+/* The landing screen (.ix-landing): exactly the screen below the fixed header (100svh minus --nav-h, after a vh
+   fallback), a flex column: the hero (.ix-landing-hero) takes the room the Organizations strip (.ix-landing-orgs, pinned
+   to the bottom) leaves, its text and drawing centred in it, so the stat band starts at the fold. The wrapper sits
+   outside .content-zoom, so its screen-height units are plain screen units in every browser; min-height fit-content
+   lets it grow on a screen too short for its content instead of overflowing. --art-h is the drawing's height on screen:
+   it fits the room left on a laptop (1280×720, 1440×900) and is capped on tall and wide screens. */
+.ix-landing { display: flex; flex-direction: column; margin-top: var(--nav-h);
+  height: calc(100vh - var(--nav-h)); height: calc(100svh - var(--nav-h)); min-height: fit-content; }
+.ix-landing-hero { flex: 1 0 auto; display: flex; flex-direction: column; }
+.ix-landing-orgs { flex: none; }
+.ix-landing .hero.hero--page { flex: 1 0 auto; display: flex; flex-direction: column; --art-h: clamp(240px, calc(100svh - var(--nav-h) - 330px), 405px); }
+.hero--page .hero-left { position: relative; flex: 1 0 auto; display: flex; flex-direction: column; --focus: var(--page-accent); padding: 0; }
 .hero--page .page-hero-grid {
-  flex: 1 0 auto; width: 100%; display: grid; grid-template-columns: minmax(0, 45fr) minmax(0, 55fr); column-gap: 48px; align-items: center;
-  padding-top: 32px; padding-bottom: 32px;   /* equal, so the text and drawing sit centred in the screen below the header */
+  flex: 1 0 auto; width: 100%; display: grid; grid-template-columns: minmax(0, 45fr) minmax(0, 55fr); column-gap: 48px;
+  align-items: center; align-content: center;   /* the text and the drawing centred together, in the middle of the room */
+  padding-top: 32px; padding-bottom: 32px;
 }
 .hero--page .page-hero-art {
   justify-self: center; width: min(100%, calc(var(--art-h) * 400 / 440 / var(--content-scale))); aspect-ratio: 400 / 440;
@@ -1655,35 +1673,22 @@ html.globe-grabbing, html.globe-grabbing * { cursor: grabbing !important; -webki
 .hero--page .hero-divider { margin-bottom: 24px; }
 .hero--page .page-hero-title { margin-bottom: 14px; }
 /* the subtitle under the heading: upright serif at ~46% of the heading */
+/* the subtitle under the heading (the hero's last line) */
 .page-hero-subtitle {
   font-family: var(--font-display); font-style: normal; font-weight: 500; line-height: 1.25;
   font-size: clamp(22px, 2.4vw, 35px); color: var(--accent-color); letter-spacing: 0.2px; max-width: 60ch; margin-bottom: 30px;   /* gold upright serif, the site's headline-accent style on the page background */
 }
-.page-hero-sub { font-size: 17px; line-height: 1.7; color: var(--page-ink-2); font-weight: 300; max-width: 60ch; letter-spacing: 0.15px; }
-/* the scroll cue at the bottom centre of the hero: a gold label and chevron, bobbing; fades once the page scrolls */
-.hero-scroll-cue {
-  position: absolute; left: 50%; bottom: calc(30px / var(--content-scale)); transform: translateX(-50%); z-index: 2;
-  display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 10px; border-radius: 6px;
-  font-size: 11px; font-weight: 500; letter-spacing: 2.2px; text-transform: uppercase; text-decoration: none;
-  color: var(--accent-color); opacity: 0.8; transition: opacity 0.4s ease, visibility 0.4s;
-}
-.hero-scroll-cue:hover { opacity: 1; }
-.hero-scroll-cue svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; animation: cueBob 2.2s ease-in-out infinite; }
-.hero-scroll-cue.is-gone { opacity: 0; visibility: hidden; }
-@keyframes cueBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
-@media (prefers-reduced-motion: reduce) { .hero-scroll-cue svg { animation: none; } }
 /* tablet: a smaller drawing, still beside the text */
 @media (min-width: 901px) and (max-width: 1180px) {
-  .hero.hero--page { --art-h: clamp(420px, calc(100svh - var(--nav-h) - 160px), 480px); }
+  .ix-landing .hero.hero--page { --art-h: clamp(240px, calc(100svh - var(--nav-h) - 340px), 345px); }
   .hero--page .page-hero-grid { column-gap: 32px; }
 }
-/* tablet portrait and phones: no forced full height; the text, then the drawing below it; no scroll cue */
+/* tablet portrait and phones: the text, then a smaller drawing below it */
 @media (max-width: 900px) {
-  .hero.hero--page { --art-h: 440px; }
-  .hero--page .hero-left { min-height: 0; padding: calc(var(--nav-h) + 64px) 0 0; }
-  .hero--page .page-hero-grid { grid-template-columns: minmax(0, 1fr); padding-top: 0; padding-bottom: 48px; }
+  .ix-landing .hero.hero--page { --art-h: clamp(160px, calc(100svh - var(--nav-h) - 520px), 300px); }
+  .hero--page .hero-left { padding: 40px 0 0; }
+  .hero--page .page-hero-grid { grid-template-columns: minmax(0, 1fr); padding-top: 0; padding-bottom: 40px; }
   .hero--page .page-hero-art { margin-top: 36px; }
-  .hero-scroll-cue { display: none; }
 }
 
 /* ─── CONFERENCES: a connected 3-up grid ───
@@ -2351,8 +2356,8 @@ dialog { color: inherit; }
   .showcase-dot::before { width: 12px; }
   .showcase-dot[aria-pressed="true"]::before { width: 18px; }
   .conf-grid { grid-template-columns: minmax(0, 1fr); }
-  .hero.hero--page { --art-h: 320px; }   /* phones: a ~320px drawing below the text */
-  .hero--page .hero-left { padding: calc(var(--nav-h) + 48px) 0 0; }
+  .ix-landing .hero.hero--page { --art-h: clamp(160px, calc(100svh - var(--nav-h) - 470px), 240px); }   /* phones: a smaller drawing below the text */
+  .hero--page .hero-left { padding: 28px 0 0; }
   .constellation-tip { display: none; }   /* no hover on touch: a tap jumps to the row */
   .conf-body { padding: 22px 22px 24px; }
   .conf-feature { grid-template-columns: minmax(0, 1fr); }

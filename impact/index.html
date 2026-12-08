@@ -38,7 +38,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/Assets/css/site.css?v=124">
+  <link rel="stylesheet" href="/Assets/css/site.css?v=129">
 </head>
 <body>
 
@@ -99,22 +99,48 @@
 
 <main id="main" tabindex="-1" class="impact-page ix">
 <!-- Drawn at --content-scale like the homepage after its hero, so the page hero lines up with the cards below it -->
-<div class="content-zoom">
+<!-- The landing screen: the hero and the Organizations strip together fill exactly the screen below the fixed header
+     (.ix-landing, which sits outside the content zoom so its screen-height units mean the same in every browser); the
+     stat band starts just below the fold. Content taller than a short screen makes it grow instead of overflowing. -->
+<div class="ix-landing">
+<div class="content-zoom ix-landing-hero">
 <section class="hero hero--page" aria-labelledby="pageTitle">
   <div class="hero-left">
     <div class="container page-hero-grid">
       <div class="page-hero-text">
         <h1 class="page-hero-title hero-enter hero-enter-1" id="pageTitle" data-impact="title">Impact</h1>
         <p class="page-hero-subtitle hero-enter hero-enter-2" data-impact="subtitle">Getting resources to the people markets underserve</p>
-        <p class="page-hero-sub hero-enter hero-enter-4" data-impact="sub">I use finance and AI to strengthen the organizations that serve communities the market reaches last.</p>
       </div>
       <!-- one dot per Impact entry (renderImpactConstellation in Assets/js/impact.js) -->
       <div class="page-hero-art hero-enter hero-enter-3" id="impactConstellation"></div>
     </div>
-    <!-- scroll cue: hidden on phones, fades once the page scrolls (script below) -->
-    <a class="hero-scroll-cue" id="heroScrollCue" href="#impact-stats" aria-label="Scroll to the impact numbers">Scroll<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></a>
   </div>
 </section>
+</div>
+<div class="content-zoom ix-landing-orgs">
+<!-- Organizations, at the foot of the landing screen: the home page's logo strip, quieter. On the page background between two
+     hairlines, every logo in one muted tone (full colour on hover), drifting slowly (data-logo-speed, px per second) and
+     pausing on hover or focus; with reduced motion, one static centred row. Each logo comes in a file for the light page
+     (.logo-on-light) and one for the dark page (.logo-on-dark); the theme shows one. -->
+<section class="logo-strip ix-orgs" aria-labelledby="orgsTitle" data-logo-speed="11">
+  <div class="container">
+    <h2 class="logo-strip-label" id="orgsTitle">Organizations</h2>
+  </div>
+  <div class="logo-marquee" role="group" aria-labelledby="orgsTitle">
+    <div class="logo-track">
+      <ul class="logo-row">
+        <li class="logo-slot"><span class="logo-item" data-logo="cpc"><img class="logo-on-light" src="/public/logos/cpc.png" alt="Community Preservation Corporation" width="117" height="58" style="width: calc(117px * var(--logo-scale, 1)); height: calc(58.5px * var(--logo-scale, 1))"><img class="logo-on-dark" src="/public/logos/cpc-on-dark.png" alt="Community Preservation Corporation" width="117" height="58" style="width: calc(117px * var(--logo-scale, 1)); height: calc(58.5px * var(--logo-scale, 1))"></span></li>
+        <li class="logo-slot"><span class="logo-item" data-logo="anthropic"><img class="logo-on-light" src="/public/logos/anthropic.svg" alt="Anthropic" width="122" height="14" style="width: calc(122px * var(--logo-scale, 1)); height: calc(14px * var(--logo-scale, 1))"><img class="logo-on-dark" src="/public/logos/anthropic-on-dark.svg" alt="Anthropic" width="122" height="14" style="width: calc(122px * var(--logo-scale, 1)); height: calc(14px * var(--logo-scale, 1))"></span></li>
+        <li class="logo-slot"><span class="logo-item"><img class="logo-on-light" src="/public/logos/pathways-on-light.png" alt="Pathways Inc." width="84" height="42" style="width: calc(84px * var(--logo-scale, 1)); height: calc(42px * var(--logo-scale, 1))"><img class="logo-on-dark" src="/public/logos/pathways-on-dark.png" alt="Pathways Inc." width="84" height="42" style="width: calc(84px * var(--logo-scale, 1)); height: calc(42px * var(--logo-scale, 1))"></span></li>
+        <li class="logo-slot"><span class="logo-item"><img class="logo-on-light" src="/public/logos/operation-smile-on-light.png" alt="Operation Smile" width="132" height="25" style="width: calc(132px * var(--logo-scale, 1)); height: calc(25px * var(--logo-scale, 1))"><img class="logo-on-dark" src="/public/logos/operation-smile-on-dark.png" alt="Operation Smile" width="132" height="25" style="width: calc(132px * var(--logo-scale, 1)); height: calc(25px * var(--logo-scale, 1))"></span></li>
+        <li class="logo-slot"><span class="logo-item"><img class="logo-on-light" src="/public/logos/grace-community-church-on-light.png" alt="Grace Community Church" width="66" height="43" style="width: calc(66px * var(--logo-scale, 1)); height: calc(43px * var(--logo-scale, 1))"><img class="logo-on-dark" src="/public/logos/grace-community-church-on-dark.png" alt="Grace Community Church" width="66" height="43" style="width: calc(66px * var(--logo-scale, 1)); height: calc(43px * var(--logo-scale, 1))"></span></li>
+        <li class="logo-slot"><span class="logo-item"><img class="logo-on-light" src="/public/logos/mothers-for-others-on-light.png" alt="Mothers for Others" width="66" height="44" style="width: calc(66px * var(--logo-scale, 1)); height: calc(44px * var(--logo-scale, 1))"><img class="logo-on-dark" src="/public/logos/mothers-for-others-on-dark.png" alt="Mothers for Others" width="66" height="44" style="width: calc(66px * var(--logo-scale, 1)); height: calc(44px * var(--logo-scale, 1))"></span></li>
+        <li class="logo-slot"><span class="logo-item"><img class="logo-on-light" src="/public/logos/greenwich-seal-on-light.png" alt="Town of Greenwich seal" width="46" height="45" style="width: calc(46px * var(--logo-scale, 1)); height: calc(45px * var(--logo-scale, 1))"><img class="logo-on-dark" src="/public/logos/greenwich-seal-on-dark.png" alt="Town of Greenwich seal" width="46" height="45" style="width: calc(46px * var(--logo-scale, 1)); height: calc(45px * var(--logo-scale, 1))"></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</div>
 </div>
 <!-- Below the hero, the Impact page uses the home page's components (index.html / site.css): the section header with
      its ornament divider (.sec-head, .sec-divider), the hero's stat style, the Featured Projects showcase layout, the
@@ -122,16 +148,6 @@
      drawn at --content-scale (.content-zoom). The anchors (impact-*, commit-*) are linked from the homepage and the
      site search. -->
 <div class="content-zoom ix-mirror">
-
-<!-- 1. The statement -->
-<section class="section ix-intro" aria-label="Impact at a glance">
-  <div class="container">
-    <div class="sec-head reveal">
-      <p class="ix-statement">I build systems that protect people’s access to <em>housing, education, and trust.</em></p>
-      <div class="sec-divider" aria-hidden="true"><svg viewBox="0 0 56 14" width="56" height="14" focusable="false"><path d="M4 8 16 5 28 8 40 5 52 8"/><circle cx="4" cy="8" r="1.3"/><circle cx="16" cy="5" r="1.5"/><circle cx="28" cy="8" r="2.4"/><circle cx="40" cy="5" r="1.5"/><circle cx="52" cy="8" r="1.3"/></svg></div>
-    </div>
-  </div>
-</section>
 
 <!-- 2. The numbers: a full-bleed band on the hero's green, in the hero's stat style (they count up once) -->
 <section class="ix-band" aria-label="Impact numbers">
@@ -174,9 +190,9 @@
       </div>
     </article>
 
-    <!-- b. Three "Where I fit" lane cards, each in the accent of the lane it belongs to (data-color): the photo or panel
-         flush to the top, the icon and headline, the org, the problem and what was done, the figures, the cause.
-         The three share their rows (subgrid), so each line starts at the same height. -->
+    <!-- b. Three "Where I fit" lane cards, each in the accent of the lane it belongs to (data-color): full-width rows:
+         the photo or panel on the left (on top under 768px); on the right the icon and headline, the org, the problem
+         and what was done, the figures, the cause. -->
     <div class="ix-lanes">
       <article class="lane ix-lane reveal reveal-delay-1" data-color="ochre" id="impact-stackhacks" aria-labelledby="shTitle">
         <button type="button" class="conf-img-wrap ix-lane-media" aria-haspopup="dialog" aria-label="View larger: StackHacks members gathered at a general body meeting" data-lb-title="StackHacks, Binghamton University"><img class="conf-img" src="/Assets/img/stackhacks-photo-800.jpg" srcset="/Assets/img/stackhacks-photo-800.jpg 800w, /Assets/img/stackhacks-photo-1600.jpg 1260w" sizes="(max-width: 900px) 100vw, 420px" data-full="/Assets/img/stackhacks-photo-1600.jpg" style="object-position: center 40%" width="1200" height="900" loading="lazy" decoding="async" alt="StackHacks members gathered at a general body meeting, with the StackHacks logo projected behind them."><span class="conf-zoom" aria-hidden="true"><svg class="i"><use href="#i-expand"/></svg></span></button>
@@ -194,18 +210,9 @@
       </article>
 
       <article class="lane ix-lane reveal reveal-delay-2" data-color="red" id="impact-pathways-inc" aria-labelledby="pwTitle">
-        <div class="ix-lane-media ix-lane-panel">
-          <svg class="ix-house" viewBox="0 0 120 90" aria-hidden="true" focusable="false">
-              <path class="hs-main" d="M22 78 L22 42 L60 14 L98 42 L98 78 Z"/>
-              <path class="hs-detail" d="M50 78 L50 56 L70 56 L70 78"/>
-              <path class="hs-fine" d="M30 48 L42 48 L42 60 L30 60 Z M78 48 L90 48 L90 60 L78 60 Z M84 31 L84 20 L90 20 L90 35"/>
-              <path class="hs-fine" d="M10 78 L110 78"/>
-              <circle class="hs-joint" cx="60" cy="14" r="2.6"/><circle class="hs-dot" cx="22" cy="42" r="1.8"/><circle class="hs-dot" cx="98" cy="42" r="1.8"/>
-              <circle class="hs-dot" cx="22" cy="78" r="1.8"/><circle class="hs-dot" cx="98" cy="78" r="1.8"/><circle class="hs-dot" cx="41" cy="28" r="1.3"/><circle class="hs-dot" cx="79" cy="28" r="1.3"/>
-              <circle class="hs-sm" cx="50" cy="56" r="1.3"/><circle class="hs-sm" cx="70" cy="56" r="1.3"/><circle class="hs-sm" cx="66" cy="67" r="1.1"/>
-              <circle class="hs-sm" cx="30" cy="48" r="1.1"/><circle class="hs-sm" cx="42" cy="60" r="1.1"/><circle class="hs-sm" cx="78" cy="48" r="1.1"/><circle class="hs-sm" cx="90" cy="60" r="1.1"/>
-              <circle class="hs-sm" cx="84" cy="20" r="1.1"/><circle class="hs-sm" cx="90" cy="20" r="1.1"/><circle class="hs-sm" cx="10" cy="78" r="1.1"/><circle class="hs-sm" cx="110" cy="78" r="1.1"/>
-            </svg>
+        <!-- PLACEHOLDER: swap for real photo (the Pathways logo, the Organizations strip's light-ground file, on a pale peach panel) -->
+        <div class="ix-lane-media ix-lane-panel ix-panel-ph ix-panel-pathways">
+          <img class="ix-ph-logo" src="/public/logos/pathways-on-light.png" alt="Pathways Inc. logo" width="400" height="198" decoding="async">
         </div>
         <div class="ix-lane-head"><span class="fit-icon" data-icon="heart" aria-hidden="true"></span><h3 class="lane-title" id="pwTitle">One-on-one support for 15+ residents with disabilities.</h3></div>
         <p class="ix-lane-org">Pathways Inc. · Nonprofit behavioral health services</p>
@@ -222,13 +229,10 @@
       </article>
 
       <article class="lane ix-lane reveal reveal-delay-3" data-color="blue" id="impact-code-with-claude" aria-labelledby="cwcTitle">
-        <!-- the media slot: the Anthropic wordmark and the face icon (real on the left, dissolving on the right, in its scan
-             frame). TODO(screenshot): to show the project screenshot instead, uncomment the <img> below and set src and alt
-             (4:3, cropped to fill; 800px and 1600px copies in Assets/img/); the panel then shows only the screenshot. -->
-        <div class="ix-lane-media ix-lane-panel ix-ai-panel">
-          <!-- <img class="ix-panel-shot" src="/Assets/img/code-with-claude-photo-800.jpg" srcset="/Assets/img/code-with-claude-photo-800.jpg 800w, /Assets/img/code-with-claude-photo-1600.jpg 1600w" sizes="(max-width: 900px) 100vw, 420px" alt="TODO: describe the screenshot" width="1200" height="900" loading="lazy" decoding="async"> -->
-          <img class="ix-panel-logo" src="/public/logos/anthropic-on-dark.svg" alt="Anthropic" width="590" height="68" decoding="async">
-          <div class="ix-panel-art"><svg class="ix-face" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><g class="fa-frame"><path class="fa-l fa-fine" pathLength="1" d="M12 28 L12 12 L28 12"/><path class="fa-l fa-fine" pathLength="1" d="M92 12 L108 12 L108 28"/><path class="fa-l fa-fine" pathLength="1" d="M12 92 L12 108 L28 108"/><path class="fa-l fa-fine" pathLength="1" d="M108 92 L108 108 L92 108"/></g><g class="fa-solid"><path class="fa-l fa-main" pathLength="1" d="M60 20 L46 23 L37 33 L34 48 L36 63 L41 76 L50 87 L60 92"/><path class="fa-l fa-detail" pathLength="1" d="M43 44 L49 41 L55 43"/><path class="fa-l fa-detail" pathLength="1" d="M43 51 L49 48 L55 51 L49 54 Z"/><path class="fa-l fa-detail" pathLength="1" d="M60 46 L57 63 L60 63"/><path class="fa-l fa-detail" pathLength="1" d="M51 73 L56 75 L60 76"/><path class="fa-l fa-fine" pathLength="1" d="M43 51 L36 63"/><path class="fa-l fa-fine" pathLength="1" d="M51 73 L41 76"/><path class="fa-l fa-fine" pathLength="1" d="M60 20 L60 33"/><path class="fa-l fa-fine" pathLength="1" d="M55 43 L60 46"/></g><g class="fa-frag"><path class="fa-l fa-main" pathLength="1" d="M60 20 L67 21.5"/><path class="fa-l fa-main" pathLength="1" d="M74 23 L78.5 28" transform="translate(1.5 0)"/><path class="fa-l fa-main" pathLength="1" d="M86 48 L85 55" transform="translate(2.5 0)"/><path class="fa-l fa-main" pathLength="1" d="M79 76 L74.5 81.5"/><path class="fa-l fa-main" pathLength="1" d="M70 87 L65 89.5" transform="translate(2 0)"/><path class="fa-l fa-detail" pathLength="1" d="M65 43 L68 42" transform="translate(2 0)"/><path class="fa-l fa-detail" pathLength="1" d="M65 51 L71 48" transform="translate(1.5 0)"/><path class="fa-l fa-detail" pathLength="1" d="M60 63 L63 63" transform="translate(2.5 0)"/><path class="fa-l fa-detail" pathLength="1" d="M60 76 L64 75" transform="translate(2 0)"/><path class="fa-l fa-fine fa-bar" pathLength="1" d="M88 40 L96 40"/><path class="fa-l fa-fine fa-bar" pathLength="1" d="M89 67 L99 67"/><path class="fa-l fa-fine fa-bar" pathLength="1" d="M76 57 L81 57" transform="translate(3 0)"/></g><g class="fa-dots"><circle class="fa-d fa-joint" cx="60" cy="20" r="1.7"/><circle class="fa-d" cx="46" cy="23" r="1.7"/><circle class="fa-d" cx="37" cy="33" r="1.7"/><circle class="fa-d fa-joint" cx="34" cy="48" r="1.7"/><circle class="fa-d" cx="36" cy="63" r="1.7"/><circle class="fa-d" cx="41" cy="76" r="1.7"/><circle class="fa-d" cx="50" cy="87" r="1.7"/><circle class="fa-d fa-joint" cx="60" cy="92" r="1.7"/><circle class="fa-d fa-sm" cx="43" cy="44" r="1.35"/><circle class="fa-d fa-sm" cx="49" cy="41" r="1.35"/><circle class="fa-d fa-sm" cx="55" cy="43" r="1.35"/><circle class="fa-d fa-sm" cx="43" cy="51" r="1.35"/><circle class="fa-d fa-sm" cx="49" cy="48" r="1.35"/><circle class="fa-d fa-sm" cx="55" cy="51" r="1.35"/><circle class="fa-d fa-sm" cx="49" cy="54" r="1.35"/><circle class="fa-d fa-sm" cx="57" cy="63" r="1.35"/><circle class="fa-d fa-sm" cx="60" cy="63" r="1.35"/><circle class="fa-d fa-sm" cx="60" cy="46" r="1.35"/><circle class="fa-d fa-sm" cx="51" cy="73" r="1.35"/><circle class="fa-d fa-sm" cx="56" cy="75" r="1.35"/><circle class="fa-d fa-sm" cx="60" cy="76" r="1.35"/><circle class="fa-d fa-sm" cx="60" cy="33" r="1.35"/><circle class="fa-d fa-pupil" cx="49" cy="51" r="2.3"/></g><g class="fa-dots fa-dots-frag"><circle class="fa-d" cx="75.5" cy="23" r="1.35"/><circle class="fa-d" cx="83" cy="33" r="1.7"/><circle class="fa-d" cx="88.5" cy="48" r="1.35"/><circle class="fa-d" cx="84" cy="63" r="1.7"/><circle class="fa-d" cx="79" cy="76" r="1.35"/><circle class="fa-d" cx="72" cy="87" r="1.35"/><circle class="fa-d" cx="71" cy="41" r="1.35"/><circle class="fa-d" cx="77" cy="44" r="1.35"/><circle class="fa-d" cx="77" cy="51" r="1.35"/><circle class="fa-d" cx="71" cy="54" r="1.35"/><circle class="fa-d" cx="69" cy="73" r="1.35"/><circle class="fa-d" cx="66" cy="75" r="1.35"/><circle class="fa-d fa-pupil" cx="73" cy="51" r="2.3"/></g><g class="fa-drift"><circle class="fa-d fa-o1" cx="92" cy="29" r="1.35"/><circle class="fa-d fa-o2" cx="96" cy="45" r="1.35"/><circle class="fa-d fa-o3" cx="101" cy="57" r="1.35"/><circle class="fa-d fa-o2" cx="95" cy="73" r="1.35"/><circle class="fa-d fa-o1" cx="90" cy="89" r="1.35"/><circle class="fa-d fa-o3" cx="104" cy="38" r="1.35"/></g><g class="fa-dots fa-frame-dots"><circle class="fa-d" cx="12" cy="12" r="1.7"/><circle class="fa-ring" cx="12" cy="28" r="2.2"/><circle class="fa-ring" cx="28" cy="12" r="2.2"/><circle class="fa-d" cx="108" cy="12" r="1.7"/><circle class="fa-ring" cx="92" cy="12" r="2.2"/><circle class="fa-ring" cx="108" cy="28" r="2.2"/><circle class="fa-d" cx="12" cy="108" r="1.7"/><circle class="fa-ring" cx="12" cy="92" r="2.2"/><circle class="fa-ring" cx="28" cy="108" r="2.2"/><circle class="fa-d" cx="108" cy="108" r="1.7"/><circle class="fa-ring" cx="108" cy="92" r="2.2"/><circle class="fa-ring" cx="92" cy="108" r="2.2"/></g><g class="fa-check"><circle class="fa-check-ring" cx="45" cy="65" r="6.5"/><path class="fa-l fa-check-mark" pathLength="1" d="M41.8 65.2 L44.1 67.6 L48.4 62.6"/></g></svg></div>
+        <!-- PLACEHOLDER: swap for real photo (the Anthropic logo, the Organizations strip's dark wordmark, on an ivory panel;
+             a project screenshot is in Assets/img/code-with-claude-photo-800.jpg / -1600.jpg) -->
+        <div class="ix-lane-media ix-lane-panel ix-panel-ph ix-panel-anthropic">
+          <img class="ix-ph-logo" src="/public/logos/anthropic.svg" alt="Anthropic logo" width="590" height="68" decoding="async">
         </div>
         <div class="ix-lane-head"><span class="fit-icon" data-icon="code" aria-hidden="true"></span><h3 class="lane-title" id="cwcTitle">Built a tool to fight deepfakes, judged by Anthropic’s team.</h3></div>
         <p class="ix-lane-org">Anthropic’s Code with Claude: Women in AI Hackathon</p>
@@ -258,7 +262,7 @@
               <h3>Global Health</h3>
               <p class="exp-company ix-org-gold">Operation Smile</p>
               <p class="exp-location ix-role">Fundraising Volunteer</p>
-              <button type="button" class="exp-photo" aria-haspopup="dialog" aria-label="View larger: a child smiling, representing the patients Operation Smile serves" data-lb-title="Operation Smile"><span class="exp-photo-clip"><img src="/Assets/img/operation-smile-photo-800.jpg" data-full="/Assets/img/operation-smile-photo-1600.jpg" style="object-position: right center" width="800" height="800" loading="lazy" decoding="async" alt="A child smiling, representing the patients Operation Smile serves."></span></button>
+              <button type="button" class="exp-photo" aria-haspopup="dialog" aria-label="View larger: a child smiling, representing the patients Operation Smile serves" data-lb-title="Operation Smile"><span class="exp-photo-clip"><img src="/Assets/img/operation-smile-photo-800.jpg" data-full="/Assets/img/operation-smile-photo-1600.jpg" width="800" height="506" loading="lazy" decoding="async" alt="A child smiling, representing the patients Operation Smile serves."></span></button>
             </div>
             <div class="exp-date">2014 – Present</div>
           </div>
@@ -271,7 +275,7 @@
           <div class="exp-earlier-row ix-earlier-row reveal" id="commit-grace-community">
             <p class="exp-earlier-year">2024 – Present</p>
             <div class="exp-earlier-body">
-              <button type="button" class="exp-earlier-logo ix-earlier-shot" aria-haspopup="dialog" aria-label="View larger: Angelina packing meals at a Feed My Starving Children event" data-lb-title="Feed My Starving Children MobilePack"><img src="/Assets/img/grace-community-photo-800.jpg" data-full="/Assets/img/grace-community-photo-1600.jpg" style="object-position: 65% center" width="800" height="800" loading="lazy" decoding="async" alt="Angelina packing meals at a Feed My Starving Children event hosted by Grace Community Church."></button>
+              <button type="button" class="exp-earlier-logo ix-earlier-shot" aria-haspopup="dialog" aria-label="View larger: Angelina packing meals at a Feed My Starving Children event" data-lb-title="Feed My Starving Children MobilePack"><img src="/Assets/img/grace-community-photo-800.jpg" data-full="/Assets/img/grace-community-photo-1600.jpg" width="800" height="600" loading="lazy" decoding="async" alt="Angelina packing meals at a Feed My Starving Children event hosted by Grace Community Church."></button>
               <div class="exp-earlier-text">
                 <p class="exp-earlier-role"><strong>Feed My Starving Children MobilePack</strong> · Volunteer · Grace Community Church</p>
                 <p class="exp-earlier-desc">Meal-packing volunteer at church-hosted MobilePack events.</p>
@@ -281,7 +285,7 @@
           <div class="exp-earlier-row ix-earlier-row reveal" id="commit-mothers-for-others">
             <p class="exp-earlier-year">2023</p>
             <div class="exp-earlier-body">
-              <button type="button" class="exp-earlier-logo ix-earlier-shot" aria-haspopup="dialog" aria-label="View larger: Mothers for Others volunteers with the 2023 proclamation" data-lb-title="Mothers for Others"><img src="/Assets/img/mothers-for-others-photo-800.jpg?v=6" data-full="/Assets/img/mothers-for-others-photo-1600.jpg?v=6" style="object-position: 71% 30%; --ix-zoom: 2; --ix-origin: 70% 36%" width="800" height="800" loading="lazy" decoding="async" alt="Angelina with a young Mothers for Others volunteer holding the framed 2023 proclamation."></button>
+              <button type="button" class="exp-earlier-logo ix-earlier-shot" aria-haspopup="dialog" aria-label="View larger: Mothers for Others volunteers with the 2023 proclamation" data-lb-title="Mothers for Others"><img src="/Assets/img/mothers-for-others-photo-800.jpg?v=6" data-full="/Assets/img/mothers-for-others-photo-1600.jpg?v=6" width="800" height="548" loading="lazy" decoding="async" alt="Angelina with a young Mothers for Others volunteer holding the framed 2023 proclamation."></button>
               <div class="exp-earlier-text">
                 <p class="exp-earlier-role"><strong>Mothers for Others</strong> · Youth Volunteer · Fairfield County diaper bank</p>
                 <p class="exp-earlier-desc">Led youth volunteers for the county’s largest independent diaper bank.</p>
@@ -291,7 +295,7 @@
           <div class="exp-earlier-row ix-earlier-row reveal" id="commit-greenwich-first-selectman">
             <p class="exp-earlier-year">2023 – 2024</p>
             <div class="exp-earlier-body">
-              <button type="button" class="exp-earlier-logo ix-earlier-shot" aria-haspopup="dialog" aria-label="View larger: Angelina at Greenwich's Independence Day celebration" data-lb-title="Office of the First Selectman, Town of Greenwich"><img src="/Assets/img/greenwich-july4-photo-800.jpg?v=2" data-full="/Assets/img/greenwich-july4-full-1600.jpg" style="object-position: 25% center; --ix-zoom: 2.2; --ix-origin: 22% 18%" width="800" height="800" loading="lazy" decoding="async" alt="Angelina holding an American flag at the Town of Greenwich's Independence Day celebration."></button>
+              <button type="button" class="exp-earlier-logo ix-earlier-shot" aria-haspopup="dialog" aria-label="View larger: Angelina at Greenwich's Independence Day celebration" data-lb-title="Office of the First Selectman, Town of Greenwich"><img src="/Assets/img/greenwich-july4-photo-800.jpg?v=2" style="object-position: center 30%" data-full="/Assets/img/greenwich-july4-full-1600.jpg" width="800" height="600" loading="lazy" decoding="async" alt="Angelina holding an American flag at the Town of Greenwich's Independence Day celebration."></button>
               <div class="exp-earlier-text">
                 <p class="exp-earlier-role"><strong>Office of the First Selectman, Town of Greenwich</strong> · Intern &amp; Volunteer</p>
                 <p class="exp-earlier-desc">Supported community outreach to Greenwich’s Latino residents.</p>
@@ -301,7 +305,7 @@
           <div class="exp-earlier-row ix-earlier-row reveal" id="commit-harvest-time-vbs">
             <p class="exp-earlier-year">2019 – 2024</p>
             <div class="exp-earlier-body">
-              <button type="button" class="exp-earlier-logo ix-earlier-shot" aria-haspopup="dialog" aria-label="View larger: Angelina with a fellow counselor at Vacation Bible School" data-lb-title="Harvest Time Church Vacation Bible School"><img src="/Assets/img/harvest-time-photo-800.jpg" data-full="/Assets/img/harvest-time-photo-1600.jpg" style="object-position: center 32%" width="800" height="800" loading="lazy" decoding="async" alt="Angelina with a fellow counselor at Harvest Time Church Vacation Bible School."></button>
+              <button type="button" class="exp-earlier-logo ix-earlier-shot" aria-haspopup="dialog" aria-label="View larger: Angelina with a fellow counselor at Vacation Bible School" data-lb-title="Harvest Time Church Vacation Bible School"><img src="/Assets/img/harvest-time-photo-800.jpg" style="object-position: center 25%" data-full="/Assets/img/harvest-time-photo-1600.jpg" width="800" height="1067" loading="lazy" decoding="async" alt="Angelina with a fellow counselor at Harvest Time Church Vacation Bible School."></button>
               <div class="exp-earlier-text">
                 <p class="exp-earlier-role"><strong>Harvest Time Church VBS</strong> · Camp Counselor</p>
                 <p class="exp-earlier-desc">Mentored campers ages 4 to 12 in an inclusive, safe, and welcoming environment.</p>
@@ -313,26 +317,6 @@
   </div>
 </section>
 
-<!-- 5. Organizations: the home page's logo strip (dark band, gold label, a marquee that pauses on hover or focus; one
-     static, scrollable row with reduced motion). Logos in their own colours, the "-on-dark" files. -->
-<section class="logo-strip ix-orgs" aria-labelledby="orgsTitle">
-  <div class="container">
-    <h2 class="logo-strip-label" id="orgsTitle">Organizations</h2>
-  </div>
-  <div class="logo-marquee" role="group" aria-labelledby="orgsTitle">
-    <div class="logo-track">
-      <ul class="logo-row">
-        <li class="logo-slot"><span class="logo-item" data-logo="cpc"><img src="/public/logos/cpc-on-dark.png" alt="Community Preservation Corporation" width="117" height="58" style="width: calc(117px * var(--logo-scale, 1)); height: calc(58.5px * var(--logo-scale, 1))"></span></li>
-        <li class="logo-slot"><span class="logo-item" data-logo="anthropic"><img src="/public/logos/anthropic-on-dark.svg" alt="Anthropic" width="122" height="14" style="width: calc(122px * var(--logo-scale, 1)); height: calc(14px * var(--logo-scale, 1))"></span></li>
-        <li class="logo-slot"><span class="logo-item"><img src="/public/logos/pathways-on-dark.png" alt="Pathways Inc." width="84" height="42" style="width: calc(84px * var(--logo-scale, 1)); height: calc(42px * var(--logo-scale, 1))"></span></li>
-        <li class="logo-slot"><span class="logo-item"><img src="/public/logos/operation-smile-on-dark.png" alt="Operation Smile" width="132" height="25" style="width: calc(132px * var(--logo-scale, 1)); height: calc(25px * var(--logo-scale, 1))"></span></li>
-        <li class="logo-slot"><span class="logo-item"><img src="/public/logos/grace-community-church-on-dark.png" alt="Grace Community Church" width="66" height="43" style="width: calc(66px * var(--logo-scale, 1)); height: calc(43px * var(--logo-scale, 1))"></span></li>
-        <li class="logo-slot"><span class="logo-item"><img src="/public/logos/mothers-for-others-on-dark.png" alt="Mothers for Others" width="66" height="44" style="width: calc(66px * var(--logo-scale, 1)); height: calc(44px * var(--logo-scale, 1))"></span></li>
-        <li class="logo-slot"><span class="logo-item"><img src="/public/logos/greenwich-seal-on-dark.png" alt="Town of Greenwich seal" width="46" height="45" style="width: calc(46px * var(--logo-scale, 1)); height: calc(45px * var(--logo-scale, 1))"></span></li>
-      </ul>
-    </div>
-  </div>
-</section>
 </div>
 </main>
 
@@ -367,18 +351,11 @@
   </div>
 </footer>
 
-<script src="/Assets/js/impact.js?v=55"></script>
-<script src="/Assets/js/site.js?v=49"></script>
+<script src="/Assets/js/impact.js?v=56"></script>
+<script src="/Assets/js/site.js?v=50"></script>
 <script>
 renderImpactHero();
 renderImpactConstellation(document.getElementById('impactConstellation'));
-// The scroll cue fades out once the page has scrolled, and back in at the top; a click scrolls to the stat band
-(() => {
-  const cue = document.getElementById('heroScrollCue'); if (!cue) return;
-  const sync = () => cue.classList.toggle('is-gone', window.scrollY > 40);
-  window.addEventListener('scroll', sync, { passive: true }); sync();
-  cue.addEventListener('click', e => { e.preventDefault(); scrollToSection(document.getElementById('impact-stats'), 24); });
-})();
 // Photos open in the site's lightbox (caption: data-lb-title on each photo button; the image's data-full is shown)
 if (typeof addLightboxGallery === 'function') addLightboxGallery([...document.querySelectorAll('.ix-mirror .about-shot, .ix-mirror button.conf-img-wrap, .ix-mirror .exp-photo, .ix-mirror .ix-earlier-shot')]);
 // The home page's "Where I fit" pieces (Assets/js/site.js): the lane icons, and a constellation rule along the top edge
