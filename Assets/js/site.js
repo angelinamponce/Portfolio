@@ -270,8 +270,8 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // ── Photo parallax: a photo drifts up to 8px against the scroll inside its frame (it is drawn slightly scaled up so the
-// drift never shows an edge). Conference photos and the Impact case-study photos; reduced motion keeps them still.
-const PARALLAX = [['.conf-img', '.conf-card'], ['.impact-shot.has-parallax img', '.impact-shot']];
+// drift never shows an edge). Conference photos; reduced motion keeps them still.
+const PARALLAX = [['.conf-img', '.conf-card']];
 if (!reduceMotion) window.addEventListener('scroll', () => {
   PARALLAX.forEach(([sel, box]) => document.querySelectorAll(sel).forEach(img => {
     const rect = img.closest(box).getBoundingClientRect();

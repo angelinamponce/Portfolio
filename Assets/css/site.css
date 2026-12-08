@@ -85,7 +85,7 @@ html { scrollbar-color: var(--brass) var(--page); scrollbar-width: thin; }
 .logo-strip, .toast, #scroll-top { --focus: var(--brass-hi); }
 .edu-card, .modal { --focus: var(--brass-ink); }
 .stats-row { --focus: var(--brass-hi); }
-main:focus, section:focus, .timeline-item:focus, .impact-row:focus { outline: none; }
+main:focus, section:focus, .timeline-item:focus, .ix [tabindex="-1"]:focus { outline: none; }
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
@@ -1355,112 +1355,277 @@ header {
 .value-card strong { display: block; font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 10px; }
 .value-card p { font-size: 12.5px; color: var(--ink-3); line-height: 1.8; font-weight: 300; }
 
-/* ─── IMPACT (data in Assets/js/impact.js, shown at /impact) ───
-   Case studies and long-term commitments share one row pattern: an image slot beside a content column, drawn straight
-   on the page (no boxes) within the content gutters. Rows are 112px apart with a single hairline between them (the same
-   --rule as the line above each stat); there is none after a group's last row. The image side zigzags down the page
-   across both groups (.is-flipped, set by the script) and is vertically centred on the content. Commitments are a step
-   smaller: a 35% image slot, a smaller heading and stat. Below 900px every row stacks: image on top, no alternation. */
-.impact-grid, .impact-commit-grid { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 56px; }
-.impact-row {
-  display: grid; grid-template-columns: minmax(0, 1fr); align-items: center;
-  column-gap: 72px; row-gap: 32px; padding: 56px 0;
+
+/* ─── IMPACT page (/impact): statement, stat band, featured work, long-term commitments, organizations ───
+   One accent (the page brass), serif headlines, sans body. Everything is drawn from the page tokens, so light and dark
+   both work (--page-ink-2 is ~9:1 on cream and ~10:1 on the dark page; --page-ink-3 and --page-accent stay above 4.5:1).
+   Spacing follows one scale (--ix-1 … --ix-7). Not inside .content-zoom: sizes here are true screen pixels. */
+.ix {
+  --ix-1: 8px; --ix-2: 16px; --ix-3: 24px; --ix-4: 40px; --ix-5: 64px; --ix-6: 96px; --ix-7: 128px;
+  --ix-radius: var(--radius-sm);
+  --ix-tint: rgba(184,150,92,0.22);   /* the warm wash every photo gets (multiplied) */
+  --ix-shade: rgba(14,31,22,0.08);
+  display: block; padding-bottom: var(--ix-6);
 }
-.impact-card.no-stat { padding: 40px 0; }   /* a case study without a stat is a lighter, shorter row */
-/* the case studies: no rules between them, just space (~160px on desktop) */
-.impact-grid > .impact-card { padding: 80px 0; }
-.impact-grid > .impact-card:first-child { padding-top: 0; }
-.impact-grid > .impact-card:last-child { padding-bottom: 0; }
-@media (max-width: 900px) { .impact-grid > .impact-card { padding: 56px 0; } .impact-grid > .impact-card:first-child { padding-top: 0; } .impact-grid > .impact-card:last-child { padding-bottom: 0; } }
-.impact-row:first-child { padding-top: 0; }
-.impact-row:last-child { padding-bottom: 0; }
-.impact-card.has-shot { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }              /* 40 / 60 */
-.impact-card.has-shot.is-flipped { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
-.impact-card.has-shot.no-stat { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }     /* 33 / 67: shorter image */
-.impact-card.has-shot.no-stat.is-flipped { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
-.impact-row.has-shot.is-flipped .impact-media { order: 2; }
-/* optional line under the image: place, date */
-.impact-caption { margin-top: 10px; font-size: 12.5px; line-height: 1.5; color: var(--page-ink-3); }
-.impact-content { display: flex; flex-direction: column; gap: 28px; }
+.ix-section { padding-top: var(--ix-6); }
+.ix > section > .container { max-width: var(--page-max); padding-left: var(--page-pad); padding-right: var(--page-pad); }
+.ix-label, .ix-section-title {
+  font-family: var(--font-body); font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--page-accent);
+}
+.ix-section-title { margin: 0 0 var(--ix-4); padding-bottom: var(--ix-2); border-bottom: 1px solid var(--page-line-strong); }
+
+/* 1. Lead-in to the stat band (the page hero above carries the title and tagline) */
+.ix-intro { padding-top: var(--ix-7); }
+.ix-statement {
+  margin: 0; max-width: 20ch; font-family: var(--font-display); font-weight: 400;
+  font-size: clamp(2rem, 4.5vw, 3.5rem); line-height: 1.14; letter-spacing: -0.02em; color: var(--page-ink);
+  text-wrap: balance;
+}
+.ix-statement em { font-style: italic; color: var(--page-accent); }
+
+/* 2. Stat band: four large serif numerals, a one-line caption under each */
+.ix-stats { scroll-margin-top: calc(var(--nav-h) + var(--ix-3)); }
+.ix-stats {
+  list-style: none; margin: 72px 0 0; padding: var(--ix-4) 0; display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between;
+  gap: var(--ix-4) var(--ix-3); border-top: 1px solid var(--page-line-strong); border-bottom: 1px solid var(--page-line-strong);
+}
+.ix-stat-num {
+  margin: 0; font-family: var(--font-display); font-weight: 500; font-size: clamp(3rem, 5.4vw, 5.5rem); line-height: 1;
+  letter-spacing: -0.03em; color: var(--page-accent); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap;
+}
+.ix-stat-cap { margin: var(--ix-2) 0 0; max-width: 15em; font-size: 15px; line-height: 1.45; color: var(--page-ink-3); }
+
+/* Shared: one photo treatment. Fixed aspect ratio, cover crop, the warm wash, the same radius and hairline. */
+.ix-media { position: relative; margin: 0; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--ix-radius);
+  border: 1px solid var(--page-line-strong); background: var(--hero-bg); }
+.ix-media img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.86) contrast(1.03);
+  transform: scale(var(--ix-zoom, 1)); transform-origin: var(--ix-origin, 50% 50%); transition: transform 0.6s cubic-bezier(.22,1,.36,1); }
+.ix-media::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, var(--ix-tint), var(--ix-tint)), linear-gradient(0deg, var(--ix-shade), transparent 60%);
+  mix-blend-mode: multiply; }
+[data-theme="dark"] .ix-media::after { --ix-tint: rgba(184,150,92,0.26); --ix-shade: rgba(0,0,0,0.18); }
+.ix-media--square { aspect-ratio: 1 / 1; }
+/* the photo is a button that opens the site's lightbox (the expand cue is the conference cards' .conf-zoom) */
+.ix-zoom { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: zoom-in; }
+.ix-zoom:hover img, .ix-zoom:focus-visible img { --ix-hover: 1.03; transform: scale(calc(var(--ix-zoom, 1) * var(--ix-hover))); }
+.ix-zoom:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.ix-zoom .conf-zoom { z-index: 2; }
+
+/* 3. Featured work */
+.ix-label { margin: 0 0 var(--ix-2); }
+.ix-title { margin: 0; font-family: var(--font-display); font-weight: 500; line-height: 1.12; letter-spacing: -0.02em; color: var(--page-ink); text-wrap: balance; }
+.ix-org { margin: var(--ix-2) 0 0; font-size: 15px; line-height: 1.5; color: var(--page-ink-3); }
+.ix-note { margin: 6px 0 0; font-family: var(--font-display); font-style: italic; font-size: 16px; line-height: 1.45; color: var(--page-ink-2); }
+.ix-body { margin: var(--ix-3) 0 0; max-width: 36em; font-size: 17px; line-height: 1.6; color: var(--page-ink-2); }
+.ix-feature { scroll-margin-top: calc(var(--nav-h) + var(--ix-3)); }
+
+/* the lead (CPC): a large photo beside the text, filling the width */
+.ix-lead { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--ix-5); align-items: center; }
+.ix-lead .ix-title { font-size: clamp(2rem, 3.4vw, 3.1rem); }
+/* the pair (StackHacks, the hackathon): two columns, media on top */
+.ix-pair { margin-top: var(--ix-6); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); column-gap: var(--ix-4); row-gap: 0; }
+.ix-pair > .ix-feature { display: grid; grid-row: span 5; grid-template-rows: subgrid; align-content: start; }
+.ix-pair > .ix-feature > * { margin-top: 0; }
+.ix-pair .ix-media { margin-bottom: var(--ix-4); }
+.ix-pair .ix-label { align-self: end; }
+.ix-pair .ix-org { margin-top: var(--ix-2); }
+.ix-pair .ix-body { margin-top: var(--ix-3); }
+.ix-pair .ix-title { font-size: clamp(1.6rem, 2.4vw, 2.25rem); }
+.ix-pair .ix-body { font-size: 16.5px; }
+/* The hackathon's media slot (.is-panel). Without a screenshot: the deep green ground with a faint gold dot grid (fading out
+   toward the bottom-left, where the text sits), the Anthropic wordmark at the top-left, the label and italic line at the
+   bottom-left over a left-to-right shade, and the face icon (.ix-panel-art) as the focal point on the right, bleeding a
+   little past the card's edge (the slot clips it). Phones: the icon centred above the text, no bleed. With a screenshot
+   (.ix-panel-shot, see the TODO in impact/index.html): the screenshot fills the slot, the wordmark becomes a corner badge
+   on a dark chip, the text sits over a soft shade, and the icon, grid and text shade step aside.
+   Layers: the panel's green, the dot grid (::before), the icon and its glow, the text shade (::after), then the logo and text. */
+.ix-panel { display: flex; flex-direction: column; justify-content: space-between; gap: var(--ix-3); height: 100%; padding: clamp(24px, 4vw, 48px);
+  background: var(--hero-bg); color: var(--on-dark); }
+.ix-panel::before { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--brass-hi) 15%, transparent) 1px, transparent 1.5px);
+  background-size: 24px 24px; background-position: 12px 12px;
+  -webkit-mask-image: linear-gradient(45deg, transparent 22%, #000 70%); mask-image: linear-gradient(45deg, transparent 22%, #000 70%); }
+.ix-panel::after { content: ''; position: absolute; left: 0; bottom: 0; width: 80%; height: 62%; z-index: 2; pointer-events: none;
+  background: linear-gradient(90deg, var(--hero-bg) 0%, var(--hero-bg) 42%, transparent 100%);
+  -webkit-mask-image: linear-gradient(0deg, #000 60%, transparent 100%); mask-image: linear-gradient(0deg, #000 60%, transparent 100%); }
+.ix-panel-badge, .ix-panel-copy { position: relative; z-index: 3; }
+.ix-panel-badge { display: flex; align-items: center; }
+/* the wordmark (light version, for the dark panel): it sits inside .ix-media, so it opts out of the shared photo rules
+   (no fill, crop, filter or zoom) and keeps its own proportions and colour */
+.ix-media .ix-panel-logo { display: block; flex-shrink: 0; width: clamp(120px, 11vw, 150px); height: auto; object-fit: contain; filter: none; transform: none; transition: none; }
+.ix-panel-kicker { margin: 0 0 var(--ix-2); font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brass-hi); }
+.ix-panel-text { margin: 0; font-family: var(--font-display); font-style: italic; font-size: clamp(1.4rem, 2.3vw, 2.1rem); line-height: 1.22; letter-spacing: -0.01em; max-width: 16em; }
+.ix-media.is-panel::after { display: none; }
+/* the face icon: ~60% of the card's height, on the right, nudged above centre and past the right edge */
+.ix-panel-art { position: absolute; z-index: 1; top: 47%; right: 3%; height: 60%; aspect-ratio: 1; transform: translateY(-50%); pointer-events: none; }
+.ix-panel-art::before { content: ''; position: absolute; inset: -28%; z-index: -1; border-radius: 50%;   /* the glow behind the face */
+  background: radial-gradient(circle, color-mix(in srgb, var(--brass-hi) 16%, transparent) 0%, transparent 62%); }
+/* The face: the hero constellation's look (its line weights and dot sizes on screen, in the gold used on green). The
+   drawing scales with the card, so the weights are set per size range (--fa-*, in drawing units: on-screen px ÷ scale). */
+.ix-face { --fa-main: 1.05; --fa-detail: 0.76; --fa-fine: 0.62; --fa-dot: 1.1; --fa-sm: 0.85; --fa-joint: 1.7; --fa-pupil: 1.45; --fa-ring: 1.5;
+  display: block; width: 100%; height: 100%; overflow: visible; color: var(--brass-hi); }
+.ix-face .fa-l { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.ix-face .fa-main { stroke-width: var(--fa-main); stroke-opacity: 0.8; }
+.ix-face .fa-detail { stroke-width: var(--fa-detail); stroke-opacity: 0.72; }
+.ix-face .fa-fine { stroke-width: var(--fa-fine); stroke-opacity: 0.6; }
+.ix-face .fa-frag .fa-l { stroke-opacity: 0.66; }
+.ix-face .fa-bar { stroke-opacity: 0.45; }
+.ix-face .fa-d { fill: currentColor; r: var(--fa-dot); }
+.ix-face .fa-sm { r: var(--fa-sm); }
+.ix-face .fa-joint { r: var(--fa-joint); }
+.ix-face .fa-pupil { r: var(--fa-pupil); }
+.ix-face .fa-drift .fa-d { r: var(--fa-sm); }
+.ix-face .fa-o1 { opacity: 0.85; } .ix-face .fa-o2 { opacity: 0.6; } .ix-face .fa-o3 { opacity: 0.38; }
+.ix-face .fa-ring { fill: var(--hero-bg); stroke: currentColor; stroke-width: var(--fa-detail); r: var(--fa-ring); }
+.ix-face .fa-check-ring { fill: var(--hero-bg); stroke: currentColor; stroke-width: var(--fa-detail); }
+.ix-face .fa-check-mark { stroke-width: var(--fa-main); stroke-opacity: 1; }
+.ix-face .fa-dots circle, .ix-face .fa-drift circle, .ix-face .fa-check { transform-box: fill-box; transform-origin: center; }
+@media (min-width: 641px) and (max-width: 900px) {   /* full-width cards: a larger drawing, so finer units */
+  .ix-face { --fa-main: 0.81; --fa-detail: 0.59; --fa-fine: 0.48; --fa-dot: 0.85; --fa-sm: 0.66; --fa-joint: 1.33; --fa-pupil: 1.12; --fa-ring: 1.18; }
+}
+/* the scan line: a thin gold line passing down over the face every 6s */
+.ix-scanline { position: absolute; left: 14%; right: 14%; top: 12%; height: 1px; z-index: 1;
+  background: linear-gradient(90deg, transparent, var(--brass-hi) 20%, var(--brass-hi) 80%, transparent); opacity: 0;
+  animation: ixScan 6s ease-in-out infinite; }
+@keyframes ixScan { 0% { top: 12%; opacity: 0; } 12% { opacity: 0.22; } 88% { opacity: 0.22; } 100% { top: 86%; opacity: 0; } }
+/* the draw-in, once, when the card scrolls into view (.is-drawn, set by the page script; only with JS on): the frame and
+   the real half draw on, then the fragments and the drifting nodes settle in, then the check */
+.js .ix-panel-art:not(.is-drawn) .fa-frame .fa-l, .js .ix-panel-art:not(.is-drawn) .fa-solid .fa-l, .js .ix-panel-art:not(.is-drawn) .fa-check .fa-l { stroke-dashoffset: 1; }
+.js .ix-panel-art:not(.is-drawn) .fa-frag, .js .ix-panel-art:not(.is-drawn) .fa-drift { opacity: 0; }
+.js .ix-panel-art:not(.is-drawn) .fa-dots circle, .js .ix-panel-art:not(.is-drawn) .fa-check { opacity: 0; transform: scale(0.4); }
+.ix-panel-art .fa-l { transition: stroke-dashoffset 0.9s cubic-bezier(.45,0,.2,1); }
+.ix-panel-art .fa-solid .fa-l { transition-delay: 0.15s; }
+.ix-panel-art .fa-dots circle { transition: opacity 0.4s ease 0.8s, transform 0.5s cubic-bezier(.34,1.56,.64,1) 0.8s; }
+.ix-panel-art .fa-frag { transition: opacity 0.6s ease 1s; }
+.ix-panel-art .fa-drift { transition: opacity 0.9s ease 1.2s; }
+.ix-panel-art .fa-check { transition: opacity 0.4s ease 1.3s, transform 0.5s cubic-bezier(.34,1.56,.64,1) 1.3s; }
+.ix-panel-art .fa-check .fa-l { transition-delay: 1.4s; }
+@media (prefers-reduced-motion: reduce) {
+  .ix-panel-art .fa-l, .ix-panel-art .fa-dots circle, .ix-panel-art .fa-frag, .ix-panel-art .fa-drift, .ix-panel-art .fa-check { transition: none; }
+  .ix-scanline { display: none; }
+}
+/* phones: the icon centred above the text at ~45% of the card's height, no bleed */
+@media (max-width: 640px) {
+  .ix-media.is-panel:not(:has(.ix-panel-shot)) { aspect-ratio: auto; }
+  .ix-panel-art { position: relative; top: auto; right: auto; transform: none; align-self: center; height: 165px; flex: none; }
+  .ix-panel::after { width: 100%; height: 45%; }
+  .ix-face { --fa-main: 1.57; --fa-detail: 1.14; --fa-fine: 0.93; --fa-dot: 1.64; --fa-sm: 1.27; --fa-joint: 2.57; --fa-pupil: 2.1; --fa-ring: 2.29; }
+}
+/* with a screenshot */
+.ix-media.is-panel:has(.ix-panel-shot)::after { display: block; }   /* the shared warm tint, as on every photo */
+.ix-media .ix-panel-shot { position: absolute; inset: 0; }
+.ix-media.is-panel:has(.ix-panel-shot) .ix-panel { position: absolute; inset: 0; z-index: 2; justify-content: flex-end;
+  background: linear-gradient(0deg, rgba(10,20,15,0.88) 0%, rgba(10,20,15,0.5) 38%, transparent 68%); }
+.ix-media.is-panel:has(.ix-panel-shot) .ix-panel-badge { position: absolute; top: var(--ix-2); left: var(--ix-2); padding: 9px 12px; border-radius: 8px;
+  background: rgba(10,20,15,0.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.ix-media.is-panel:has(.ix-panel-shot) .ix-panel-logo { width: 88px; }
+.ix-media.is-panel:has(.ix-panel-shot) .ix-panel-art,
+.ix-media.is-panel:has(.ix-panel-shot) .ix-panel::before,
+.ix-media.is-panel:has(.ix-panel-shot) .ix-panel::after { display: none; }
+/* Pathways: an open feature like the others (no box): the label, headline and org across the top, then the copy and its
+   three numbers side by side (the numbers in the stat band's numeral style, one step smaller) */
+.ix-path { margin-top: var(--ix-6); padding-top: var(--ix-5); border-top: 1px solid var(--page-line); display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--ix-4) var(--ix-5); align-items: start; }
+.ix-path > :first-child { grid-column: 1 / -1; }
+.ix-path > :last-child { display: contents; }
+.ix-path .ix-title { max-width: 24ch; font-size: clamp(1.6rem, 2.4vw, 2.25rem); }
+.ix-path .ix-body { margin-top: 0; }
+.ix-path-stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ix-3) var(--ix-4); }
+.ix-path-num { display: block; font-family: var(--font-display); font-weight: 500; font-size: clamp(2.5rem, 4vw, 4rem); line-height: 1;
+  letter-spacing: -0.03em; color: var(--page-accent); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+.ix-path-cap { display: block; margin-top: var(--ix-1); font-size: 15px; line-height: 1.45; color: var(--page-ink-3); }
+
+/* 4. Long-term commitments: a quiet two-column list, small square thumbnails */
+.ix-commits { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--ix-5); }
+.ix-commit { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: var(--ix-3); align-items: start;
+  padding: var(--ix-3) 0; border-bottom: 1px solid var(--page-line); scroll-margin-top: calc(var(--nav-h) + var(--ix-3)); }
+.ix-commit .ix-media { border-radius: 6px; }
+.ix-commit.is-lead { grid-column: 1 / -1; grid-template-columns: 200px minmax(0, 1fr); gap: var(--ix-4); align-items: center; padding: 0 0 var(--ix-4); margin-bottom: var(--ix-1); }
+.ix-commit.is-lead .ix-commit-org { font-size: 1.6rem; }
+.ix-commit.is-lead .ix-commit-line { max-width: 36em; }
+.ix-commit-years { margin: 0 0 6px; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; color: var(--page-accent); font-variant-numeric: lining-nums tabular-nums; }
+.ix-commit-org { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: 1.3rem; line-height: 1.25; letter-spacing: -0.01em; color: var(--page-ink); }
+.ix-commit-role { margin: 4px 0 0; font-size: 14px; line-height: 1.45; color: var(--page-ink-3); }
+.ix-commit-line { margin: var(--ix-1) 0 0; font-size: 16px; line-height: 1.6; color: var(--page-ink-2); }
+
+/* 5. Organizations: one quiet strip. Every logo is greyscale and pushed to one muted tone (multiplied into the page on
+   light; inverted and screened on dark), in the same 30px slot with equal gaps. The two outliers are matched by eye:
+   the Anthropic wordmark is long and heavy, so it is set shorter; Grace's pale green logo gets extra contrast. */
+.ix-orgs .ix-section-title { margin-bottom: var(--ix-4); }
+.ix-logos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--ix-4) 56px; }
+.ix-logos li { height: 30px; display: flex; align-items: center; }
+.ix-logos img { display: block; height: 30px; width: auto; max-width: 150px; object-fit: contain;
+  filter: grayscale(1) contrast(1.15); mix-blend-mode: multiply; opacity: 0.6; }
+.ix-logos .is-wordmark img { height: 14px; opacity: 0.42; }
+.ix-logos .is-pale img { filter: grayscale(1) brightness(0.62) contrast(5); }
+[data-theme="dark"] .ix-logos img { filter: grayscale(1) invert(1) contrast(1.15); mix-blend-mode: screen; opacity: 0.62; }
+[data-theme="dark"] .ix-logos .is-wordmark img { opacity: 0.44; }
+[data-theme="dark"] .ix-logos .is-pale img { filter: grayscale(1) brightness(0.62) contrast(5) invert(1); }
+
+/* 6. The constellation spine: a thin gold line in the left margin, in the hero's line-and-node style (a hairline with a
+   dot every 40px), from the stat band to the organizations row. The script sets its top and height, places a node at
+   each block and draws it to --p; a node fills and glows once the line reaches it. Hidden on phones. */
+.ix { position: relative; }
+.ix-spine { position: absolute; z-index: 0; pointer-events: none; width: 11px; margin-left: -5.5px;
+  left: max(calc(var(--page-pad) / 2), calc((100% - var(--page-max)) / 2 + var(--page-pad) - 44px)); }
+.ix-spine-track, .ix-spine-fill { position: absolute; top: 0; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(var(--c), var(--c)) center / 1px 100% no-repeat,
+              radial-gradient(circle, var(--c) 1.1px, transparent 1.6px) center top / 11px 40px repeat-y; }
+.ix-spine-track { --c: color-mix(in srgb, var(--brass) 30%, transparent); }
+.ix-spine-fill { --c: var(--brass); transform-origin: top; transform: scaleY(var(--p, 0)); }
+.ix-spine-node { position: absolute; left: 0; width: 11px; height: 11px; margin-top: -5.5px; border-radius: 50%; box-sizing: border-box;
+  background: var(--page); border: 1.5px solid var(--brass); transition: background-color 0.35s ease, box-shadow 0.5s ease; }
+.ix-spine-node.is-cap { width: 7px; height: 7px; left: 2px; margin-top: -3.5px; }
+.ix-spine-node.is-lit { background: var(--brass-hi); box-shadow: 0 0 0 4px color-mix(in srgb, var(--brass) 22%, transparent), 0 0 14px 3px color-mix(in srgb, var(--brass-hi) 35%, transparent); }
+@media (max-width: 1024px) {   /* tablets: a plain rule with its nodes */
+  .ix-spine-track, .ix-spine-fill { background-size: 1px 100%, 0 0; }
+  .ix-spine-node { width: 9px; height: 9px; left: 1px; margin-top: -4.5px; }
+  .ix-spine-node.is-lit { box-shadow: 0 0 0 3px color-mix(in srgb, var(--brass) 22%, transparent); }
+}
+@media (max-width: 640px) { .ix-spine { display: none; } }
+@media (prefers-reduced-motion: reduce) { .ix-spine-fill { transform: none; } .ix-spine-node { transition: none; } }
+
+@media (max-width: 1024px) {
+  .ix-lead { gap: var(--ix-4); }
+  .ix-path { gap: var(--ix-4); }
+}
 @media (max-width: 900px) {
-  .impact-row.has-shot, .impact-row.has-shot.is-flipped,
-  .impact-card.has-shot.no-stat, .impact-card.has-shot.no-stat.is-flipped { grid-template-columns: minmax(0, 1fr); }
-  .impact-row.has-shot.is-flipped .impact-media { order: 0; }
-  .impact-row { padding: 44px 0; row-gap: 28px; }
+  .ix-section { padding-top: var(--ix-5); }
+  .ix-intro { padding-top: var(--ix-5); }
+  .ix-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); justify-content: stretch; }
+  .ix-lead, .ix-path { grid-template-columns: minmax(0, 1fr); }
+  .ix-pair { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: var(--ix-5); }
+  .ix-pair > .ix-feature { grid-row: auto; grid-template-rows: none; }
+  .ix-pair, .ix-path { margin-top: var(--ix-5); }
+  .ix-path { gap: var(--ix-3); }
+  .ix-intro { padding-top: var(--ix-6); }
+  .ix-commits { grid-template-columns: minmax(0, 1fr); }
+  .ix-commit.is-lead { grid-template-columns: 180px minmax(0, 1fr); gap: var(--ix-3); }
+  .ix-lead { gap: var(--ix-4); }
 }
-.impact-focus {   /* the row's heading: the focus area, under its constellation mark */
-  font-family: var(--font-display); font-weight: 600; color: var(--page-ink);
-  font-size: clamp(34px, 3.4vw, 50px); line-height: 1.08; letter-spacing: -0.4px; text-wrap: balance;
+@media (max-width: 640px) {
+  .ix { padding-bottom: var(--ix-5); }
+  .ix-stats { margin-top: var(--ix-4); padding: var(--ix-3) 0; gap: var(--ix-3) var(--ix-2); }
+  .ix-stat-num { font-size: clamp(2.4rem, 11vw, 3rem); }
+  .ix-stat-cap { font-size: 14px; }
+  .ix-body { font-size: 16px; }
+  .ix-pair .ix-body { font-size: 16px; }
+  .ix-stats { margin-top: 56px; }
+  .ix-path-stats { gap: var(--ix-2); }
+  .ix-path-cap { font-size: 14px; }
+  .ix-commit, .ix-commit.is-lead { grid-template-columns: 120px minmax(0, 1fr); gap: var(--ix-2); align-items: start; padding: var(--ix-3) 0; margin: 0; }
+  .ix-commit.is-lead { grid-template-columns: 140px minmax(0, 1fr); }
+  .ix-commit.is-lead .ix-commit-org { font-size: 1.3rem; }
+  .ix-commit-org { font-size: 1.15rem; }
+  .ix-logos { gap: var(--ix-3) 36px; }
+  .ix-logos li { height: 26px; }
+  .ix-logos img { height: 26px; max-width: 120px; }
+  .ix-logos .is-wordmark img { height: 14px; }
 }
-.impact-mark { line-height: 0; margin-bottom: 18px; }   /* the constellation mark above each heading (IMPACT_MARKS) */
-.impact-org { font-family: var(--font-display); font-size: 21px; font-weight: 500; line-height: 1.3; color: var(--page-accent); margin-top: 14px; }
-.impact-org-note { font-size: 13px; line-height: 1.5; color: var(--page-ink-3); margin-top: 6px; }
-.impact-story { margin-top: 20px; font-size: 14px; line-height: 1.75; color: var(--page-ink-2); font-weight: 300; max-width: 40rem; }
-.impact-stat { display: flex; flex-direction: column; margin-top: 4px; }   /* no rule: a large number, its label beneath, 32px under the paragraph (with the column's 28px gap) */
-.impact-num {
-  font-family: var(--font-display); font-size: 56px; font-weight: 600; line-height: 56px;
-  color: var(--page-ink); white-space: nowrap; font-variant-numeric: lining-nums tabular-nums;
-}
-.impact-unit { font-size: 0.6em; color: var(--page-accent); margin-left: 1px; }
-.impact-num-text { font-size: 34px; color: var(--page-accent); white-space: normal; }
-.impact-stat-label { font-family: var(--font-body); font-size: 13px; color: var(--page-ink-3); font-weight: 400; margin-top: 8px; line-height: 1.45; }   /* sentence case: the focus-area tag is the row's only tracked label */
+@media (prefers-reduced-motion: reduce) { .ix-media img { transition: none; } .ix-zoom:hover img, .ix-zoom:focus-visible img { --ix-hover: 1; } }
 
-/* Long-term commitments: the label heads the group; each row reads tag, role, organization, then "Since" over the year
-   (the stat), then the description */
-.impact-commit { margin-top: 128px; }
-.impact-commit-label {
-  font-family: var(--font-body); font-size: var(--fs-label); font-weight: 600; letter-spacing: 3px;
-  text-transform: uppercase; color: var(--page-accent); margin: 0;
-}
-.impact-commit-row .impact-focus { font-size: clamp(28px, 2.6vw, 38px); }   /* one step below the case studies */
-.impact-commit-row .impact-org { font-size: 18px; margin-top: 10px; }
-.impact-commit-row .impact-content { gap: 22px; }
-.impact-since .impact-stat-label { margin: 0 0 8px; }
-.impact-since .impact-num { font-size: 34px; line-height: 34px; }
-.impact-commit-line { font-size: 13.5px; line-height: 1.7; color: var(--page-ink-2); font-weight: 300; }
-
-/* Image slots, in the hero headshot's frame (1px brass border, square corners, the green radial ground).
-   .is-cover   4:3, the photo cropped to fill (anchored by the row's position), with the conference cards' treatment:
-               lightly normalized, a 10% deep-green wash and a soft shade at the bottom (.no-overlay: none of it)
-   .is-contain 4:3, a plain light panel; the image whole and padded, no crop, no overlay (logos)
-   .is-native  the image at its own aspect ratio, no crop, no overlay
-   .is-empty   4:3, no image yet: a small brass image icon (SHOW_IMAGE_PLACEHOLDERS) */
-.impact-shot {
-  position: relative; aspect-ratio: 4 / 3; overflow: hidden; margin: 0; border-radius: 0;
-  border: calc(1px / var(--content-scale)) solid var(--img-line);   /* exactly 1px on screen */
-  background: radial-gradient(circle at 50% 38%, rgba(212,181,125,0.14) 0%, transparent 62%), var(--hero-bg);
-  transition: border-color 0.2s ease;
-}
-.impact-shot:hover, .impact-shot:focus-visible { border-color: var(--img-line-hover); }
-.impact-shot img { display: block; width: 100%; height: 100%; }
-.impact-shot.is-cover img { object-fit: cover; filter: contrast(1.05) saturate(0.88); }
-.impact-shot.is-cover::before, .impact-shot.is-cover::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-.impact-shot.is-cover::before { background: rgba(14,31,22,0.1); }
-.impact-shot.is-cover::after { background: linear-gradient(to top, rgba(14,31,22,0.6) 0%, transparent 50%); transition: opacity 0.35s; }
-.impact-row:hover .impact-shot.is-cover::after { opacity: 0.35; }
-.impact-shot.is-cover.no-overlay img { filter: none; }   /* overlay: false — the photo as it is */
-.impact-shot.is-cover.no-overlay::before, .impact-shot.is-cover.no-overlay::after { display: none; }
-.impact-shot.is-contain { background: var(--cream); }
-/* multiply: a logo's own white background takes on the cream fill, so it never reads as a white box in the frame */
-.impact-shot.is-contain img { object-fit: contain; padding: 12%; mix-blend-mode: multiply; }
-.impact-shot.is-native { aspect-ratio: auto; background: none; }
-.impact-shot.is-native img { height: auto; }
-/* Photos open in the lightbox, like the conference photos: zoom-in cursor, the expand cue (.conf-zoom) on hover or
-   keyboard focus, and the same slow zoom on the photo */
-.impact-shot.is-zoomable { display: block; width: 100%; padding: 0; font: inherit; color: inherit; cursor: zoom-in; }
-.impact-shot.is-zoomable img { transform: translateY(var(--py, 0px)) scale(var(--zoom, 1)); transition: transform 0.75s cubic-bezier(.22,1,.36,1); }
-.impact-shot.is-zoomable:hover img, .impact-shot.is-zoomable:focus-visible img { --zoom: 1.05; }
-/* case-study photos drift with the scroll (--py, set by the parallax script), drawn a touch larger so no edge shows */
-.impact-shot.has-parallax img { --zoom: 1.06; }
-.impact-shot.has-parallax:hover img, .impact-shot.has-parallax:focus-visible img { --zoom: 1.1; }
-.impact-shot.is-zoomable .conf-zoom { z-index: 2; }
-/* Flat event artwork (fit 'art'): whole on its own background colour, like the Conferences artwork card */
-.impact-shot.is-art { background: var(--shot-bg, var(--hero-bg)); }
-.impact-shot.is-art img { object-fit: contain; }
-.impact-shot.is-empty { display: flex; align-items: center; justify-content: center; border-color: rgba(184,150,92,0.3); color: var(--brass-hi); }
-.impact-shot.is-empty .i { width: 26px; height: 26px; opacity: 0.45; }
-
-/* ── Impact hero constellation (renderImpactConstellation): the homepage hero motif's dot-and-line style, on the page
+/* ── Hands-and-globe constellation (renderImpactConstellation; now drawn only in the homepage's Mission-Driven band): the homepage hero motif's dot-and-line style, on the page
    background, so drawn in the page's gold. Lines draw in once (~1s); a dot lights its own lines on hover or focus. ── */
 .page-hero-art { position: relative; }
 /* touch-action pan-y: a vertical swipe over the drawing still scrolls the page; only horizontal drags turn the globe */
@@ -1542,64 +1707,11 @@ html.globe-grabbing, html.globe-grabbing * { cursor: grabbing !important; -webki
 }
 .constellation-tip.is-on { opacity: 1; }
 
-/* ── Photo outlines: every Impact photo (case studies and commitments, logos too) and every Experience thumbnail has a
+/* ── Photo outlines: every Experience thumbnail has a
    single 1px gold outline right on the image's edge, square corners: the light gold at 70% on the dark page, the darker
    brass on cream. On hover it goes to full strength (200ms); nothing moves. ── */
 :root { --img-line: rgba(122,92,42,0.7); --img-line-hover: rgb(122,92,42); }
 [data-theme="dark"] { --img-line: rgba(212,181,125,0.7); --img-line-hover: rgb(212,181,125); }
-.impact-frame { position: relative; }
-.impact-frame > .impact-shot { z-index: 1; }
-.impact-frame + .impact-caption { margin-top: 14px; }
-
-/* ── Long-term commitments: a vertical timeline (the Experience timeline's original line and nodes, restored here; the
-   Experience section itself is drawn as ruled rows). The track runs from the first dot's centre to the last one's
-   (--t0 / --tlen, measured by initTimeline), which also sets the fill (--tp) and .reached as you scroll. ── */
-.impact-timeline { position: relative; margin-top: 56px; padding-left: 52px; border-bottom: 0; }
-.impact-timeline::before {
-  content: ''; position: absolute; left: 11px; top: var(--t0, 0px); height: var(--tlen, 0px); width: calc(1px / var(--content-scale)); background: var(--rule);
-}
-.impact-timeline .timeline-progress {
-  display: block; position: absolute; left: 11px; top: var(--t0, 0px); height: var(--tlen, 0px); width: calc(1px / var(--content-scale));
-  background: linear-gradient(180deg, var(--brass) 0%, var(--brass-hi) 100%);
-  transform-origin: top; transform: scaleY(var(--tp, 0));
-}
-.impact-timeline .timeline-item {
-  position: relative; border-top: 0; padding-bottom: 88px;
-  display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 40px; align-items: start;
-}
-.impact-timeline .timeline-item.has-thumb { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); column-gap: 56px; }   /* text 60% | photo 40%, flush right */
-.impact-timeline .timeline-item:last-child { padding-bottom: 0; }
-.impact-tl-body { position: relative; }
-.impact-timeline .timeline-dot {
-  display: block; position: absolute; left: -46.5px; top: 4px; width: 12px; height: 12px; border-radius: 50%;
-  background: var(--page); border: 1.5px solid var(--brass); transition: all 0.4s ease; z-index: 2;
-}
-.impact-timeline .timeline-item.reached .timeline-dot {
-  background: var(--brass); border-color: var(--brass-hi);
-  animation: nodeReach 0.7s cubic-bezier(.34,1.56,.64,1);
-  box-shadow: 0 0 0 5px rgba(184,150,92,0.16);
-}
-@keyframes nodeReach {
-  0% { transform: scale(0.6); box-shadow: 0 0 0 0 rgba(212,181,125,0.5); }
-  60% { transform: scale(1.35); box-shadow: 0 0 0 12px rgba(212,181,125,0); }
-  100% { transform: scale(1); box-shadow: 0 0 0 5px rgba(184,150,92,0.16); }
-}
-.impact-timeline .timeline-item:hover .timeline-dot { background: var(--brass); transform: scale(1.4); box-shadow: 0 0 0 8px rgba(184,150,92,0.14); }
-.impact-tl-year { font-family: var(--font-display); font-size: 20px; font-weight: 600; line-height: 1; color: var(--page-accent); margin-bottom: 12px; font-variant-numeric: lining-nums tabular-nums; }
-.impact-tl-item .impact-focus { font-size: clamp(26px, 2.3vw, 34px); }
-.impact-tl-head { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }   /* the year, then the heading's mark */
-.impact-tl-head .impact-tl-year { margin-bottom: 0; }
-.impact-tl-head .impact-mark { margin-bottom: 0; }
-.impact-tl-item .impact-org { font-size: 17px; margin-top: 8px; }
-.impact-tl-item .impact-commit-line { margin-top: 12px; max-width: 40rem; }
-.impact-tl-thumb .impact-shot { width: 100%; }
-@media (min-width: 901px) and (max-width: 1200px) {
-  .impact-timeline .timeline-item.has-thumb { grid-template-columns: minmax(0, 1fr) calc(280px / var(--content-scale)); column-gap: 48px; }   /* 280px on screen */
-}
-@media (max-width: 900px) {   /* the photo full width above the text; the line stays on the left */
-  .impact-timeline .timeline-item.has-thumb { grid-template-columns: minmax(0, 1fr); row-gap: 22px; }
-  .impact-tl-thumb { order: -1; }
-}
 
 /* Homepage "Mission-Driven!" band (after Experience): its own slightly lighter green in both themes with a soft gold
    glow behind the drawing; the text and button on the left, a still copy of the /impact hands-and-globe on the right.
@@ -1638,6 +1750,7 @@ html.globe-grabbing, html.globe-grabbing * { cursor: grabbing !important; -webki
   .impact-teaser-cta { margin-top: 28px; }
 }
 
+
 /* /impact page hero: the homepage hero's ground (green, mesh, grid, glow, grain) at content height, one column,
    lined up with the content container */
 /* /impact page hero: on the page background (cream / the dark page colour), continuous with the content below, with
@@ -1669,98 +1782,6 @@ html.globe-grabbing, html.globe-grabbing * { cursor: grabbing !important; -webki
   letter-spacing: -0.5px; color: var(--page-ink); max-width: 15em; margin-bottom: 28px;
 }
 .hero--page .hero-divider { margin-bottom: 24px; }
-.hero-divider.hero-divider--mark { width: auto; height: auto; background: none; line-height: 0; }
-/* /impact Highlights: its own centred section right under the hero (renderImpactHighlights in Assets/js/impact.js), set
-   as a spotlight: the active card centred at full size on a slightly lighter surface with a full gold border; the
-   previous and next cards scaled to 0.85 behind it on either side, tucked under its edges, their text and border dimmed
-   (their cream logo tiles stay cream). Phones show the active card only. Colours and fonts come from the page tokens. */
-.impact-highlights-section .impact-highlights { padding-top: 72px; padding-bottom: 16px; text-align: center; }   /* its own section, ~70px under the hero */
-/* waiting for the illustration (see the script in impact/index.html): space held, invisible, then a fade and a small rise */
-.impact-highlights { transition: opacity 0.55s ease, transform 0.55s cubic-bezier(.22,1,.36,1), visibility 0.55s; }
-.impact-highlights.is-waiting { opacity: 0; visibility: hidden; transform: translateY(14px); }
-@media (prefers-reduced-motion: reduce) { .impact-highlights { transition: none; transform: none; } }
-.hl-heading-row { display: flex; align-items: center; justify-content: center; gap: 26px; margin-bottom: 40px; }
-.impact-highlights .hl-heading { margin: 0; }
-.hl-orn { flex-shrink: 0; line-height: 0; }   /* the constellations flanking the heading */
-.impact-highlights .section-label .c-mark { display: none; }   /* the eyebrow is plain text here; the flanking marks carry the motif */
-.hl { --hl-w: min(100%, 660px); --hl-shift: 330px; --hl-surface: var(--cream-hi); --hl-dim: 0.9; text-align: center; }
-[data-theme="dark"] .hl { --hl-surface: var(--green-800); --hl-dim: 0.72; }   /* (dims chosen so the side cards' text stays at 4.5:1+) */
-.hl-stage { position: relative; margin: 0; padding: 0; list-style: none; touch-action: pan-y; }
-.hl-slide {
-  position: absolute; top: 0; left: 50%; width: var(--hl-w); display: flex; z-index: 1;
-  transform: translateX(-50%) scale(0.7); opacity: 0; visibility: hidden; pointer-events: none;
-  transition: transform 0.5s cubic-bezier(.22,1,.36,1), opacity 0.4s ease, visibility 0.4s;
-}
-.hl-slide[data-pos="0"] { transform: translateX(-50%) scale(1); opacity: 1; visibility: visible; pointer-events: auto; z-index: 3; }
-.hl-slide[data-pos="-1"], .hl-slide[data-pos="1"] { opacity: 1; visibility: visible; pointer-events: auto; z-index: 2; cursor: pointer; }
-.hl-slide[data-pos="-1"] { transform: translateX(calc(-50% - var(--hl-shift))) scale(0.85); }
-.hl-slide[data-pos="1"] { transform: translateX(calc(-50% + var(--hl-shift))) scale(0.85); }
-/* the side cards fade out toward the active card, so their text dissolves under it rather than being cut mid-word */
-.hl-slide[data-pos="-1"] .hl-card { -webkit-mask-image: linear-gradient(270deg, transparent 34%, #000 70%); mask-image: linear-gradient(270deg, transparent 34%, #000 70%); }
-.hl-slide[data-pos="1"] .hl-card { -webkit-mask-image: linear-gradient(90deg, transparent 34%, #000 70%); mask-image: linear-gradient(90deg, transparent 34%, #000 70%); }
-.hl-card {
-  display: flex; flex-direction: column; align-items: center; flex: 1; min-width: 0; padding: 24px 36px 22px; text-align: center;
-  color: inherit; text-decoration: none; background: var(--hl-surface); border: 1px solid var(--page-line-strong);
-  transition: border-color 0.25s ease, box-shadow 0.4s ease;
-}
-.hl-slide[data-pos="0"] .hl-card { border-color: var(--img-line-hover); box-shadow: 0 24px 60px -32px rgba(0,0,0,0.45); }
-.hl-slide[data-pos="0"] .hl-card:hover { border-color: var(--page-accent); }
-/* the side cards: background cards, their text dimmed (not hidden) and a soft blur; the logo tile stays cream */
-.hl-slide:not([data-pos="0"]) .hl-card > :not(.hl-logo) { opacity: var(--hl-dim); filter: blur(0.4px); transition: opacity 0.4s ease; }
-:root:not([data-theme="dark"]) .hl-slide:not([data-pos="0"]) .hl-card > :not(.hl-logo) { filter: none; }   /* on cream, keep the dimmed text crisp */
-.hl-slide[data-pos="0"] .hl-card > * { transition: opacity 0.4s ease; }
-.hl-card:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
-.hl-logo {
-  /* one shared size on every card: 280 × 156 at full width, keeping that shape as the card narrows (side cards get it
-     scaled by their 0.85 transform) */
-  display: flex; align-items: center; justify-content: center; width: min(100%, 280px); aspect-ratio: 280 / 156; margin-bottom: 20px; padding: 8px; overflow: hidden;
-  background: var(--cream); border: 1px solid var(--img-line);
-}
-/* the logo fills the box (the files are trimmed to the logo's edges), as large as fits without cropping or stretching;
-   white logo backgrounds melt into the cream */
-.hl-logo img { display: block; width: 100%; height: 100%; min-width: 0; object-fit: contain; object-position: center; mix-blend-mode: multiply; }
-/* a logo that needs breathing room (CPC: logoClass 'is-roomy'): more padding and ~88% of its full size, same box */
-.hl-logo.is-roomy { padding: 14px; }
-.hl-logo.is-roomy img { width: 90%; height: 90%; margin: auto; }
-/* a horizontal lockup (Harvest Time Church): the icon on the left, the name as text on the right, filling the box's
-   height; it scales down with the box rather than wrapping */
-.hl-lockup { display: block; width: 100%; height: 100%; overflow: visible; }
-.hl-lockup-text { font-family: Montserrat, var(--font-body); font-size: 70px; fill: #233d4d; }   /* the wordmark's navy; in the SVG's own units */
-.hl-lockup-main { font-weight: 700; letter-spacing: -0.5px; }
-.hl-lockup-sub { font-weight: 500; }
-.hl-monogram { font-family: var(--font-display); font-size: 26px; font-weight: 600; letter-spacing: 1px; color: var(--brass-ink); }
-.hl-org { margin: 0; font-family: var(--font-display); font-size: 24px; font-weight: 600; line-height: 1.22; color: var(--page-accent); overflow-wrap: break-word; }
-.hl-org-note { margin-top: 3px; font-size: 12.5px; line-height: 1.45; color: var(--page-ink-3); }
-.hl-type { margin-top: 8px; font-size: 10.5px; font-weight: 600; line-height: 1.5; letter-spacing: 1.6px; text-transform: uppercase; color: var(--page-accent); }
-.hl-distinction { margin-top: 6px; font-family: var(--font-display); font-style: italic; font-size: 14px; line-height: 1.4; color: var(--page-accent); }
-.hl-role { max-width: 100%; margin-top: 14px; padding: 3px 12px; border: 1px solid var(--img-line); border-radius: 100px; font-size: 11.5px; line-height: 1.5; color: var(--page-ink-2); }
-.hl-line { margin-top: 12px; max-width: 30rem; font-size: 14px; line-height: 1.6; font-weight: 300; color: var(--page-ink-2); }
-.hl-more { margin-top: auto; padding-top: 16px; font-size: 12px; font-weight: 600; letter-spacing: 0.6px; color: var(--page-accent); }
-.hl-more-arrow { display: inline-block; transition: transform 0.2s ease; }
-.hl-card:hover .hl-more-arrow { transform: translateX(3px); }
-.hl-nav { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 26px; }
-.hl-arrow {
-  display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border-radius: 50%; cursor: pointer;
-  border: 1px solid var(--img-line); background: transparent; color: var(--page-accent); transition: border-color 0.2s ease, background-color 0.2s ease;
-}
-.hl-arrow:hover { border-color: var(--img-line-hover); background: var(--brass-wash); }
-.hl-arrow .i { width: 16px; height: 16px; }
-.hl-arrow:focus-visible, .hl-dot:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.hl-dots { display: flex; gap: 2px; }
-.hl-dot { display: grid; place-items: center; width: 22px; height: 22px; padding: 0; border: 0; background: none; cursor: pointer; }
-.hl-dot::before { content: ''; width: 6px; height: 6px; border-radius: 3px; background: var(--page-line-strong); transition: width 0.25s ease, background-color 0.25s ease; }
-.hl-dot[aria-current="true"]::before { width: 20px; background: var(--page-accent); }
-@media (max-width: 1024px) { .hl { --hl-w: min(100%, 520px); --hl-shift: 190px; } }   /* tablets: smaller peeks */
-@media (max-width: 640px) {   /* phones: the active card only */
-  .hl { --hl-w: 100%; }
-  .hl-slide[data-pos="-1"], .hl-slide[data-pos="1"] { opacity: 0; visibility: hidden; pointer-events: none; transform: translateX(-50%) scale(0.9); }
-  .hl-heading-row { gap: 0; margin-bottom: 40px; }
-  .hl-orn { display: none; }
-  .impact-highlights-section .impact-highlights { padding-top: 56px; padding-bottom: 8px; }
-  .hl-card { padding: 24px 22px 22px; }
-  .hl-org { font-size: 21px; }
-}
-@media (prefers-reduced-motion: reduce) { .hl-slide, .hl-card, .hl-card > *, .hl-more-arrow, .hl-dot::before, .hl-arrow { transition: none !important; } }
 .hero--page .page-hero-title { margin-bottom: 14px; }
 /* the subtitle under the heading: upright serif at ~46% of the heading */
 .page-hero-subtitle {
@@ -1793,8 +1814,6 @@ html.globe-grabbing, html.globe-grabbing * { cursor: grabbing !important; -webki
   .hero--page .page-hero-art { margin-top: 36px; }
   .hero-scroll-cue { display: none; }
 }
-.impact-page .section { padding-top: 72px; }
-.impact-page .impact-grid { margin-top: 0; }
 
 /* ─── CONFERENCES: a connected 3-up grid ───
    The cards touch: no gaps, sharp corners, and one hairline between neighbours (the grid draws the top and left
@@ -1834,7 +1853,7 @@ html.globe-grabbing, html.globe-grabbing * { cursor: grabbing !important; -webki
 }
 .conf-zoom .i { width: 15px; height: 15px; }
 .conf-card:hover .conf-zoom, .conf-img-wrap:focus-visible .conf-zoom,
-.impact-shot.is-zoomable:hover .conf-zoom, .impact-shot.is-zoomable:focus-visible .conf-zoom,
+.ix-zoom:hover .conf-zoom, .ix-zoom:focus-visible .conf-zoom,
 .about-shot:hover .conf-zoom, .about-shot:focus-visible .conf-zoom { opacity: 1; transform: none; }
 /* missing photo: show the brand bird on a soft panel instead of a broken image */
 .conf-img-wrap.is-missing { cursor: default; background: var(--green-800) url("../favicon.svg") center / 64px no-repeat; }
@@ -2345,8 +2364,6 @@ dialog { color: inherit; }
 .content-zoom .about-text p       { font-size: calc(18px / var(--content-scale)); line-height: 1.75; }   /* 18px on screen: the About block is wider */
 .content-zoom .section-sub        { font-size: max(16px, calc(15px / var(--content-scale))); }
 .content-zoom .exp-bullets li     { font-size: calc(13.5px / var(--content-scale)); }
-.content-zoom .impact-story       { font-size: max(14px, calc(13.5px / var(--content-scale))); }
-.content-zoom .impact-commit-line { font-size: calc(13.5px / var(--content-scale)); }
 .content-zoom .showcase-desc { font-size: calc(15px / var(--content-scale)); }
 .content-zoom .conf-body p:not(.conf-loc) { font-size: calc(13.5px / var(--content-scale)); }
 .content-zoom .project-card p:not(.project-meta),
@@ -2364,7 +2381,7 @@ dialog { color: inherit; }
   .hero-desc { font-size: 16px; max-width: 620px; }
 }
 /* Menu button replaces the inline nav before the header runs out of room */
-@media (max-width: 1180px) {
+@media (max-width: 1024px) {
   .menu-toggle { display: inline-flex; }
   nav#primary-nav {
     position: absolute; top: calc(var(--nav-h) - 6px); right: 20px;
@@ -2385,11 +2402,17 @@ dialog { color: inherit; }
   nav#primary-nav a.active-nav { background: none; color: var(--brass-hi); box-shadow: inset 2px 0 0 var(--brass); border-radius: 0 8px 8px 0; }
 }
 @keyframes menuIn { from { opacity: 0; transform: translateY(-6px); } }
-/* eight nav links: keep the name on one line and tighten the links until the menu takes over at 1180px */
-@media (min-width: 1181px) { .logo-name { white-space: nowrap; } }
-@media (min-width: 1181px) and (max-width: 1440px) {
+/* eight nav links: keep the name on one line and tighten the links until the menu takes over at 1024px */
+@media (min-width: 1025px) { .logo-name { white-space: nowrap; } }
+@media (min-width: 1025px) and (max-width: 1440px) {
   nav a { padding: 9px 9px; letter-spacing: 0.2px; }
   :root { --page-pad: 32px; }
+}
+/* 1025–1180px: the full link row only fits without the logo's name and tagline (the mark stays and links home, as on
+   phones), and with the links a little tighter */
+@media (min-width: 1025px) and (max-width: 1180px) {
+  .logo-wrap > div:last-child { display: none; }
+  nav a { padding: 9px 8px; }
 }
 @media (max-width: 1240px) {
   .showcase-arrow { --arrow: 36px; }
@@ -2457,17 +2480,9 @@ dialog { color: inherit; }
   .showcase-dot::before { width: 12px; }
   .showcase-dot[aria-pressed="true"]::before { width: 18px; }
   .conf-grid { grid-template-columns: minmax(0, 1fr); }
-  .impact-row { padding: 36px 0; row-gap: 24px; }
-  .impact-commit { margin-top: 72px; }
-  .impact-commit-grid { margin-top: 40px; }
   .hero.hero--page { --art-h: 320px; }   /* phones: a ~320px drawing below the text */
   .hero--page .hero-left { padding: calc(var(--nav-h) + 48px) 0 0; }
   .constellation-tip { display: none; }   /* no hover on touch: a tap jumps to the row */
-  .impact-page .section { padding-top: 48px; }
-  .impact-timeline { padding-left: 34px; margin-top: 40px; }
-  .impact-timeline::before, .impact-timeline .timeline-progress { left: 9px; }
-  .impact-timeline .timeline-dot { left: -30.5px; }
-  .impact-timeline .timeline-item { padding-bottom: 56px; }
   .conf-body { padding: 22px 22px 24px; }
   .conf-feature { grid-template-columns: minmax(0, 1fr); }
   .conf-feature .conf-img-wrap { aspect-ratio: 16 / 10; height: auto; min-height: 0; }

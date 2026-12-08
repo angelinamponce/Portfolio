@@ -1,40 +1,7 @@
-// ── Impact content: the data behind /impact (case studies + long-term commitments) and the homepage search.
-// Edit the copy here; the markup is built from it. Text goes in as text, never as HTML.
-//
-// IMAGES (every row: case studies and long-term commitments)
-//   1. Save each photo in  Assets/img/  as  <name>-photo-800.jpg  and  <name>-photo-1600.jpg  (800 / 1600px wide,
-//      never upscaled past the source, JPEG quality ~82, EXIF/location stripped). Logos stay PNG (one optimized copy,
-//      e.g. Assets/img/pathways-logo.png). Still open: the Anthropic hackathon photo.
-//   2. Set that row's  image  (the -800 file) and  srcset  (step 4), and describe the image in  alt  (what a screen-reader
-//      user should hear, e.g. 'Angelina presenting the watchlist review to the asset management team').
-//   3. Optionally set  fit  for how the image sits in its slot:
-//        'cover'   (default) a 4:3 slot, the photo cropped to fill it, with the site's shared photo treatment
-//                  (slightly desaturated, a light deep-green wash, a soft shade at the bottom)
-//        'contain' a 4:3 slot with a plain light panel; the image is shown whole with padding, no crop, no overlay.
-//                  Use it for logos (transparent PNG or SVG; logos go in  public/logos/ , e.g.
-//                  public/logos/operation-smile.png  for Operation Smile).
-//        'native'  the image at its own aspect ratio, no crop, no overlay
-//        'art'     flat artwork: a 4:3 slot filled with  bg  (a colour), the image whole on it, no overlay; opens
-//                  in the lightbox like a photo
-//      With 'cover', two more optional fields:
-//        position  where the crop is anchored (CSS object-position), e.g. 'center 30%' keeps the top third in view
-//                  when a portrait photo fills a landscape slot
-//        overlay   false skips the photo treatment and shows the photo as it is
-//   4. Optionally list responsive versions in  srcset  (the site's convention: <name>-photo-800.jpg and
-//      <name>-photo-1600.jpg in Assets/img/, 800 and 1600px wide), e.g.
-//        image: '/Assets/img/<name>-photo-800.jpg',
-//        srcset: '/Assets/img/<name>-photo-800.jpg 800w, /Assets/img/<name>-photo-1600.jpg 1600w'
-//      The browser then picks the version that fits the slot (sizes are set per row type below).
-//   6. Optionally set  description  for a line under the title in the lightbox (the title is the organization);
-//      rows without one show the title only.
-//   5. Optionally set  full  to a different file for the lightbox (e.g. the uncropped original when the slot's
-//      files are a crop); otherwise the lightbox shows the largest file in srcset.
-//   If a file is missing or fails to load, the row falls back to the empty slot.
-//
-// SHOW_IMAGE_PLACEHOLDERS: true shows an empty framed slot on rows that have no image yet; false leaves those rows
-// without a slot (the content takes the full width; rows with an image still show it), so the page can ship before the
-// images are ready.
-const SHOW_IMAGE_PLACEHOLDERS = true;
+// ── Impact content: the case studies and long-term commitments behind the site search (homepage and /impact) and the
+// homepage's hands-and-globe drawing. The /impact page itself is plain HTML (impact/index.html): edit its copy and
+// photos there. Keep each id in step with the page's anchors (impact-<id> for case studies, commit-<id> for
+// commitments), which the search and the homepage links jump to. Text goes in as text, never as HTML.
 
 // The /impact page hero: the heading, the italic subtitle under it, and the paragraph below the divider (the page's
 // HTML holds the same text as a no-script fallback; what's here wins). The page <title> is set in impact/index.html.
@@ -43,157 +10,6 @@ const IMPACT_PAGE = {
   subtitle: 'Getting resources to the people markets underserve',
   sub: 'I use finance and AI to strengthen the organizations that serve communities the market reaches last.',
 };
-
-// One case-study row per focus area. The body is one paragraph: story when it's filled in, otherwise problem and did
-// joined (they also feed the site search). stat is optional: a row without one is simply shorter. When set, a
-// trailing "+" or "%" is drawn in gold like the hero's, and statLabel is its caption (sentence case). caption is an
-// optional line under the image (e.g. place and date). id names the row's anchor (/impact/#impact-<id>).
-const IMPACT = [
-  {
-    id: 'cpc',
-    years: 0.25,   // years of involvement, sizes this row's dot in the hero constellation: Summer 2026 (Experience)
-    story: '',   // your new copy: one paragraph (replaces problem + did on the page)
-    caption: '',   // optional line under the image, e.g. 'Brooklyn, NY · Summer 2026'
-    tag: 'Economic Mobility',
-    org: 'Community Preservation Corporation',
-    orgNote: 'Nonprofit affordable housing lender',
-    problem: 'Affordable housing loans need early warning before properties fall into distress.',
-    did: "Monitored a $353M portfolio of 10,000+ units with quarterly DSCR analysis and watchlist tracking to flag at-risk loans. Supported compliance reviews and inspections across CPC's $5.9B Community Stabilization Partners portfolio.",
-    stat: '35,000+', statLabel: 'Rent-regulated units supported',
-    // portrait photo in a 4:3 slot shows a 56% band of its height; 33% is the lowest band that keeps both hard hats
-    // fully in view (hat tops ~4% below the frame edge) while showing as much of the vests as possible
-    image: '/Assets/img/cpc-photo-800.jpg', position: 'center 26%',   // a little higher than the lowest hat-safe framing, so the parallax drift and zoom keep both hats in
-    srcset: '/Assets/img/cpc-photo-800.jpg 800w, /Assets/img/cpc-photo-1600.jpg 1232w',   // source is 1232px wide (not upscaled)
-    alt: 'Angelina in a hard hat and safety vest during a CPC property inspection.',
-  },
-  {
-    id: 'stackhacks',
-    years: 2,   // years of involvement, sizes this row's dot in the hero constellation: 2024 – present (Experience)
-    story: '',   // your new copy: one paragraph (replaces problem + did on the page)
-    caption: '',   // optional line under the image, e.g. 'Brooklyn, NY · Summer 2026'
-    tag: 'Education & Access',
-    org: 'StackHacks, Binghamton University',
-    orgNote: 'President & Co-Founder',
-    problem: 'Underrepresented students lack on-ramps into software engineering.',
-    did: 'Co-founded a student-run engineering org for underrepresented students and allies. Direct the executive board and 4 project divisions delivering workshops and product work for 100+ students.',
-    stat: '600%', statLabel: 'Membership growth',
-    // landscape, wider than 4:3: the full height shows and ~9% is trimmed from each side, so the STACKHACKS
-    // projector text and the front rows stay in frame
-    image: '/Assets/img/stackhacks-photo-800.jpg', position: 'center 40%', overlay: false,   // brightened in the file; no overlay
-    srcset: '/Assets/img/stackhacks-photo-800.jpg 800w, /Assets/img/stackhacks-photo-1600.jpg 1260w',   // source is 1260px wide
-    alt: 'StackHacks members gathered at a general body meeting, with the StackHacks logo projected behind them.',
-  },
-  {
-    id: 'pathways-inc',
-    years: 0.25,   // years of involvement, sizes this row's dot in the hero constellation: Summer 2024 (Earlier Experience)
-    story: '',   // your new copy: one paragraph (replaces problem + did on the page)
-    caption: '',   // optional line under the image, e.g. 'Brooklyn, NY · Summer 2026'
-    tag: 'Health & Wellbeing',
-    org: 'Pathways Inc.',
-    orgNote: 'Nonprofit behavioral health services',
-    problem: 'Elderly residents with neurological and psychological disabilities need consistent, individualized support.',
-    did: 'Built one-on-one relationships with 15+ residents through 30 hours of weekly direct support, and led 10+ workshops on independence and daily living skills.',
-    image: '/Assets/img/pathways-logo.png', fit: 'contain', alt: 'Pathways logo.',
-  },
-  {
-    id: 'code-with-claude',
-    years: 0,   // years of involvement, sizes this row's dot in the hero constellation: a one-day event, Nov 2026 (Conferences)
-    story: '',   // your new copy: one paragraph (replaces problem + did on the page)
-    caption: '',   // optional line under the image, e.g. 'Brooklyn, NY · Summer 2026'
-    tag: 'Responsible AI',
-    org: "Anthropic's Code with Claude: Women in AI Hackathon",
-    orgNote: 'Safety & Rights track',
-    problem: 'Deepfakes erode trust and harm the people they depict.',
-    did: 'Built a Claude Code solution addressing deepfakes, mentored and judged by Anthropic teams.',
-    // event artwork, not a photo (the same file as the Conferences card, referenced directly): shown whole on its
-    // own orange like there, no overlay; it still opens in the lightbox
-    image: '/Assets/img/Anthropic.webp', fit: 'art', bg: '#d77657',
-    alt: "Anthropic's Code with Claude: Women in AI Hackathon artwork.",
-  },
-];
-
-// Long-term commitments: rows under the case studies, a step smaller. since is the year shown as the stat; orgNote is
-// an optional description shown in parentheses after the organization.
-const IMPACT_COMMITMENTS = [   // in the order shown on the page; the image side keeps zigzagging on from the case studies
-  {
-    id: 'operation-smile',
-    years: 12,   // years of involvement, sizes this row's dot in the hero constellation: since 2014
-    caption: '',
-    tag: 'Global Health',
-    role: 'Fundraising Volunteer',
-    org: 'Operation Smile',
-    since: '2014 – Present',
-    line: 'Raised $75,000+ toward free cleft lip and palate surgeries for 250+ children without access to care.',
-    // landscape, wider than 4:3: the sides are trimmed. 'right center' shifts as far right as the photo allows, which
-    // puts the child's face (62% across the source) at ~55% of the slot, with the photo she holds still in frame.
-    image: '/Assets/img/operation-smile-photo-800.jpg', position: 'right center', overlay: false,
-    srcset: '/Assets/img/operation-smile-photo-800.jpg 800w, /Assets/img/operation-smile-photo-1600.jpg 894w',   // source is 894px wide
-    alt: 'A child smiling, representing the patients Operation Smile serves.',
-  },
-  {
-    id: 'grace-community',
-    years: 2,   // years of involvement, sizes this row's dot in the hero constellation: since 2024
-    caption: '',
-    tag: 'Food Security',
-    role: 'Volunteer',
-    org: 'Grace Community Church, Feed My Starving Children MobilePack',
-    since: '2024 – Present',
-    line: 'Pack nutritionally complete meals for children facing hunger around the world through church-hosted meal-packing events.',
-    // landscape 4:3, the same shape as the slot: shown whole, so Angelina (right of centre) and the table stay in frame
-    image: '/Assets/img/grace-community-photo-800.jpg', overlay: false,
-    srcset: '/Assets/img/grace-community-photo-800.jpg 800w, /Assets/img/grace-community-photo-1600.jpg 1600w',
-    alt: 'Angelina packing meals at a Feed My Starving Children event hosted by Grace Community Church.',
-  },
-  {
-    id: 'mothers-for-others',
-    years: 3,   // years of involvement, sizes this row's dot in the hero constellation: since 2023
-    caption: '',
-    tag: 'Family Support',
-    role: 'Youth Volunteer',
-    org: 'Mothers for Others',
-    orgNote: 'Fairfield County diaper bank',
-    since: '2023',
-    line: "Recruit and lead youth volunteers for the county's largest independent diaper bank serving low-income families; accepted the 2023 Proclamation on the organization's behalf.",
-    // the -800/-1600 files are a 1.46:1 crop of the original (source-assets/, not deployed): the four of them fill ~85%
-    // of the width, centred, with the mural above and behind; it ends just above the wood rail (mid-thigh), with the
-    // proclamation whole. Shown at that shape (fit 'native': no further cropping, no object-position), with the 1px
-    // outline; the lightbox shows the same crop (the -1600 file).
-    image: '/Assets/img/mothers-for-others-photo-800.jpg?v=6', fit: 'native', overlay: false,
-    srcset: '/Assets/img/mothers-for-others-photo-800.jpg?v=6 800w, /Assets/img/mothers-for-others-photo-1600.jpg?v=6 1600w',
-    alt: 'Angelina with fellow Mothers for Others volunteers in front of a mural, one of them holding a framed proclamation.',
-  },
-  {
-    id: 'greenwich-first-selectman',
-    years: null,   // years of involvement, sizes this row's dot in the hero constellation: set it with the start year
-    caption: '',
-    tag: 'Civic Engagement',
-    role: 'Intern & Volunteer',
-    org: 'Office of the First Selectman, Town of Greenwich',
-    since: '2023 – 2024',
-    line: "Supported community outreach in First Selectman Fred Camillo's office, including engagement with Greenwich's Latino residents, and volunteer each year at the town's Independence Day celebration.",
-    // the -800/-1600 files are a 4:3 crop of the portrait original, centred on the two of them (head to waist, hand
-    // flag in frame; the wall flag above didn't fit). The lightbox shows the uncropped original (full).
-    image: '/Assets/img/greenwich-july4-photo-800.jpg?v=2', overlay: false,
-    full: '/Assets/img/greenwich-july4-full-1600.jpg',
-    srcset: '/Assets/img/greenwich-july4-photo-800.jpg?v=2 800w, /Assets/img/greenwich-july4-photo-1600.jpg?v=2 1600w',
-    alt: "Angelina with Greenwich First Selectman Fred Camillo at the town's Independence Day celebration.",
-  },
-  {
-    id: 'harvest-time-vbs',
-    years: 7,   // years of involvement, sizes this row's dot in the hero constellation: since 2019
-    caption: '',
-    tag: 'Youth Mentorship',
-    role: 'Camp Counselor',
-    org: 'Harvest Time Church Vacation Bible School',
-    since: '2019 – 2024',
-    line: 'Mentor and support campers ages 4 to 12, creating an inclusive, safe, and welcoming environment where every child can grow in their faith and get to know Christ.',
-    image: '/Assets/img/harvest-time-photo-800.jpg', position: 'center 30%', overlay: false,
-    srcset: '/Assets/img/harvest-time-photo-800.jpg 800w, /Assets/img/harvest-time-photo-1600.jpg 1600w',   // portrait: both faces and the SCUBA screen stay in frame; the name tag is retouched out of the file
-    alt: 'Angelina with a fellow counselor at Harvest Time Church Vacation Bible School.',
-  },
-];
-
-// ── Rendering
 // Fills the /impact hero from IMPACT_PAGE (elements with data-impact="title" / "subtitle" / "sub")
 function renderImpactHero() {
   for (const k of ['title', 'subtitle', 'sub']) {
@@ -201,176 +17,100 @@ function renderImpactHero() {
     if (el && IMPACT_PAGE[k]) el.textContent = IMPACT_PAGE[k];
   }
 }
-const impactEl = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
-const impactIcon = name => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('class', 'i'); s.setAttribute('aria-hidden', 'true'); s.innerHTML = `<use href="#i-${name}"/>`; return s; };
 
-// A row's image slot: the image when there is one (see fit above), otherwise (if placeholders are on) an empty framed
-// 4:3 slot. Returns null when the row should have no slot.
-// Every photo button on the page, in page order: the Impact lightbox gallery (see impactLightbox)
-const IMPACT_SHOTS = [];
-// Registers the photos with the site's lightbox (Assets/js/site.js); call it after rendering. Caption: the row's
-// organization, plus the row's optional description (the alt text stays on the <img> for screen readers, but isn't
-// shown as a caption).
-function impactLightbox() {
-  if (typeof addLightboxGallery !== 'function') return;
-  addLightboxGallery(IMPACT_SHOTS, btn => {
-    const row = btn.closest('.impact-row, .impact-tl-item');   // a case-study row or a timeline node
-    const title = row.querySelector('.impact-org').textContent;   // the organization
-    return [title, btn.dataset.lbDesc || ''];
-  });
-}
-// sizes: the slot's rendered width, so the browser picks the right file from srcset
-const IMPACT_SIZES = { case: '(max-width: 900px) 100vw, 460px', commit: '(max-width: 900px) 100vw, 400px', thumb: '140px' };
-function impactShot({ image, alt, fit = 'cover', position, overlay = true, srcset, sizes, bg, full, description }) {
-  const empty = () => { const d = impactEl('div', 'impact-shot is-empty'); d.setAttribute('aria-hidden', 'true'); d.appendChild(impactIcon('image')); return d; };
-  if (!image) return SHOW_IMAGE_PLACEHOLDERS ? empty() : null;
-  const mode = ['contain', 'native', 'art'].includes(fit) ? fit : 'cover';
-  // photos open in the site's lightbox, like the conference photos: the slot is a button with the same expand cue.
-  // Logos (fit 'contain') stay a plain figure.
-  const zoomable = mode !== 'contain';
-  const fig = impactEl(zoomable ? 'button' : 'figure', 'impact-shot is-' + mode + (mode === 'cover' && overlay === false ? ' no-overlay' : '') + (zoomable ? ' is-zoomable' : ''));
-  const img = impactEl('img');
-  if (mode === 'art' && bg) fig.style.setProperty('--shot-bg', bg);
-  if (zoomable) {
-    fig.type = 'button';
-    fig.setAttribute('aria-label', 'View larger: ' + (alt || 'photo'));
-    fig.setAttribute('aria-haspopup', 'dialog');
-    // the lightbox shows the largest file in srcset (the -1600 version), uncropped
-    const largest = srcset ? srcset.split(',').map(e => e.trim().split(/\s+/)).sort((x, y) => parseInt(y[1]) - parseInt(x[1]))[0][0] : image;
-    img.dataset.full = full || largest;
-    if (description) fig.dataset.lbDesc = description;
-  }
-  img.src = image; img.alt = alt || ''; img.loading = 'lazy'; img.decoding = 'async'; img.width = 1200; img.height = 900;
-  if (srcset) { img.srcset = srcset; img.sizes = sizes || '100vw'; }
-  if (position) img.style.objectPosition = position;
-  img.onerror = () => {
-    const at = IMPACT_SHOTS.indexOf(fig); if (at > -1) IMPACT_SHOTS.splice(at, 1);   // drops out of the lightbox
-    if (SHOW_IMAGE_PLACEHOLDERS) fig.replaceWith(empty()); else fig.remove();
-  };
-  fig.appendChild(img);
-  if (zoomable) {
-    const cue = impactEl('span', 'conf-zoom'); cue.setAttribute('aria-hidden', 'true'); cue.appendChild(impactIcon('expand'));
-    fig.appendChild(cue);
-    IMPACT_SHOTS.push(fig);
-  }
-  return fig;
-}
-
-// The image cell of a row: the slot, plus the optional caption under it. Returns null when the row has no slot.
-function impactMedia(shot, caption) {
-  if (!shot) return null;
-  const media = impactEl('div', 'impact-media');
-  const frame = impactEl('div', 'impact-frame');   // holds the image (its 1px gold outline is on .impact-shot)
-  frame.appendChild(shot);
-  media.appendChild(frame);
-  if (shot.classList.contains('is-cover')) shot.classList.add('has-parallax');   // photos drift on scroll; logos/art don't
-  if (caption) media.appendChild(impactEl('p', 'impact-caption', caption));
-  return media;
-}
-
-// The constellation marks above the focus-area headings: hand-drawn arrangements (x, y, r in a 72 × 16 box), a different
-// one for each heading (the four case studies, then the commitments), drawn in when the heading scrolls into view
-// (constellationMark in Assets/js/site.js; the same draw-in as the homepage's section marks)
-const IMPACT_MARKS = [
-  [[4, 11, 1.5], [22, 5, 2.6], [41, 9, 1.3], [68, 6, 1.6]],
-  [[4, 6, 1.4], [19, 12, 1.7], [37, 8, 1.3], [52, 3.5, 2.5], [68, 10, 1.4]],
-  [[4, 9, 2.4], [30, 4, 1.4], [68, 11, 1.6]],
-  [[4, 4, 1.3], [17, 10, 1.6], [33, 12, 1.3], [50, 6, 1.5], [68, 7, 2.5]],
-  [[4, 12, 1.6], [24, 7, 1.3], [44, 10, 2.5], [68, 4, 1.4]],
-  [[4, 7, 1.5], [21, 4, 1.3], [40, 11, 1.7], [56, 8, 2.4], [68, 12, 1.3]],
-  [[4, 5, 2.5], [35, 11, 1.4], [68, 7, 1.6]],
-  [[4, 10, 1.3], [16, 5, 1.6], [34, 7, 2.4], [52, 12, 1.3], [68, 6, 1.5]],
-  [[4, 8, 1.6], [26, 12, 1.3], [47, 5, 2.5], [68, 9, 1.4]],
+// One entry per featured case study (search keywords: problem, did, stat). id names its anchor (/impact/#impact-<id>).
+const IMPACT = [
+  {
+    id: 'cpc',
+    years: 0.25,   // years of involvement, sizes this row's dot in the hero constellation: Summer 2026 (Experience)
+    tag: 'Economic Mobility',
+    org: 'Community Preservation Corporation',
+    orgNote: 'Nonprofit affordable housing lender',
+    problem: 'Affordable housing loans need early warning before properties fall into distress.',
+    did: "Monitored a $353M portfolio of 10,000+ units with quarterly DSCR analysis and watchlist tracking to flag at-risk loans. Supported compliance reviews and inspections across CPC's $5.9B Community Stabilization Partners portfolio.",
+    stat: '35,000+', statLabel: 'Rent-regulated units supported',
+  },
+  {
+    id: 'stackhacks',
+    years: 2,   // years of involvement, sizes this row's dot in the hero constellation: 2024 – present (Experience)
+    tag: 'Education & Access',
+    org: 'StackHacks, Binghamton University',
+    orgNote: 'President & Co-Founder',
+    problem: 'Underrepresented students lack on-ramps into software engineering.',
+    did: 'Co-founded a student-run engineering org for underrepresented students and allies. Direct the executive board and 4 project divisions delivering workshops and product work for 100+ students.',
+    stat: '600%', statLabel: 'Membership growth',
+  },
+  {
+    id: 'pathways-inc',
+    years: 0.25,   // years of involvement, sizes this row's dot in the hero constellation: Summer 2024 (Earlier Experience)
+    tag: 'Health & Wellbeing',
+    org: 'Pathways Inc.',
+    orgNote: 'Nonprofit behavioral health services',
+    problem: 'Elderly residents with neurological and psychological disabilities need consistent, individualized support.',
+    did: 'Built one-on-one relationships with 15+ residents through 30 hours of weekly direct support, and led 10+ workshops on independence and daily living skills.',
+  },
+  {
+    id: 'code-with-claude',
+    years: 0,   // years of involvement, sizes this row's dot in the hero constellation: a one-day event, Nov 2026 (Conferences)
+    tag: 'Responsible AI',
+    org: "Anthropic's Code with Claude: Women in AI Hackathon",
+    orgNote: 'Safety & Rights track',
+    problem: 'Deepfakes erode trust and harm the people they depict.',
+    did: 'Built a Claude Code solution addressing deepfakes, mentored and judged by Anthropic teams.',
+  },
 ];
-const impactMark = i => {
-  const d = impactEl('div', 'impact-mark'); d.setAttribute('aria-hidden', 'true');
-  if (typeof constellationMark === 'function') d.innerHTML = constellationMark(null, { points: IMPACT_MARKS[i % IMPACT_MARKS.length] });
-  return d;
-};
-// draw each mark in a container as it comes into view (all at once with reduced motion)
-function drawImpactMarks(root) {
-  root.querySelectorAll('.impact-mark .c-mark').forEach(m => {
-    if (reduceMotion || typeof DoveKit === 'undefined') m.classList.add('is-drawn');
-    else DoveKit.inViewOnce(m, () => m.classList.add('is-drawn'), { threshold: 0.9 });
-  });
-}
 
-// The four case-study cards, into an .impact-grid. headingLevel is the card title's heading level.
-function renderImpactCases(grid, { headingLevel = 3 } = {}) {
-  IMPACT.forEach(({ id, tag, org, orgNote, story, problem, did, stat, statLabel, statText, caption, image, alt, fit, position, overlay, srcset, bg, description }, i) => {
-    // One full-width row per case study: the image beside a content column (focus area, org, descriptor, paragraph, then
-    // the stat if the row has one). Odd rows put the image on the right (.is-flipped); rows stack on narrow screens.
-    const card = impactEl('article', 'impact-row impact-card reveal' + (i % 2 ? ' is-flipped' : '') + (stat ? '' : ' no-stat'));
-    card.id = 'impact-' + id;
-    const media = impactMedia(impactShot({ image, alt, fit, position, overlay, srcset, sizes: IMPACT_SIZES.case, bg, description }), caption);
-    if (media) { card.classList.add('has-shot'); card.appendChild(media); }
-    const content = impactEl('div', 'impact-content');
-    card.appendChild(content);
-    const body = impactEl('div', 'impact-body');
-    // hierarchy: focus area (the row's heading) → organization (gold) → descriptor (small, muted)
-    body.append(impactMark(i), impactEl('h' + headingLevel, 'impact-focus', tag), impactEl('p', 'impact-org', org));
-    if (orgNote) body.appendChild(impactEl('p', 'impact-org-note', orgNote));
-    const text = story || [problem, did].filter(Boolean).join(' ');
-    if (text) body.appendChild(impactEl('p', 'impact-story', text));
-    content.appendChild(body);
-    if (stat) {
-      const s = impactEl('p', 'impact-stat'), num = impactEl('span', 'impact-num' + (statText ? ' impact-num-text' : ''));
-      const m = !statText && /^(.*?)([+%])$/.exec(stat);
-      if (m) {
-        // the number counts up from 0 when it scrolls into view (data-target; see countUp in Assets/js/site.js)
-        const n = impactEl('span', '', m[1]), v = +m[1].replace(/,/g, '');
-        if (Number.isFinite(v)) { n.dataset.target = v; n.dataset.duration = 1200; }
-        num.append(n, impactEl('span', 'impact-unit', m[2]));
-      } else num.textContent = stat;
-      s.append(num, impactEl('span', 'impact-stat-label', statLabel || ''));
-      content.appendChild(s);
-    }
-    grid.appendChild(card);
-  });
-  drawImpactMarks(grid);
-}
+// Long-term commitments (search keywords). id names its anchor (/impact/#commit-<id>).
+const IMPACT_COMMITMENTS = [
+  {
+    id: 'operation-smile',
+    years: 12,   // years of involvement, sizes this row's dot in the hero constellation: since 2014
+    tag: 'Global Health',
+    role: 'Fundraising Volunteer',
+    org: 'Operation Smile',
+    since: '2014 – Present',
+    line: 'Raised $75,000+ toward free cleft lip and palate surgeries for 250+ children without access to care.',
+  },
+  {
+    id: 'grace-community',
+    years: 2,   // years of involvement, sizes this row's dot in the hero constellation: since 2024
+    tag: 'Food Security',
+    role: 'Volunteer',
+    org: 'Grace Community Church, Feed My Starving Children MobilePack',
+    since: '2024 – Present',
+    line: 'Pack nutritionally complete meals for children facing hunger around the world through church-hosted meal-packing events.',
+  },
+  {
+    id: 'mothers-for-others',
+    years: 3,   // years of involvement, sizes this row's dot in the hero constellation: since 2023
+    tag: 'Family Support',
+    role: 'Youth Volunteer',
+    org: 'Mothers for Others',
+    orgNote: 'Fairfield County diaper bank',
+    since: '2023',
+    line: "Recruit and lead youth volunteers for the county's largest independent diaper bank serving low-income families; accepted the 2023 Proclamation on the organization's behalf.",
+  },
+  {
+    id: 'greenwich-first-selectman',
+    years: null,   // years of involvement, sizes this row's dot in the hero constellation: set it with the start year
+    tag: 'Civic Engagement',
+    role: 'Intern & Volunteer',
+    org: 'Office of the First Selectman, Town of Greenwich',
+    since: '2023 – 2024',
+    line: "Supported community outreach in First Selectman Fred Camillo's office, including engagement with Greenwich's Latino residents, and volunteer each year at the town's Independence Day celebration.",
+  },
+  {
+    id: 'harvest-time-vbs',
+    years: 7,   // years of involvement, sizes this row's dot in the hero constellation: since 2019
+    tag: 'Youth Mentorship',
+    role: 'Camp Counselor',
+    org: 'Harvest Time Church Vacation Bible School',
+    since: '2019 – 2024',
+    line: 'Mentor and support campers ages 4 to 12, creating an inclusive, safe, and welcoming environment where every child can grow in their faith and get to know Christ.',
+  },
+];
 
-// The "Long-term commitments" block: its label (a heading at labelLevel), then a vertical timeline, most recent at the
-// top, drawn with the site's timeline component (initTimeline in Assets/js/site.js: the line draws in as you scroll and
-// each node lights up as it's reached). Each node: the year (gold), the focus area, the organization (gold), the role,
-// the one-line description, and a small photo that opens in the lightbox.
-function renderImpactCommitments(container, { labelLevel = 2, headingLevel = 3 } = {}) {
-  if (!IMPACT_COMMITMENTS.length) return;
-  const wrap = impactEl('div', 'impact-commit');
-  wrap.id = 'commitments';
-  wrap.setAttribute('role', 'group'); wrap.setAttribute('aria-labelledby', 'commitTitle');
-  const label = impactEl('h' + labelLevel, 'impact-commit-label reveal', 'Long-term commitments');
-  label.id = 'commitTitle';
-  const tl = impactEl('div', 'timeline impact-timeline');
-  const progress = impactEl('div', 'timeline-progress'); progress.setAttribute('aria-hidden', 'true');
-  tl.appendChild(progress);
-  IMPACT_COMMITMENTS.forEach(({ id, tag, role, org, orgNote, since, line, image, alt, fit, position, overlay, srcset, full, description }, idx) => {
-    const item = impactEl('article', 'timeline-item impact-tl-item reveal');
-    item.id = 'commit-' + id;
-    const dot = impactEl('div', 'timeline-dot'); dot.setAttribute('aria-hidden', 'true');
-    const body = impactEl('div', 'impact-tl-body');
-    body.appendChild(dot);   // inside the text column, so it lines up with the year whether the photo is beside or above
-    const yearRow = impactEl('div', 'impact-tl-head');   // the year, with the heading's constellation mark beside it
-    if (since) yearRow.appendChild(impactEl('p', 'impact-tl-year', since));
-    yearRow.appendChild(impactMark(IMPACT.length + idx));
-    body.appendChild(yearRow);
-    body.append(impactEl('h' + headingLevel, 'impact-focus', tag), impactEl('p', 'impact-org', org),
-      impactEl('p', 'impact-org-note', [role, orgNote].filter(Boolean).join(' · ')), impactEl('p', 'impact-commit-line', line));
-    item.append(body);
-    // the timeline photo loads the -800 file (image); the lightbox still opens the largest file in srcset (or full)
-    const largest = srcset ? srcset.split(',').map(e => e.trim().split(/\s+/)).sort((x, y) => parseInt(y[1]) - parseInt(x[1]))[0][0] : image;
-    const shot = impactShot({ image, alt, fit, position, overlay, full: full || largest, description });
-    if (shot) {
-      const th = impactEl('div', 'impact-tl-thumb'), fr = impactEl('div', 'impact-frame');
-      fr.appendChild(shot); th.appendChild(fr); item.appendChild(th); item.classList.add('has-thumb');
-    }
-    tl.appendChild(item);
-  });
-  wrap.append(label, tl);
-  container.appendChild(wrap);
-  if (typeof initTimeline === 'function') initTimeline(tl);
-  drawImpactMarks(wrap);
-}
+const impactEl = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
 
 // ── Hero constellation: an original line drawing (two cupped hands holding a globe, a three-leaf sprout on top, small
 // circuit traces at the fingertips) drawn as a gold dot-and-line constellation in the homepage hero motif's style.
@@ -925,160 +665,6 @@ function buildConstellation(holder, { forceStill = false, teaser = false } = {})
   } else if (replay && !still) play(); else { finishState(); run(); }
   // fail-safe: if the sequence is still running long after it should have ended (and the page is visible), finish it
   if (!teaser) setTimeout(() => { if (mode === 'seq' && !document.hidden) finishState(); }, (S.total / 1000 * K + 3) * 1000);
-}
-
-// The /impact page's "Highlights" carousel (its own section right under the hero): one card per organization, in this
-// order. Each card: the organization's logo on a cream tile (or a monogram until the logo file is added), the
-// organization (serif), its type of nonprofit (small gold label), an optional distinction line, my role (a pill), one
-// line about the work, and a link to its detailed row further down the page (target: that row's id).
-//   logo         the logo file. Logos go in /public/logos/ (see the IMAGES notes at the top). Empty: a monogram of the
-//                organization's initials stands in, in the same tile.
-//   logoClass    optional extra class on the logo box, e.g. 'is-roomy' (smaller, with more breathing room)
-//   lockup       optional: the logo file is just the icon, and these lines of the name are set beside it as text (a
-//                horizontal lockup), e.g. ['Harvest Time', 'Church']
-//   distinction  optional one-line credibility statement shown under the type; leave it '' and no line is drawn
-const IMPACT_HIGHLIGHTS = [
-  { org: 'Community Preservation Corporation', type: 'Nonprofit affordable housing lender',
-    distinction: 'The #1 CDFI in the U.S. for multifamily affordable housing',
-    role: 'Summer Analyst', logo: '../public/logos/cpc-trim.png', logoClass: 'is-roomy',
-    line: 'Monitored a $353M portfolio of 10,000+ units and supported 35,000+ rent-regulated units.', target: 'impact-cpc' },
-  { org: 'Pathways Inc.', type: 'Nonprofit behavioral health services', distinction: '',
-    role: 'Summer Intern', logo: '../Assets/img/pathways-logo-trim.png',
-    line: 'Built one-on-one relationships with 15+ residents and led 10+ workshops on independence and daily living skills.', target: 'impact-pathways-inc' },
-  { org: 'Operation Smile', type: 'Global health nonprofit', distinction: '',
-    role: 'Fundraising Volunteer (2014 – Present)', logo: '../operationsmile-trim.png',   // (files in the site's root, margins trimmed; the path is relative to /impact/)
-    line: 'Raised $75,000+ toward free cleft lip and palate surgeries for 250+ children without access to care.', target: 'commit-operation-smile' },
-  { org: 'Harvest Time Church', type: 'Faith-based youth ministry', distinction: '',
-    role: 'VBS Camp Counselor (2019 – 2024)', logo: '../harvesttimechurch-icon.png', lockup: ['Harvest Time', 'Church'],   // the icon, with the name set beside it as text
-    line: 'Mentored campers ages 4 to 12 in an inclusive, safe, and welcoming environment.', target: 'commit-harvest-time-vbs' },
-  { org: 'Grace Community Church', orgNote: 'Feed My Starving Children MobilePack', type: 'Faith-based hunger relief', distinction: '',
-    role: 'Volunteer (2024 – Present)', logo: '../gracecommunitychurch-trim.jpg',
-    line: 'Packed nutritionally complete meals for children facing hunger around the world.', target: 'commit-grace-community' },
-  { org: 'Mothers for Others', type: 'Family support nonprofit, Fairfield County diaper bank',
-    distinction: "Fairfield County's largest independent diaper bank",
-    role: 'Youth Volunteer', logo: '../mothersforothers-trim.png',
-    line: "Recruited and led youth volunteers and accepted the 2023 Proclamation on the organization's behalf.", target: 'commit-mothers-for-others' },
-];
-
-// Renders the carousel into holder (the section's eyebrow and heading are in the page's HTML) as a spotlight: the active
-// card centred at full size, the previous and next cards scaled down behind it on either side, tucked under its edges
-// (phones: the active card only). Every card is the same height, so nothing jumps between slides. Previous / next and
-// a dot per card sit in one row below; ←/→ while it has focus and swipe on touch screens move it too. It loops (the side
-// cards wrap), never autoplays, and moves without animation under reduced motion. The active card jumps to its detailed
-// row; a side card comes to the centre when clicked. Only the active card is in the tab order; the current card is
-// announced politely (a visually hidden count).
-// A horizontal logo lockup as one small SVG, so it scales inside the logo box exactly like an image logo: the icon file
-// on the left and the name as real text on the right (one line per entry of h.lockup). Once the text has its font,
-// the viewBox is fitted to the drawing, icon and text sized so the text block is ~85% of the icon's height.
-function lockupSvg(h, onFail) {
-  const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
-  svg.setAttribute('class', 'hl-lockup'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', `${h.org} logo`);
-  svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
-  const IH = 170, IW = 322, GAP = 30, FS = 70, LH = 0.98;   // icon at its file size; text in the same units
-  const icon = document.createElementNS(NS, 'image');
-  icon.setAttribute('href', h.logo); icon.setAttribute('width', IW); icon.setAttribute('height', IH);
-  icon.addEventListener('error', onFail);
-  const text = document.createElementNS(NS, 'text'); text.setAttribute('class', 'hl-lockup-text');
-  const lines = h.lockup, block = FS * LH * (lines.length - 1), top = (IH - block) / 2 + FS * 0.36;
-  lines.forEach((t, k) => {
-    const ts = document.createElementNS(NS, 'tspan'); ts.setAttribute('x', IW + GAP); ts.setAttribute('y', (top + k * FS * LH).toFixed(1));
-    ts.setAttribute('class', k ? 'hl-lockup-sub' : 'hl-lockup-main'); ts.textContent = t; text.appendChild(ts);
-  });
-  svg.append(icon, text);
-  const fitBox = () => { try { const b = text.getBBox(); if (b.width) svg.setAttribute('viewBox', `0 ${Math.min(0, b.y).toFixed(1)} ${(b.x + b.width + 2).toFixed(1)} ${Math.max(IH, b.y + b.height).toFixed(1)}`); } catch (e) {} };
-  svg.setAttribute('viewBox', `0 0 ${IW + GAP + FS * 5.6} ${IH}`);   // a close guess until the text can be measured
-  requestAnimationFrame(fitBox); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitBox);
-  return svg;
-}
-
-function renderImpactHighlights(holder) {
-  if (!holder || !IMPACT_HIGHLIGHTS.length) return;
-  const n = IMPACT_HIGHLIGHTS.length;
-  const region = impactEl('div', 'hl');
-  region.setAttribute('role', 'region'); region.setAttribute('aria-roledescription', 'carousel'); region.setAttribute('aria-label', 'Highlights');
-  const stage = impactEl('ul', 'hl-stage');
-  const monogram = org => org.split(/\s+/).filter(w => /^[A-Z]/.test(w)).map(w => w[0]).join('').slice(0, 3);
-  let cur = 0;
-  const slides = IMPACT_HIGHLIGHTS.map((h, i) => {
-    const li = impactEl('li', 'hl-slide');
-    li.setAttribute('role', 'group'); li.setAttribute('aria-roledescription', 'slide'); li.setAttribute('aria-label', `${i + 1} of ${n}: ${h.org}`);
-    const card = impactEl('a', 'hl-card'); card.href = '#' + h.target;
-    // the logo tile: the logo, or a monogram (also if the file fails to load)
-    const tile = impactEl('div', 'hl-logo' + (h.logoClass ? ' ' + h.logoClass : ''));   // logoClass: optional per-logo sizing (see .hl-logo.is-roomy)
-    const mono = () => { tile.replaceChildren(impactEl('span', 'hl-monogram', monogram(h.org))); tile.classList.add('is-monogram'); tile.setAttribute('aria-hidden', 'true'); };
-    if (h.logo) {
-      const img = impactEl('img'); img.src = h.logo; img.alt = `${h.org} logo`; img.loading = 'lazy'; img.decoding = 'async'; img.onerror = mono; img.onload = () => fit();
-      if (h.lockup) {   // icon on the left, the name as real text on the right
-        tile.classList.add('is-lockup');
-        tile.appendChild(lockupSvg(h, () => mono()));
-      } else tile.appendChild(img);
-    }
-    else mono();
-    card.append(tile, impactEl('h3', 'hl-org', h.org));
-    if (h.orgNote) card.appendChild(impactEl('p', 'hl-org-note', h.orgNote));
-    card.appendChild(impactEl('p', 'hl-type', h.type));
-    if (h.distinction) card.appendChild(impactEl('p', 'hl-distinction', h.distinction));
-    card.append(impactEl('span', 'hl-role', h.role), impactEl('p', 'hl-line', h.line));
-    const more = impactEl('span', 'hl-more', 'View details'); more.appendChild(impactEl('span', 'hl-more-arrow', ' →')).setAttribute('aria-hidden', 'true');
-    card.appendChild(more);
-    card.addEventListener('click', e => {
-      e.preventDefault();
-      if (i !== cur) return go(i);   // a side card comes to the centre
-      const el = document.getElementById(h.target); if (!el) return;
-      scrollToSection(el, 24); el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true });
-    });
-    li.appendChild(card); stage.appendChild(li);
-    return li;
-  });
-  // the controls, in one centred row under the cards: previous, the dots, next
-  const nav = impactEl('div', 'hl-nav');
-  const arrow = (dir, label) => { const b = impactEl('button', 'hl-arrow hl-' + dir); b.type = 'button'; b.setAttribute('aria-label', label); b.appendChild(impactIcon(dir === 'prev' ? 'chevron-left' : 'chevron-right')); return b; };
-  const prev = arrow('prev', 'Previous highlight'), next = arrow('next', 'Next highlight');
-  const dots = impactEl('div', 'hl-dots'); dots.setAttribute('role', 'group'); dots.setAttribute('aria-label', 'Choose a highlight');
-  const dotBtns = IMPACT_HIGHLIGHTS.map((h, i) => { const b = impactEl('button', 'hl-dot'); b.type = 'button'; b.setAttribute('aria-label', `Show highlight ${i + 1}: ${h.org}`); b.addEventListener('click', () => go(i)); dots.appendChild(b); return b; });
-  nav.append(prev, dots, next);
-  const live = impactEl('p', 'sr-only'); live.setAttribute('aria-live', 'polite'); live.setAttribute('aria-atomic', 'true');   // the count, for screen readers only
-  region.append(stage, nav, live);
-  holder.appendChild(region);
-
-  // every card as tall as the tallest, so the stage never changes height between slides
-  function fit() {
-    const cards = slides.map(s => s.querySelector('.hl-card'));
-    cards.forEach(c => { c.style.height = 'auto'; });
-    const h = Math.max(...cards.map(c => c.offsetHeight));
-    cards.forEach(c => { c.style.height = h + 'px'; });
-    stage.style.height = h + 'px';
-  }
-  function go(i, announce = true) {
-    cur = (i + n) % n;   // loops both ways; the side cards wrap with it
-    slides.forEach((s, k) => {
-      const d = (k - cur + n) % n, pos = d === 0 ? 0 : d === 1 ? 1 : d === n - 1 ? -1 : null;
-      s.dataset.pos = pos === null ? 'off' : String(pos);
-      s.setAttribute('aria-hidden', pos === 0 ? 'false' : 'true');
-      s.querySelector('.hl-card').tabIndex = pos === 0 ? 0 : -1;
-    });
-    dotBtns.forEach((b, k) => { if (k === cur) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
-    if (announce) live.textContent = `Highlight ${cur + 1} of ${n}: ${IMPACT_HIGHLIGHTS[cur].org}`;
-  }
-  prev.addEventListener('click', () => go(cur - 1));
-  next.addEventListener('click', () => go(cur + 1));
-  region.addEventListener('keydown', e => {
-    if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
-    else if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
-  });
-  // swipe: a horizontal drag of 40px+ on the cards (vertical swipes still scroll the page)
-  let sx = null, sy = 0;
-  stage.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { sx = e.clientX; sy = e.clientY; } });
-  stage.addEventListener('pointerup', e => {
-    if (sx === null) return;
-    const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { go(cur + (dx < 0 ? 1 : -1)); stage.dataset.swiped = '1'; setTimeout(() => delete stage.dataset.swiped, 50); }
-  });
-  stage.addEventListener('pointercancel', () => { sx = null; });
-  stage.addEventListener('click', e => { if (stage.dataset.swiped) { e.preventDefault(); e.stopPropagation(); } }, true);   // a swipe isn't a tap on a card
-  window.addEventListener('resize', fit);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-  go(0, false); fit();
 }
 
 // Search entries for every case study and commitment. go(anchorId) takes the visitor there.
