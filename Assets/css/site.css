@@ -769,10 +769,10 @@ header {
   --brass-ink: var(--page-accent); --line: var(--rule); --focus: var(--page-accent);
 }
 .container { max-width: 1320px; margin: 0 auto; padding: 0 48px; }
-/* The homepage: every section's container spans the nav bar's width (--page-max / --page-pad), centred; the sections sit
+/* The homepage (and the Impact page below its hero): every section's container spans the nav bar's width (--page-max / --page-pad), centred; the sections sit
    inside .content-zoom, so the sizes are divided by its scale to land on the nav's edges exactly. The Impact teaser
    keeps its own width. */
-.page-home .content-zoom .container:not(.impact-teaser-inner) {
+.page-home .content-zoom .container:not(.impact-teaser-inner), .ix-mirror .container {
   max-width: calc(var(--page-max) / var(--content-scale));
   padding-left: calc(var(--page-pad) / var(--content-scale)); padding-right: calc(var(--page-pad) / var(--content-scale));
 }
@@ -1356,135 +1356,86 @@ header {
 .value-card p { font-size: 12.5px; color: var(--ink-3); line-height: 1.8; font-weight: 300; }
 
 
-/* ─── IMPACT page (/impact): statement, stat band, featured work, long-term commitments, organizations ───
-   One accent (the page brass), serif headlines, sans body. Everything is drawn from the page tokens, so light and dark
-   both work (--page-ink-2 is ~9:1 on cream and ~10:1 on the dark page; --page-ink-3 and --page-accent stay above 4.5:1).
-   Spacing follows one scale (--ix-1 … --ix-7). Not inside .content-zoom: sizes here are true screen pixels. */
-.ix {
-  --ix-1: 8px; --ix-2: 16px; --ix-3: 24px; --ix-4: 40px; --ix-5: 64px; --ix-6: 96px; --ix-7: 128px;
-  --ix-radius: var(--radius-sm);
-  --ix-tint: rgba(184,150,92,0.22);   /* the warm wash every photo gets (multiplied) */
-  --ix-shade: rgba(14,31,22,0.08);
-  display: block; padding-bottom: var(--ix-6);
-}
-.ix-section { padding-top: var(--ix-6); }
-.ix > section > .container { max-width: var(--page-max); padding-left: var(--page-pad); padding-right: var(--page-pad); }
-.ix-label, .ix-section-title {
-  font-family: var(--font-body); font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.16em;
-  text-transform: uppercase; color: var(--page-accent);
-}
-.ix-section-title { margin: 0 0 var(--ix-4); padding-bottom: var(--ix-2); border-bottom: 1px solid var(--page-line-strong); }
+/* ─── IMPACT page (/impact), below the hero: built from the home page's components, inside .content-zoom like the home
+   page (so plain px here are drawn at --content-scale). The shared pieces: the section header and its ornament divider
+   (.sec-head, .sec-divider), the hero's stat style (.stat-num-big, .stat-unit, .stat-label), the Featured Projects
+   showcase layout (.showcase-stage, .showcase-title, .project-meta, .project-tags, .tag), the About photo frame
+   (.about-shot), the "Where I fit" cards (.lane, .fit-icon, .c-rule, .lane-title, .lane-pitch), the Conferences image
+   slot (.conf-img-wrap, .conf-img), the Professional and Earlier Experience rows (.exp-*) and the logo strip
+   (.logo-strip). Only what has no equivalent there is new below. Motion: the scroll reveal, the count-up and the
+   strip's marquee; the cards' rules are drawn from the start and nothing moves on hover. ─── */
+.ix { --ix-radius: var(--radius-sm); }
+.ix-mirror .section { padding: 96px 0; }
 
-/* 1. Lead-in to the stat band (the page hero above carries the title and tagline) */
-.ix-intro { padding-top: var(--ix-7); }
+/* 1. the statement: centred, a little larger than a section title, over the ornament divider */
+.ix-mirror .ix-intro { padding-bottom: 80px; }
 .ix-statement {
-  margin: 0; max-width: 20ch; font-family: var(--font-display); font-weight: 400;
-  font-size: clamp(2rem, 4.5vw, 3.5rem); line-height: 1.14; letter-spacing: -0.02em; color: var(--page-ink);
-  text-wrap: balance;
+  max-width: 30ch; margin: 0 auto 26px; font-family: var(--font-display); font-weight: 500;
+  font-size: clamp(36px, 3.9vw, 58px); line-height: 1.16; letter-spacing: -0.5px; color: var(--page-ink); text-wrap: balance;
 }
 .ix-statement em { font-style: italic; color: var(--page-accent); }
 
-/* 2. Stat band: four large serif numerals, a one-line caption under each */
-.ix-stats { scroll-margin-top: calc(var(--nav-h) + var(--ix-3)); }
-.ix-stats {
-  list-style: none; margin: 72px 0 0; padding: var(--ix-4) 0; display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between;
-  gap: var(--ix-4) var(--ix-3); border-top: 1px solid var(--page-line-strong); border-bottom: 1px solid var(--page-line-strong);
-}
-.ix-stat-num {
-  margin: 0; font-family: var(--font-display); font-weight: 500; font-size: clamp(3rem, 5.4vw, 5.5rem); line-height: 1;
-  letter-spacing: -0.03em; color: var(--page-accent); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap;
-}
-.ix-stat-cap { margin: var(--ix-2) 0 0; max-width: 15em; font-size: 15px; line-height: 1.45; color: var(--page-ink-3); }
+/* 2. the stat band: full bleed on the hero's green, four figures in the hero's stat style (a hairline over each),
+   the numerals in gold */
+.ix-band { background: var(--hero-bg); border-block: 1px solid var(--line-dark); padding: 60px 0 64px; }
+.ix-band-stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 44px 36px;
+  scroll-margin-top: calc(var(--nav-h) / var(--content-scale) + 24px); }
+.ix-band-stats li { position: relative; display: flex; flex-direction: column; padding-top: 20px; }
+.ix-band-stats li::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: color-mix(in srgb, var(--brass-hi) 45%, transparent); }
+.stat-num-big.ix-band-num { height: auto; line-height: 1; font-size: calc(clamp(2.5rem, 4vw, 3.5rem) / var(--content-scale)); color: var(--brass-hi); }
+.ix-band .stat-label { margin-top: 14px; font-size: 11.5px; letter-spacing: 1.6px; color: var(--on-dark-2); }
 
-/* Shared: one photo treatment. Fixed aspect ratio, cover crop, the warm wash, the same radius and hairline. */
-.ix-media { position: relative; margin: 0; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--ix-radius);
-  border: 1px solid var(--page-line-strong); background: var(--hero-bg); }
-.ix-media img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.86) contrast(1.03);
-  transform: scale(var(--ix-zoom, 1)); transform-origin: var(--ix-origin, 50% 50%); transition: transform 0.6s cubic-bezier(.22,1,.36,1); }
-.ix-media::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: linear-gradient(180deg, var(--ix-tint), var(--ix-tint)), linear-gradient(0deg, var(--ix-shade), transparent 60%);
-  mix-blend-mode: multiply; }
-[data-theme="dark"] .ix-media::after { --ix-tint: rgba(184,150,92,0.26); --ix-shade: rgba(0,0,0,0.18); }
-.ix-media--square { aspect-ratio: 1 / 1; }
-/* the photo is a button that opens the site's lightbox (the expand cue is the conference cards' .conf-zoom) */
-.ix-zoom { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: zoom-in; }
-.ix-zoom:hover img, .ix-zoom:focus-visible img { --ix-hover: 1.03; transform: scale(calc(var(--ix-zoom, 1) * var(--ix-hover))); }
-.ix-zoom:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
-.ix-zoom .conf-zoom { z-index: 2; }
+/* 3a. CPC: the showcase layout under a thin green constellation rule; the About photo frame */
+.ix-cpc { position: relative; margin-top: 64px; padding-top: 52px; }
+.ix-cpc .c-rule { --a: color-mix(in srgb, var(--green-700) 82%, var(--cream)); }
+[data-theme="dark"] .ix-cpc .c-rule { --a: color-mix(in srgb, var(--green-700) 40%, var(--cream)); }
+.ix-cpc .about-shot .about-photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.ix-cpc .project-meta { margin: 16px 0 10px; }
+.ix-cred { margin: 0; font-family: var(--font-display); font-style: italic; font-size: 16px; line-height: 1.5; color: var(--page-accent); }
+.ix-problem { margin: 22px 0 0; font-size: 16px; font-weight: 500; line-height: 1.65; color: var(--page-ink); text-wrap: pretty; }
+.showcase-desc.ix-desc { display: block; -webkit-line-clamp: unset; line-clamp: none; overflow: visible; margin-top: 10px; font-size: 15.5px; }
+.ix-cpc .project-tags { margin-top: 24px; }
+.ix-cpc .tag:hover { background: none; color: inherit; }   /* labels here, not filters */
 
-/* 3. Featured work */
-.ix-label { margin: 0 0 var(--ix-2); }
-.ix-title { margin: 0; font-family: var(--font-display); font-weight: 500; line-height: 1.12; letter-spacing: -0.02em; color: var(--page-ink); text-wrap: balance; }
-.ix-org { margin: var(--ix-2) 0 0; font-size: 15px; line-height: 1.5; color: var(--page-ink-3); }
-.ix-note { margin: 6px 0 0; font-family: var(--font-display); font-style: italic; font-size: 16px; line-height: 1.45; color: var(--page-ink-2); }
-.ix-problem { margin: var(--ix-3) 0 0; max-width: 32em; font-family: var(--font-display); font-style: italic; font-weight: 400;
-  font-size: clamp(1.15rem, 1.5vw, 1.35rem); line-height: 1.4; color: var(--page-ink); text-wrap: pretty; }
-.ix-problem + .ix-body { margin-top: var(--ix-2); }
-.ix-body { margin: var(--ix-3) 0 0; max-width: 36em; font-size: 17px; line-height: 1.6; color: var(--page-ink-2); }
-.ix-feature { scroll-margin-top: calc(var(--nav-h) + var(--ix-3)); }
-
-/* the lead (CPC): a large photo beside the text, filling the width */
-.ix-lead { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--ix-5); align-items: center; }
-.ix-lead .ix-title { font-size: clamp(2rem, 3.4vw, 3.1rem); }
-/* CPC's depth (desktop only, and only here): the photo, with a soft shadow, sits on a warm backing panel offset to the
-   lower right; the panel rises behind the stat band, which overlaps its top edge (the band is drawn on the page colour,
-   above it). The "Featured work" heading stays for screen readers. */
-@media (min-width: 901px) {
-  .ix-intro { position: relative; z-index: 1; }
-  .ix-stats { position: relative; background: var(--page); }
-  .ix-work { padding-top: 88px; }
-  .ix-work-title { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-  .ix-depth { position: relative; isolation: isolate; }
-  .ix-depth::before { content: ''; position: absolute; z-index: -1; top: -128px; left: 28px; right: -28px; bottom: -28px;
-    border-radius: var(--ix-radius); background: color-mix(in srgb, var(--brass) 16%, var(--page)); }
-  [data-theme="dark"] .ix-depth::before { background: color-mix(in srgb, var(--brass) 11%, var(--page)); }
-  .ix-depth .ix-media { box-shadow: 0 34px 60px -30px color-mix(in srgb, var(--forest) 55%, transparent), 0 10px 24px -14px color-mix(in srgb, var(--forest) 40%, transparent); }
-  [data-theme="dark"] .ix-depth .ix-media { box-shadow: 0 34px 60px -26px color-mix(in srgb, var(--green-900) 90%, transparent), 0 10px 24px -12px color-mix(in srgb, var(--green-900) 80%, transparent); }
-}
-/* the pair (StackHacks, the hackathon): two columns, media on top */
-.ix-pair { margin-top: var(--ix-6); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); column-gap: var(--ix-4); row-gap: 0; }
-.ix-pair > .ix-feature { display: grid; grid-row: span 6; grid-template-rows: subgrid; align-content: start; }
-.ix-pair .ix-media { grid-row: 1; } .ix-pair .ix-label { grid-row: 2; } .ix-pair .ix-title { grid-row: 3; }
-.ix-pair .ix-org { grid-row: 4; } .ix-pair .ix-problem { grid-row: 5; } .ix-pair .ix-body { grid-row: 6; }
-.ix-pair > .ix-feature > * { margin-top: 0; }
-.ix-pair .ix-media { margin-bottom: var(--ix-4); }
-.ix-pair .ix-label { align-self: end; }
-.ix-pair .ix-org { margin-top: var(--ix-2); }
-.ix-pair .ix-problem { margin-top: var(--ix-3); }
-.ix-pair .ix-body { margin-top: var(--ix-2); }
-.ix-pair .ix-title { font-size: clamp(1.6rem, 2.4vw, 2.25rem); }
-.ix-pair .ix-body { font-size: 16.5px; }
-/* The hackathon's media slot (.is-panel). Without a screenshot: the deep green ground with a faint gold dot grid (fading out
-   toward the bottom-left, where the text sits), the Anthropic wordmark at the top-left, the label and italic line at the
-   bottom-left over a left-to-right shade, and the face icon (.ix-panel-art) as the focal point on the right, bleeding a
-   little past the card's edge (the slot clips it). Phones: the icon centred above the text, no bleed. With a screenshot
-   (.ix-panel-shot, see the TODO in impact/index.html): the screenshot fills the slot, the wordmark becomes a corner badge
-   on a dark chip, the text sits over a soft shade, and the icon, grid and text shade step aside.
-   Layers: the panel's green, the dot grid (::before), the icon and its glow, the text shade (::after), then the logo and text. */
-.ix-panel { display: flex; flex-direction: column; justify-content: space-between; gap: var(--ix-3); height: 100%; padding: clamp(24px, 4vw, 48px);
-  background: var(--hero-bg); color: var(--on-dark); }
-.ix-panel::before { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-  background-image: radial-gradient(circle, color-mix(in srgb, var(--brass-hi) 15%, transparent) 1px, transparent 1.5px);
-  background-size: 24px 24px; background-position: 12px 12px;
-  -webkit-mask-image: linear-gradient(45deg, transparent 22%, #000 70%); mask-image: linear-gradient(45deg, transparent 22%, #000 70%); }
-.ix-panel::after { content: ''; position: absolute; left: 0; bottom: 0; width: 80%; height: 62%; z-index: 2; pointer-events: none;
-  background: linear-gradient(90deg, var(--hero-bg) 0%, var(--hero-bg) 42%, transparent 100%);
-  -webkit-mask-image: linear-gradient(0deg, #000 60%, transparent 100%); mask-image: linear-gradient(0deg, #000 60%, transparent 100%); }
-.ix-panel-badge, .ix-panel-copy { position: relative; z-index: 3; }
-.ix-panel-badge { display: flex; align-items: center; }
-/* the wordmark (light version, for the dark panel): it sits inside .ix-media, so it opts out of the shared photo rules
-   (no fill, crop, filter or zoom) and keeps its own proportions and colour */
-.ix-media .ix-panel-logo { display: block; flex-shrink: 0; width: clamp(120px, 11vw, 150px); height: auto; object-fit: contain; filter: none; transform: none; transition: none; }
-.ix-panel-kicker { margin: 0 0 var(--ix-2); font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brass-hi); }
-.ix-panel-text { margin: 0; font-family: var(--font-display); font-style: italic; font-size: clamp(1.4rem, 2.3vw, 2.1rem); line-height: 1.22; letter-spacing: -0.01em; max-width: 16em; }
-.ix-media.is-panel::after { display: none; }
-/* the face icon: ~60% of the card's height, on the right, nudged above centre and past the right edge */
-.ix-panel-art { position: absolute; z-index: 1; top: 47%; right: 3%; height: 60%; aspect-ratio: 1; transform: translateY(-50%); pointer-events: none; }
-.ix-panel-art::before { content: ''; position: absolute; inset: -28%; z-index: -1; border-radius: 50%;   /* the glow behind the face */
-  background: radial-gradient(circle, color-mix(in srgb, var(--brass-hi) 16%, transparent) 0%, transparent 62%); }
-/* The face: the hero constellation's look (its line weights and dot sizes on screen, in the gold used on green). The
-   drawing scales with the card, so the weights are set per size range (--fa-*, in drawing units: on-screen px ÷ scale). */
-.ix-face { --fa-main: 1.05; --fa-detail: 0.76; --fa-fine: 0.62; --fa-dot: 1.1; --fa-sm: 0.85; --fa-joint: 1.7; --fa-pupil: 1.45; --fa-ring: 1.5;
+/* 3b. the three lane cards: their rows shared (subgrid): media, icon + headline, org, copy, figures, cause */
+.ix-lanes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); column-gap: 24px; margin-top: 96px; }
+.lane.ix-lane { display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 0; align-items: start; padding: 0 30px 30px; }
+.lane.ix-lane, .lane.ix-lane:hover { translate: none; }
+.ix-lane .c-rule { z-index: 3; }
+.ix-lane > :nth-child(2) { grid-row: 1; } .ix-lane-head { grid-row: 2; } .ix-lane-org { grid-row: 3; }
+.ix-lane-copy { grid-row: 4; } .ix-points { grid-row: 5; } .ix-cause { grid-row: 6; }
+.ix-lane .ix-lane-media { width: calc(100% + 60px); margin: 0 -30px 26px; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 9px 9px 0 0; }
+.ix-lane .conf-img-wrap.ix-lane-media { aspect-ratio: 4 / 3; }
+.ix-lane .conf-img { --zoom: 1; transition: none; }
+.ix-lane-head { display: flex; align-items: center; gap: 14px; }
+.lane .ix-lane-head .fit-icon { flex: none; margin: 0; width: 44px; height: 44px; }
+.ix-lane .lane-title { font-size: clamp(20px, 1.6vw, 24px); }
+.ix-lane .lane-title::after { margin-top: 10px; }
+.ix-lane-org { margin: 14px 0 0; font-family: var(--font-display); font-style: italic; font-size: 15.5px; line-height: 1.45; color: var(--page-accent); }
+.ix-lane-copy .ix-problem { margin-top: 16px; font-size: 15px; }
+.ix-lane-copy .lane-pitch { margin-top: 8px; }
+.ix-points { list-style: none; display: grid; gap: 8px; margin: 22px 0 0; padding: 18px 0 0; border-top: 1px solid var(--page-line); }
+.ix-points[hidden] { display: none; }
+.ix-points li { position: relative; padding-left: 22px; font-size: 15px; line-height: 1.55; color: var(--page-ink-2); }
+.ix-points li::before { content: '→'; position: absolute; left: 0; color: var(--a); }
+.ix-cause { align-self: end; margin: 26px 0 0; font-size: 11px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: var(--page-accent); }
+/* the dark green panels (Pathways, the hackathon): a faint dot grid and a glow, the drawing in the page gold */
+.ix-lane-panel { position: relative; display: grid; place-items: center; background: var(--hero-bg); color: var(--brass-hi); isolation: isolate; }
+.ix-lane-panel::before { content: ''; position: absolute; inset: 0; z-index: -1;
+  background: radial-gradient(circle, color-mix(in srgb, var(--brass-hi) 16%, transparent) 1px, transparent 1.5px) 0 0 / 22px 22px;
+  mask-image: linear-gradient(45deg, transparent 15%, #000 85%); -webkit-mask-image: linear-gradient(45deg, transparent 15%, #000 85%); }
+.ix-lane-panel::after { content: ''; position: absolute; z-index: -1; width: 70%; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--brass-hi) 15%, transparent), transparent 68%); }
+.ix-house { width: 48%; height: auto; overflow: visible; }
+.ix-house path { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.ix-house .hs-main { stroke-width: 1.5; stroke-opacity: 0.9; } .ix-house .hs-detail { stroke-width: 1.1; stroke-opacity: 0.62; } .ix-house .hs-fine { stroke-width: 0.9; stroke-opacity: 0.42; }
+.ix-house circle { fill: currentColor; }
+.ix-ai-panel .ix-panel-logo { position: absolute; left: 7%; top: 8.5%; width: 30%; height: auto; }
+.ix-ai-panel .ix-panel-art { position: absolute; right: 7%; top: 54%; height: 74%; aspect-ratio: 1; transform: translateY(-50%); }
+.ix-ai-panel .ix-panel-art::before { display: none; }
+.ix-ai-panel::after { left: auto; right: 2%; top: 14%; width: 62%; }
+.ix-face { display: block; width: 100%; height: 100%; overflow: visible; color: var(--brass-hi); }
+.ix-face { --fa-main: 1.4; --fa-detail: 1.02; --fa-fine: 0.84; --fa-dot: 1.46; --fa-sm: 1.13; --fa-joint: 2.28; --fa-pupil: 1.88; --fa-ring: 2.04;
   display: block; width: 100%; height: 100%; overflow: visible; color: var(--brass-hi); }
 .ix-face .fa-l { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
 .ix-face .fa-main { stroke-width: var(--fa-main); stroke-opacity: 0.8; }
@@ -1502,139 +1453,48 @@ header {
 .ix-face .fa-check-ring { fill: var(--hero-bg); stroke: currentColor; stroke-width: var(--fa-detail); }
 .ix-face .fa-check-mark { stroke-width: var(--fa-main); stroke-opacity: 1; }
 .ix-face .fa-dots circle, .ix-face .fa-drift circle, .ix-face .fa-check { transform-box: fill-box; transform-origin: center; }
-@media (min-width: 641px) and (max-width: 900px) {   /* full-width cards: a larger drawing, so finer units */
-  .ix-face { --fa-main: 0.81; --fa-detail: 0.59; --fa-fine: 0.48; --fa-dot: 0.85; --fa-sm: 0.66; --fa-joint: 1.33; --fa-pupil: 1.12; --fa-ring: 1.18; }
-}
-/* the icon is static: the page keeps its motion to the count-up, the spine and the scroll-reveal */
-/* phones: the icon centred above the text at ~45% of the card's height, no bleed */
-@media (max-width: 640px) {
-  .ix-media.is-panel:not(:has(.ix-panel-shot)) { aspect-ratio: auto; }
-  .ix-panel-art { position: relative; top: auto; right: auto; transform: none; align-self: center; height: 165px; flex: none; }
-  .ix-panel::after { width: 100%; height: 45%; }
-  .ix-face { --fa-main: 1.57; --fa-detail: 1.14; --fa-fine: 0.93; --fa-dot: 1.64; --fa-sm: 1.27; --fa-joint: 2.57; --fa-pupil: 2.1; --fa-ring: 2.29; }
-}
-/* with a screenshot */
-.ix-media.is-panel:has(.ix-panel-shot)::after { display: block; }   /* the shared warm tint, as on every photo */
-.ix-media .ix-panel-shot { position: absolute; inset: 0; }
-.ix-media.is-panel:has(.ix-panel-shot) .ix-panel { position: absolute; inset: 0; z-index: 2; justify-content: flex-end;
-  background: linear-gradient(0deg, rgba(10,20,15,0.88) 0%, rgba(10,20,15,0.5) 38%, transparent 68%); }
-.ix-media.is-panel:has(.ix-panel-shot) .ix-panel-badge { position: absolute; top: var(--ix-2); left: var(--ix-2); padding: 9px 12px; border-radius: 8px;
-  background: rgba(10,20,15,0.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-.ix-media.is-panel:has(.ix-panel-shot) .ix-panel-logo { width: 88px; }
-.ix-media.is-panel:has(.ix-panel-shot) .ix-panel-art,
-.ix-media.is-panel:has(.ix-panel-shot) .ix-panel::before,
-.ix-media.is-panel:has(.ix-panel-shot) .ix-panel::after { display: none; }
-/* Pathways: an open feature like the others (no box): the label, headline and org across the top, then the copy and its
-   three numbers side by side (the numbers in the stat band's numeral style, one step smaller) */
-.ix-path { margin-top: var(--ix-6); padding-top: var(--ix-5); border-top: 1px solid var(--page-line); display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--ix-3) var(--ix-5); align-items: start; }
-.ix-path > :first-child { grid-column: 1 / -1; }
-.ix-path > :last-child { display: contents; }
-.ix-path .ix-title { max-width: 24ch; font-size: clamp(1.6rem, 2.4vw, 2.25rem); }
-.ix-path .ix-problem { grid-column: 1 / -1; margin: 0; }
-.ix-path .ix-body { grid-column: 1; margin-top: 0; }
-.ix-path-stats { grid-column: 2; }
-.ix-path-stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ix-3) var(--ix-4); }
-.ix-path-num { display: block; font-family: var(--font-display); font-weight: 500; font-size: clamp(2.5rem, 4vw, 4rem); line-height: 1;
-  letter-spacing: -0.03em; color: var(--page-accent); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
-.ix-path-cap { display: block; margin-top: var(--ix-1); font-size: 15px; line-height: 1.45; color: var(--page-ink-3); }
+/* the screenshot, once there is one (see the TODO in the markup): it fills the slot on its own */
+.ix-ai-panel .ix-panel-shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ix-ai-panel:has(.ix-panel-shot) .ix-panel-logo, .ix-ai-panel:has(.ix-panel-shot) .ix-panel-art,
+.ix-ai-panel:has(.ix-panel-shot)::before, .ix-ai-panel:has(.ix-panel-shot)::after { display: none; }
 
-/* 4. Long-term commitments: a quiet two-column list, small square thumbnails */
-/* one compact column on the timeline (the page spine runs beside it with a glowing node at each year), oldest first;
-   Operation Smile, the longest, leads with a larger photo. The year sits above each entry in gold, as on the original
-   timeline. */
-.ix-commits { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--ix-4); max-width: 820px; }
-.ix-commit { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: var(--ix-3); align-items: start; scroll-margin-top: calc(var(--nav-h) + var(--ix-3)); }
-.ix-commit .ix-media { border-radius: 6px; }
-.ix-commit.is-lead { grid-template-columns: 160px minmax(0, 1fr); padding-bottom: var(--ix-1); }
-.ix-commit.is-lead .ix-commit-org { font-size: 1.55rem; }
-.ix-commit-years { margin: 2px 0 8px; font-family: var(--font-display); font-size: 20px; font-weight: 600; line-height: 1; color: var(--page-accent); font-variant-numeric: lining-nums tabular-nums; }
-.ix-commit-org { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: 1.3rem; line-height: 1.25; letter-spacing: -0.01em; color: var(--page-ink); }
-.ix-commit-role { margin: 4px 0 0; font-size: 14px; line-height: 1.45; color: var(--page-ink-3); }
-.ix-commit-line { margin: var(--ix-1) 0 0; font-size: 16px; line-height: 1.6; color: var(--page-ink-2); }
+/* 4. long-term commitments: an Experience row, then Earlier Experience rows with a photo in the logo's place */
+.ix-commitments .timeline-item { scroll-margin-top: calc(var(--nav-h) / var(--content-scale) + 24px); }
+.exp-company.ix-org-gold { color: var(--brass-ink); font-weight: 700; }
+[data-theme="dark"] .exp-company.ix-org-gold { color: var(--page-accent); }
+.ix-commitments .exp-photo img { object-position: right center; }
+.ix-earlier-row { scroll-margin-top: calc(var(--nav-h) / var(--content-scale) + 24px); }
+.exp-earlier-logo.ix-earlier-shot { width: 56px; height: 56px; padding: 0; overflow: hidden; cursor: zoom-in; border: 1px solid var(--img-line); border-radius: 4px; background: var(--green-800); }
+.ix-earlier-shot img { object-fit: cover; transform: scale(var(--ix-zoom, 1)); transform-origin: var(--ix-origin, 50% 50%); }
+.ix-earlier-shot:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.exp-earlier-role strong { font-weight: 600; color: var(--page-ink); }
 
-/* 5. Organizations: one quiet strip. Every logo is greyscale and pushed to one muted tone (multiplied into the page on
-   light; inverted and screened on dark), in the same 30px slot with equal gaps. The two outliers are matched by eye:
-   the Anthropic wordmark is long and heavy, so it is set shorter; Grace's pale green logo gets extra contrast. */
-.ix-orgs .ix-section-title { margin-bottom: var(--ix-4); }
-.ix-logos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--ix-4) 56px; }
-.ix-logos li { height: 30px; display: flex; align-items: center; }
-.ix-logos img { display: block; height: 30px; width: auto; max-width: 150px; object-fit: contain;
-  filter: grayscale(1) contrast(1.15); mix-blend-mode: multiply; opacity: 0.6; }
-.ix-logos .is-wordmark img { height: 14px; opacity: 0.42; }
-.ix-logos .is-pale img { filter: grayscale(1) brightness(0.62) contrast(5); }
-[data-theme="dark"] .ix-logos img { filter: grayscale(1) invert(1) contrast(1.15); mix-blend-mode: screen; opacity: 0.62; }
-[data-theme="dark"] .ix-logos .is-wordmark img { opacity: 0.44; }
-[data-theme="dark"] .ix-logos .is-pale img { filter: grayscale(1) brightness(0.62) contrast(5) invert(1); }
+/* 5. organizations: the home page's logo strip */
+.ix-orgs { margin-top: 24px; }
 
-/* 6. The constellation spine: a thin gold line in the left margin, in the hero's line-and-node style (a hairline with a
-   dot every 40px), from the stat band to the organizations row. The script sets its top and height, places a node at
-   each block and draws it to --p; a node fills and glows once the line reaches it. Hidden on phones. */
-.ix { position: relative; }
-.ix-spine { position: absolute; z-index: 0; pointer-events: none; width: 11px; margin-left: -5.5px;
-  left: max(calc(var(--page-pad) / 2), calc((100% - var(--page-max)) / 2 + var(--page-pad) - 44px)); }
-.ix-spine-track, .ix-spine-fill { position: absolute; top: 0; bottom: 0; left: 0; right: 0;
-  background: linear-gradient(var(--c), var(--c)) center / 1px 100% no-repeat,
-              radial-gradient(circle, var(--c) 1.1px, transparent 1.6px) center top / 11px 40px repeat-y; }
-.ix-spine-track { --c: color-mix(in srgb, var(--brass) 30%, transparent); }
-.ix-spine-fill { --c: var(--brass); transform-origin: top; transform: scaleY(var(--p, 0)); }
-.ix-spine-node { position: absolute; left: 0; width: 11px; height: 11px; margin-top: -5.5px; border-radius: 50%; box-sizing: border-box;
-  background: var(--page); border: 1.5px solid var(--brass); transition: background-color 0.35s ease, box-shadow 0.5s ease; }
-.ix-spine-node.is-cap { width: 7px; height: 7px; left: 2px; margin-top: -3.5px; }
-.ix-spine-node.is-year { width: 9px; height: 9px; left: 1px; margin-top: -4.5px; }
-/* through the commitments the line is their timeline, and glows (as the original's timeline spine did) */
-.ix-spine-glow { position: absolute; left: 5px; width: 1px; background: var(--brass-hi); opacity: 0; transition: opacity 0.8s ease;
-  box-shadow: 0 0 6px 1px color-mix(in srgb, var(--brass-hi) 55%, transparent), 0 0 16px 3px color-mix(in srgb, var(--brass) 25%, transparent); }
-.ix-spine-glow.is-lit { opacity: 1; }
-.ix-spine-node.is-lit { background: var(--brass-hi); box-shadow: 0 0 0 4px color-mix(in srgb, var(--brass) 22%, transparent), 0 0 14px 3px color-mix(in srgb, var(--brass-hi) 35%, transparent); }
-@media (max-width: 1024px) {   /* tablets: a plain rule with its nodes */
-  .ix-spine-track, .ix-spine-fill { background-size: 1px 100%, 0 0; }
-  .ix-spine-node { width: 9px; height: 9px; left: 1px; margin-top: -4.5px; }
-  .ix-spine-node.is-lit { box-shadow: 0 0 0 3px color-mix(in srgb, var(--brass) 22%, transparent); }
-}
-@media (max-width: 640px) { .ix-spine-node.is-year { width: 7px; height: 7px; left: 2px; margin-top: -3.5px; } }
-@media (prefers-reduced-motion: reduce) { .ix-spine-fill { transform: none; } .ix-spine-node, .ix-spine-glow { transition: none; } }
+/* nothing moves on hover here (the page's motion is the reveal, the count-up and the marquee) */
+.ix-mirror .about-shot:hover .about-photo, .ix-mirror .about-shot:focus-visible .about-photo,
+.ix-mirror .exp-photo:hover img { transform: none; }
 
-@media (max-width: 1024px) {
-  .ix-lead { gap: var(--ix-4); }
-  .ix-path { gap: var(--ix-4); }
+@media (max-width: 1100px) {
+  .ix-lanes { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 32px; max-width: 640px; margin-inline: auto; }
+  .lane.ix-lane { grid-row: auto; grid-template-rows: none; }
+  .ix-lane > * { grid-row: auto !important; }
 }
 @media (max-width: 900px) {
-  .ix-section { padding-top: var(--ix-5); }
-  .ix-intro { padding-top: var(--ix-5); }
-  .ix-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); justify-content: stretch; }
-  .ix-lead, .ix-path { grid-template-columns: minmax(0, 1fr); }
-  .ix-pair { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: var(--ix-5); }
-  .ix-pair > .ix-feature { grid-row: auto; grid-template-rows: none; }
-  .ix-pair > .ix-feature > * { grid-row: auto !important; }
-  .ix-path .ix-problem, .ix-path .ix-body, .ix-path-stats { grid-column: 1; }
-  .ix-pair, .ix-path { margin-top: var(--ix-5); }
-  .ix-path { gap: var(--ix-3); }
-  .ix-intro { padding-top: var(--ix-6); }
-  .ix-lead { gap: var(--ix-4); }
+  .ix-mirror .showcase-stage { grid-template-columns: minmax(0, 1fr); row-gap: 32px; }
+  .ix-band-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
-  .ix { padding-bottom: var(--ix-5); }
-  .ix-stats { margin-top: var(--ix-4); padding: var(--ix-3) 0; gap: var(--ix-3) var(--ix-2); }
-  .ix-stat-num { font-size: clamp(2.4rem, 11vw, 3rem); }
-  .ix-stat-cap { font-size: 14px; }
-  .ix-body { font-size: 16px; }
-  .ix-pair .ix-body { font-size: 16px; }
-  .ix-stats { margin-top: 56px; }
-  .ix-path-stats { gap: var(--ix-2); }
-  .ix-path-cap { font-size: 14px; }
-  .ix-commits { gap: var(--ix-3); }
-  .ix-commit { grid-template-columns: 96px minmax(0, 1fr); gap: var(--ix-2); }
-  .ix-commit.is-lead { grid-template-columns: 120px minmax(0, 1fr); }
-  .ix-commit.is-lead .ix-commit-org { font-size: 1.3rem; }
-  .ix-commit-years { font-size: 17px; }
-  .ix-commit-org { font-size: 1.15rem; }
-  .ix-logos { gap: var(--ix-3) 36px; }
-  .ix-logos li { height: 26px; }
-  .ix-logos img { height: 26px; max-width: 120px; }
-  .ix-logos .is-wordmark img { height: 14px; }
+  .ix-mirror .section { padding: 72px 0; }
+  .ix-statement { font-size: clamp(30px, 8.4vw, 38px); }
+  .ix-band { padding: 44px 0 48px; }
+  .ix-band-stats { gap: 32px 22px; }
+  .stat-num-big.ix-band-num { font-size: calc(2.3rem / var(--content-scale)); }
+  .lane.ix-lane { padding: 0 24px 26px; }
+  .ix-lane .ix-lane-media { width: calc(100% + 48px); margin: 0 -24px 22px; }
+  .ix-ai-panel .ix-panel-logo { width: 34%; }
 }
-@media (prefers-reduced-motion: reduce) { .ix-media img { transition: none; } .ix-zoom:hover img, .ix-zoom:focus-visible img { --ix-hover: 1; } }
 
 /* ── Hands-and-globe constellation (renderImpactConstellation; now drawn only in the homepage's Mission-Driven band): the homepage hero motif's dot-and-line style, on the page
    background, so drawn in the page's gold. Lines draw in once (~1s); a dot lights its own lines on hover or focus. ── */

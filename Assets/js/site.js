@@ -274,7 +274,8 @@ document.addEventListener('DOMContentLoaded', () => {
 const PARALLAX = [['.conf-img', '.conf-card']];
 if (!reduceMotion) window.addEventListener('scroll', () => {
   PARALLAX.forEach(([sel, box]) => document.querySelectorAll(sel).forEach(img => {
-    const rect = img.closest(box).getBoundingClientRect();
+    const frame = img.closest(box); if (!frame) return;   // only photos in their own card (not the Impact page's lane cards)
+    const rect = frame.getBoundingClientRect();
     if (rect.top < window.innerHeight && rect.bottom > 0) {
       const p = (window.innerHeight - rect.top) / (window.innerHeight + rect.height);
       img.style.setProperty('--py', ((p - 0.5) * 16).toFixed(1) + 'px');
@@ -1378,3 +1379,53 @@ document.addEventListener('keydown', e => {
     if (cmdk.open) cmdk.close(); else openCmdk();
   }
 });
+
+
+// ── Lane icons ("Where I fit" on the home page, the Impact cards): drawn into each .fit-icon[data-icon].
+// Redrawn in the constellation style: thin lines with small dots at the joints (one dot a little larger)
+const fitIcon = (lines, dots, big) => `<svg class="fit-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${lines.map(d => `<path d="${d}"/>`).join('')}${dots.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i === big ? 1.6 : 1.05}"/>`).join('')}</svg>`;
+const FIT_ICONS = {
+  'trending-up': fitIcon(['M2.5 18.5 8.5 12.5 13 15.5 21 7', 'M15.5 7H21V12.5'], [[2.5, 18.5], [8.5, 12.5], [13, 15.5], [21, 7], [15.5, 7], [21, 12.5]], 3),
+  code: fitIcon(['M8 6 2.5 12 8 18', 'M16 6 21.5 12 16 18', 'M13.5 4.5 10.5 19.5'], [[8, 6], [2.5, 12], [8, 18], [16, 6], [21.5, 12], [16, 18], [13.5, 4.5], [10.5, 19.5]], 1),
+  layers: fitIcon(['M12 3 21 8 12 13 3 8Z', 'M3 12.5 12 17.5 21 12.5', 'M3 16.5 12 21.5 21 16.5'], [[12, 3], [21, 8], [12, 13], [3, 8], [3, 12.5], [12, 17.5], [21, 12.5], [3, 16.5], [12, 21.5], [21, 16.5]], 0),
+  heart: fitIcon(['M12 20.5 4 12.5 2.8 8.4 4.8 4.8 8.6 4 12 7.4 15.4 4 19.2 4.8 21.2 8.4 20 12.5Z'], [[12, 20.5], [4, 12.5], [2.8, 8.4], [4.8, 4.8], [8.6, 4], [12, 7.4], [15.4, 4], [19.2, 4.8], [21.2, 8.4], [20, 12.5]], 5),
+  briefcase: fitIcon(['M3 8H21V19H3Z', 'M9 8V5H15V8'], [[3, 8], [21, 8], [21, 19], [3, 19], [9, 5], [15, 5]], 0),
+};
+
+// ── Logo strip marquee (see .is-marquee; the home page's strip and the Impact page's Organizations strip): fill the strip with enough copies of the set, and slide one set's width.
+//    The copies are rebuilt whenever the set's width changes (a logo file replacing its wordmark, a resize).
+function logoMarquee(strip) {
+  const marquee = strip && strip.querySelector('.logo-marquee');
+  if (!marquee || reduceMotion) return;
+  const track = marquee.querySelector('.logo-track'), set = track.querySelector('.logo-row');
+  strip.classList.add('is-marquee');
+  marquee.tabIndex = 0;   // so keyboard users can pause it by focusing it
+  const LOGO_SPEED = 26;   // on-screen px per second
+  let lastKey = '';   // the set as last copied (its markup and padding): copies are rebuilt whenever it changes
+  const fill = () => {
+    // The set gets a touch of extra end padding so its width on screen (after the page's content zoom) is a whole
+    // number of pixels: the loop then wraps exactly onto a copy, with no sub-pixel shimmer at the seam. The width is
+    // measured unrounded (offsetWidth rounds, which left the copies up to a fraction of a pixel off the loop point).
+    set.style.paddingRight = '';
+    const zoom = set.currentCSSZoom || 1;
+    const natural = set.getBoundingClientRect().width / zoom, boxW = marquee.offsetWidth;   // layout px
+    if (!natural) return;
+    let setW = Math.ceil(natural - 0.001);
+    while (setW < natural + 40 && Math.abs(setW * zoom - Math.round(setW * zoom)) > 0.001) setW++;
+    if (setW - natural > 0.001) set.style.paddingRight = `calc(var(--logo-gap) + ${(setW - natural).toFixed(4)}px)`;
+    const key = set.outerHTML;
+    if (key === lastKey) return;
+    lastKey = key;
+    track.querySelectorAll('.logo-row.is-copy').forEach(n => n.remove());
+    for (let i = 0, n = Math.max(1, Math.ceil(boxW / setW)); i < n; i++) {
+      const copy = set.cloneNode(true);
+      copy.classList.add('is-copy'); copy.setAttribute('aria-hidden', 'true');
+      track.appendChild(copy);
+    }
+    track.style.setProperty('--set-w', setW + 'px');
+    track.style.animationDuration = (setW * zoom / LOGO_SPEED).toFixed(2) + 's';   // same speed however many logos there are
+  };
+  new ResizeObserver(fill).observe(set);
+  new ResizeObserver(() => { lastKey = ''; fill(); }).observe(marquee);
+  fill();
+}
