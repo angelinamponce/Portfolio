@@ -1417,20 +1417,41 @@ header {
 .ix-title { margin: 0; font-family: var(--font-display); font-weight: 500; line-height: 1.12; letter-spacing: -0.02em; color: var(--page-ink); text-wrap: balance; }
 .ix-org { margin: var(--ix-2) 0 0; font-size: 15px; line-height: 1.5; color: var(--page-ink-3); }
 .ix-note { margin: 6px 0 0; font-family: var(--font-display); font-style: italic; font-size: 16px; line-height: 1.45; color: var(--page-ink-2); }
+.ix-problem { margin: var(--ix-3) 0 0; max-width: 32em; font-family: var(--font-display); font-style: italic; font-weight: 400;
+  font-size: clamp(1.15rem, 1.5vw, 1.35rem); line-height: 1.4; color: var(--page-ink); text-wrap: pretty; }
+.ix-problem + .ix-body { margin-top: var(--ix-2); }
 .ix-body { margin: var(--ix-3) 0 0; max-width: 36em; font-size: 17px; line-height: 1.6; color: var(--page-ink-2); }
 .ix-feature { scroll-margin-top: calc(var(--nav-h) + var(--ix-3)); }
 
 /* the lead (CPC): a large photo beside the text, filling the width */
 .ix-lead { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--ix-5); align-items: center; }
 .ix-lead .ix-title { font-size: clamp(2rem, 3.4vw, 3.1rem); }
+/* CPC's depth (desktop only, and only here): the photo, with a soft shadow, sits on a warm backing panel offset to the
+   lower right; the panel rises behind the stat band, which overlaps its top edge (the band is drawn on the page colour,
+   above it). The "Featured work" heading stays for screen readers. */
+@media (min-width: 901px) {
+  .ix-intro { position: relative; z-index: 1; }
+  .ix-stats { position: relative; background: var(--page); }
+  .ix-work { padding-top: 88px; }
+  .ix-work-title { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .ix-depth { position: relative; isolation: isolate; }
+  .ix-depth::before { content: ''; position: absolute; z-index: -1; top: -128px; left: 28px; right: -28px; bottom: -28px;
+    border-radius: var(--ix-radius); background: color-mix(in srgb, var(--brass) 16%, var(--page)); }
+  [data-theme="dark"] .ix-depth::before { background: color-mix(in srgb, var(--brass) 11%, var(--page)); }
+  .ix-depth .ix-media { box-shadow: 0 34px 60px -30px color-mix(in srgb, var(--forest) 55%, transparent), 0 10px 24px -14px color-mix(in srgb, var(--forest) 40%, transparent); }
+  [data-theme="dark"] .ix-depth .ix-media { box-shadow: 0 34px 60px -26px color-mix(in srgb, var(--green-900) 90%, transparent), 0 10px 24px -12px color-mix(in srgb, var(--green-900) 80%, transparent); }
+}
 /* the pair (StackHacks, the hackathon): two columns, media on top */
-.ix-pair { margin-top: var(--ix-6); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); column-gap: var(--ix-4); row-gap: 0; }
-.ix-pair > .ix-feature { display: grid; grid-row: span 5; grid-template-rows: subgrid; align-content: start; }
+.ix-pair { margin-top: var(--ix-6); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); column-gap: var(--ix-4); row-gap: 0; }
+.ix-pair > .ix-feature { display: grid; grid-row: span 6; grid-template-rows: subgrid; align-content: start; }
+.ix-pair .ix-media { grid-row: 1; } .ix-pair .ix-label { grid-row: 2; } .ix-pair .ix-title { grid-row: 3; }
+.ix-pair .ix-org { grid-row: 4; } .ix-pair .ix-problem { grid-row: 5; } .ix-pair .ix-body { grid-row: 6; }
 .ix-pair > .ix-feature > * { margin-top: 0; }
 .ix-pair .ix-media { margin-bottom: var(--ix-4); }
 .ix-pair .ix-label { align-self: end; }
 .ix-pair .ix-org { margin-top: var(--ix-2); }
-.ix-pair .ix-body { margin-top: var(--ix-3); }
+.ix-pair .ix-problem { margin-top: var(--ix-3); }
+.ix-pair .ix-body { margin-top: var(--ix-2); }
 .ix-pair .ix-title { font-size: clamp(1.6rem, 2.4vw, 2.25rem); }
 .ix-pair .ix-body { font-size: 16.5px; }
 /* The hackathon's media slot (.is-panel). Without a screenshot: the deep green ground with a faint gold dot grid (fading out
@@ -1484,27 +1505,7 @@ header {
 @media (min-width: 641px) and (max-width: 900px) {   /* full-width cards: a larger drawing, so finer units */
   .ix-face { --fa-main: 0.81; --fa-detail: 0.59; --fa-fine: 0.48; --fa-dot: 0.85; --fa-sm: 0.66; --fa-joint: 1.33; --fa-pupil: 1.12; --fa-ring: 1.18; }
 }
-/* the scan line: a thin gold line passing down over the face every 6s */
-.ix-scanline { position: absolute; left: 14%; right: 14%; top: 12%; height: 1px; z-index: 1;
-  background: linear-gradient(90deg, transparent, var(--brass-hi) 20%, var(--brass-hi) 80%, transparent); opacity: 0;
-  animation: ixScan 6s ease-in-out infinite; }
-@keyframes ixScan { 0% { top: 12%; opacity: 0; } 12% { opacity: 0.22; } 88% { opacity: 0.22; } 100% { top: 86%; opacity: 0; } }
-/* the draw-in, once, when the card scrolls into view (.is-drawn, set by the page script; only with JS on): the frame and
-   the real half draw on, then the fragments and the drifting nodes settle in, then the check */
-.js .ix-panel-art:not(.is-drawn) .fa-frame .fa-l, .js .ix-panel-art:not(.is-drawn) .fa-solid .fa-l, .js .ix-panel-art:not(.is-drawn) .fa-check .fa-l { stroke-dashoffset: 1; }
-.js .ix-panel-art:not(.is-drawn) .fa-frag, .js .ix-panel-art:not(.is-drawn) .fa-drift { opacity: 0; }
-.js .ix-panel-art:not(.is-drawn) .fa-dots circle, .js .ix-panel-art:not(.is-drawn) .fa-check { opacity: 0; transform: scale(0.4); }
-.ix-panel-art .fa-l { transition: stroke-dashoffset 0.9s cubic-bezier(.45,0,.2,1); }
-.ix-panel-art .fa-solid .fa-l { transition-delay: 0.15s; }
-.ix-panel-art .fa-dots circle { transition: opacity 0.4s ease 0.8s, transform 0.5s cubic-bezier(.34,1.56,.64,1) 0.8s; }
-.ix-panel-art .fa-frag { transition: opacity 0.6s ease 1s; }
-.ix-panel-art .fa-drift { transition: opacity 0.9s ease 1.2s; }
-.ix-panel-art .fa-check { transition: opacity 0.4s ease 1.3s, transform 0.5s cubic-bezier(.34,1.56,.64,1) 1.3s; }
-.ix-panel-art .fa-check .fa-l { transition-delay: 1.4s; }
-@media (prefers-reduced-motion: reduce) {
-  .ix-panel-art .fa-l, .ix-panel-art .fa-dots circle, .ix-panel-art .fa-frag, .ix-panel-art .fa-drift, .ix-panel-art .fa-check { transition: none; }
-  .ix-scanline { display: none; }
-}
+/* the icon is static: the page keeps its motion to the count-up, the spine and the scroll-reveal */
 /* phones: the icon centred above the text at ~45% of the card's height, no bleed */
 @media (max-width: 640px) {
   .ix-media.is-panel:not(:has(.ix-panel-shot)) { aspect-ratio: auto; }
@@ -1526,25 +1527,28 @@ header {
 /* Pathways: an open feature like the others (no box): the label, headline and org across the top, then the copy and its
    three numbers side by side (the numbers in the stat band's numeral style, one step smaller) */
 .ix-path { margin-top: var(--ix-6); padding-top: var(--ix-5); border-top: 1px solid var(--page-line); display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--ix-4) var(--ix-5); align-items: start; }
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--ix-3) var(--ix-5); align-items: start; }
 .ix-path > :first-child { grid-column: 1 / -1; }
 .ix-path > :last-child { display: contents; }
 .ix-path .ix-title { max-width: 24ch; font-size: clamp(1.6rem, 2.4vw, 2.25rem); }
-.ix-path .ix-body { margin-top: 0; }
+.ix-path .ix-problem { grid-column: 1 / -1; margin: 0; }
+.ix-path .ix-body { grid-column: 1; margin-top: 0; }
+.ix-path-stats { grid-column: 2; }
 .ix-path-stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ix-3) var(--ix-4); }
 .ix-path-num { display: block; font-family: var(--font-display); font-weight: 500; font-size: clamp(2.5rem, 4vw, 4rem); line-height: 1;
   letter-spacing: -0.03em; color: var(--page-accent); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
 .ix-path-cap { display: block; margin-top: var(--ix-1); font-size: 15px; line-height: 1.45; color: var(--page-ink-3); }
 
 /* 4. Long-term commitments: a quiet two-column list, small square thumbnails */
-.ix-commits { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--ix-5); }
-.ix-commit { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: var(--ix-3); align-items: start;
-  padding: var(--ix-3) 0; border-bottom: 1px solid var(--page-line); scroll-margin-top: calc(var(--nav-h) + var(--ix-3)); }
+/* one compact column on the timeline (the page spine runs beside it with a glowing node at each year), oldest first;
+   Operation Smile, the longest, leads with a larger photo. The year sits above each entry in gold, as on the original
+   timeline. */
+.ix-commits { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--ix-4); max-width: 820px; }
+.ix-commit { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: var(--ix-3); align-items: start; scroll-margin-top: calc(var(--nav-h) + var(--ix-3)); }
 .ix-commit .ix-media { border-radius: 6px; }
-.ix-commit.is-lead { grid-column: 1 / -1; grid-template-columns: 200px minmax(0, 1fr); gap: var(--ix-4); align-items: center; padding: 0 0 var(--ix-4); margin-bottom: var(--ix-1); }
-.ix-commit.is-lead .ix-commit-org { font-size: 1.6rem; }
-.ix-commit.is-lead .ix-commit-line { max-width: 36em; }
-.ix-commit-years { margin: 0 0 6px; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; color: var(--page-accent); font-variant-numeric: lining-nums tabular-nums; }
+.ix-commit.is-lead { grid-template-columns: 160px minmax(0, 1fr); padding-bottom: var(--ix-1); }
+.ix-commit.is-lead .ix-commit-org { font-size: 1.55rem; }
+.ix-commit-years { margin: 2px 0 8px; font-family: var(--font-display); font-size: 20px; font-weight: 600; line-height: 1; color: var(--page-accent); font-variant-numeric: lining-nums tabular-nums; }
 .ix-commit-org { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: 1.3rem; line-height: 1.25; letter-spacing: -0.01em; color: var(--page-ink); }
 .ix-commit-role { margin: 4px 0 0; font-size: 14px; line-height: 1.45; color: var(--page-ink-3); }
 .ix-commit-line { margin: var(--ix-1) 0 0; font-size: 16px; line-height: 1.6; color: var(--page-ink-2); }
@@ -1577,14 +1581,19 @@ header {
 .ix-spine-node { position: absolute; left: 0; width: 11px; height: 11px; margin-top: -5.5px; border-radius: 50%; box-sizing: border-box;
   background: var(--page); border: 1.5px solid var(--brass); transition: background-color 0.35s ease, box-shadow 0.5s ease; }
 .ix-spine-node.is-cap { width: 7px; height: 7px; left: 2px; margin-top: -3.5px; }
+.ix-spine-node.is-year { width: 9px; height: 9px; left: 1px; margin-top: -4.5px; }
+/* through the commitments the line is their timeline, and glows (as the original's timeline spine did) */
+.ix-spine-glow { position: absolute; left: 5px; width: 1px; background: var(--brass-hi); opacity: 0; transition: opacity 0.8s ease;
+  box-shadow: 0 0 6px 1px color-mix(in srgb, var(--brass-hi) 55%, transparent), 0 0 16px 3px color-mix(in srgb, var(--brass) 25%, transparent); }
+.ix-spine-glow.is-lit { opacity: 1; }
 .ix-spine-node.is-lit { background: var(--brass-hi); box-shadow: 0 0 0 4px color-mix(in srgb, var(--brass) 22%, transparent), 0 0 14px 3px color-mix(in srgb, var(--brass-hi) 35%, transparent); }
 @media (max-width: 1024px) {   /* tablets: a plain rule with its nodes */
   .ix-spine-track, .ix-spine-fill { background-size: 1px 100%, 0 0; }
   .ix-spine-node { width: 9px; height: 9px; left: 1px; margin-top: -4.5px; }
   .ix-spine-node.is-lit { box-shadow: 0 0 0 3px color-mix(in srgb, var(--brass) 22%, transparent); }
 }
-@media (max-width: 640px) { .ix-spine { display: none; } }
-@media (prefers-reduced-motion: reduce) { .ix-spine-fill { transform: none; } .ix-spine-node { transition: none; } }
+@media (max-width: 640px) { .ix-spine-node.is-year { width: 7px; height: 7px; left: 2px; margin-top: -3.5px; } }
+@media (prefers-reduced-motion: reduce) { .ix-spine-fill { transform: none; } .ix-spine-node, .ix-spine-glow { transition: none; } }
 
 @media (max-width: 1024px) {
   .ix-lead { gap: var(--ix-4); }
@@ -1597,11 +1606,11 @@ header {
   .ix-lead, .ix-path { grid-template-columns: minmax(0, 1fr); }
   .ix-pair { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: var(--ix-5); }
   .ix-pair > .ix-feature { grid-row: auto; grid-template-rows: none; }
+  .ix-pair > .ix-feature > * { grid-row: auto !important; }
+  .ix-path .ix-problem, .ix-path .ix-body, .ix-path-stats { grid-column: 1; }
   .ix-pair, .ix-path { margin-top: var(--ix-5); }
   .ix-path { gap: var(--ix-3); }
   .ix-intro { padding-top: var(--ix-6); }
-  .ix-commits { grid-template-columns: minmax(0, 1fr); }
-  .ix-commit.is-lead { grid-template-columns: 180px minmax(0, 1fr); gap: var(--ix-3); }
   .ix-lead { gap: var(--ix-4); }
 }
 @media (max-width: 640px) {
@@ -1614,9 +1623,11 @@ header {
   .ix-stats { margin-top: 56px; }
   .ix-path-stats { gap: var(--ix-2); }
   .ix-path-cap { font-size: 14px; }
-  .ix-commit, .ix-commit.is-lead { grid-template-columns: 120px minmax(0, 1fr); gap: var(--ix-2); align-items: start; padding: var(--ix-3) 0; margin: 0; }
-  .ix-commit.is-lead { grid-template-columns: 140px minmax(0, 1fr); }
+  .ix-commits { gap: var(--ix-3); }
+  .ix-commit { grid-template-columns: 96px minmax(0, 1fr); gap: var(--ix-2); }
+  .ix-commit.is-lead { grid-template-columns: 120px minmax(0, 1fr); }
   .ix-commit.is-lead .ix-commit-org { font-size: 1.3rem; }
+  .ix-commit-years { font-size: 17px; }
   .ix-commit-org { font-size: 1.15rem; }
   .ix-logos { gap: var(--ix-3) 36px; }
   .ix-logos li { height: 26px; }
