@@ -17,6 +17,104 @@ function renderImpactHero() {
   }
 }
 
+// The /impact hero sketches itself in, like the drawing beside it: the heading's letters draw on as thin gold
+// outlines (left to right, a few dots popping in as the line reaches them), then fill in solid and the outlines fade,
+// leaving the plain heading; the subtitle fades up and a short gold rule draws on under it. ~2.8s, once per page load,
+// in step with the drawing's grow-in. The real <h1> and <p> stay in the page (the sketch is an aria-hidden overlay,
+// placed on each letter where the browser set it); with reduced motion, or if the font never loads, they simply show.
+// The outlines: Playfair Display 600 (the heading's font), in font units (1000 per em), y down from the baseline, one
+// path per contour; asc/desc: the font's line metrics, to find the baseline in the line box.
+const IMPACT_TITLE_FONT = { upm: 1000, asc: 1082, desc: -251 };
+const IMPACT_TITLE_GLYPHS = {
+  I: ["M327 -708L327 -708L327 -688Q295 -687 279 -680Q262 -674 256 -656Q250 -639 250 -602L250 -602L250 -106Q250 -70 256 -52Q262 -34 279 -28Q295 -22 327 -20L327 -20L327 0Q302 -2 263 -2Q224 -3 184 -3L184 -3Q139 -3 100 -2Q61 -2 36 0L36 0L36 -20Q69 -22 86 -28Q102 -34 108 -52Q113 -70 113 -106L113 -106L113 -602Q113 -639 108 -656Q102 -674 86 -680Q69 -687 36 -688L36 -688L36 -708Q61 -707 100 -706Q139 -705 184 -705L184 -705Q224 -705 263 -706Q302 -707 327 -708Z"],
+  m: ["M378 -531L378 -531Q417 -531 444 -520Q470 -509 485 -492L485 -492Q503 -473 510 -441Q517 -410 517 -362L517 -362L517 -93Q517 -51 532 -36Q546 -21 581 -21L581 -21L581 0Q563 -1 527 -2Q491 -4 457 -4L457 -4Q421 -4 388 -2Q354 -1 337 0L337 0L337 -21Q366 -21 379 -36Q391 -51 391 -93L391 -93L391 -396Q391 -423 387 -444Q383 -466 370 -478Q357 -491 330 -491L330 -491Q299 -491 274 -473Q249 -455 235 -423Q220 -392 220 -353L220 -353L220 -93Q220 -51 232 -36Q244 -21 274 -21L274 -21L274 0Q257 -1 225 -2Q192 -4 158 -4L158 -4Q121 -4 83 -2Q45 -1 26 0L26 0L26 -21Q63 -21 79 -36Q94 -51 94 -93L94 -93L94 -408Q94 -453 80 -474Q65 -496 26 -496L26 -496L26 -517Q58 -514 88 -514L88 -514Q125 -514 159 -517Q192 -521 220 -528L220 -528L220 -428Q245 -483 287 -507Q329 -531 378 -531Z","M679 -531L679 -531Q718 -531 745 -520Q771 -509 786 -492L786 -492Q804 -473 811 -441Q818 -410 818 -362L818 -362L818 -93Q818 -51 834 -36Q849 -21 886 -21L886 -21L886 0Q868 -1 831 -2Q793 -4 758 -4L758 -4Q722 -4 689 -2Q655 -1 638 0L638 0L638 -21Q667 -21 680 -36Q692 -51 692 -93L692 -93L692 -396Q692 -423 688 -444Q683 -466 669 -478Q655 -491 627 -491L627 -491Q596 -491 571 -472Q546 -453 532 -421Q517 -390 516 -351L516 -351L511 -423Q538 -485 583 -508Q628 -531 679 -531Z"],
+  p: ["M214 -527L214 -527L214 84Q214 129 239 145Q263 160 306 160L306 160L306 181Q282 180 239 179Q195 177 146 177L146 177Q112 177 78 179Q44 180 26 181L26 181L26 160Q60 160 74 146Q88 132 88 94L88 94L88 -407Q88 -452 74 -473Q60 -495 20 -495L20 -495L20 -516Q52 -513 82 -513L82 -513Q120 -513 153 -516Q186 -520 214 -527Z","M371 -531L371 -531Q423 -531 464 -502Q505 -474 529 -419Q552 -364 552 -281L552 -281Q552 -215 537 -160Q522 -106 493 -67Q463 -28 420 -7Q377 14 322 14L322 14Q280 14 247 -2Q214 -18 199 -45L199 -45L209 -59Q221 -38 242 -25Q263 -12 292 -12L292 -12Q340 -12 368 -43Q396 -75 408 -132Q419 -189 419 -264L419 -264Q419 -347 408 -397Q397 -447 375 -469Q353 -492 323 -492L323 -492Q282 -492 250 -459Q217 -427 210 -365L210 -365L203 -393Q219 -459 264 -495Q309 -531 371 -531Z"],
+  a: ["M165 7L165 7Q122 7 92 -9Q62 -26 47 -54Q32 -83 32 -118L32 -118Q32 -161 52 -188Q72 -216 104 -232Q135 -249 170 -260Q205 -272 236 -282Q267 -293 287 -307Q307 -321 307 -344L307 -344L307 -417Q307 -449 298 -469Q288 -490 270 -500Q251 -511 223 -511L223 -511Q202 -511 179 -505Q156 -499 141 -482L141 -482Q167 -475 182 -456Q196 -437 196 -410L196 -410Q196 -379 176 -361Q155 -344 124 -344L124 -344Q91 -344 74 -365Q57 -386 57 -414L57 -414Q57 -442 71 -460Q85 -479 110 -494L110 -494Q135 -511 174 -521Q213 -531 259 -531L259 -531Q303 -531 337 -521Q371 -512 395 -488L395 -488Q419 -465 426 -431Q433 -397 433 -348L433 -348L433 -74Q433 -49 439 -38Q445 -28 458 -28L458 -28Q468 -28 477 -33Q486 -38 497 -47L497 -47L508 -30Q486 -13 462 -3Q438 7 404 7L404 7Q369 7 349 -3Q328 -13 319 -32Q309 -51 308 -77L308 -77Q284 -37 249 -15Q214 7 165 7Z","M225 -49L225 -49Q249 -49 270 -62Q290 -75 307 -101L307 -101L307 -303Q297 -288 279 -276Q260 -264 239 -252Q218 -240 200 -224Q181 -209 169 -186Q156 -164 156 -129L156 -129Q156 -90 175 -69Q194 -49 225 -49Z"],
+  c: ["M282 -531L282 -531Q319 -531 351 -522Q382 -514 405 -499L405 -499Q429 -484 443 -461Q457 -439 457 -412L457 -412Q457 -379 437 -359Q417 -339 387 -339L387 -339Q356 -339 337 -357Q317 -375 317 -405L317 -405Q317 -434 334 -453Q351 -472 375 -478L375 -478Q366 -491 347 -499Q328 -508 305 -508L305 -508Q275 -508 251 -492Q227 -477 210 -446Q192 -416 183 -371Q173 -327 173 -269L173 -269Q173 -188 193 -141Q212 -94 243 -74Q274 -55 309 -55L309 -55Q330 -55 354 -63Q378 -71 402 -90Q425 -109 444 -144L444 -144L463 -137Q452 -102 428 -67Q403 -32 364 -9Q325 14 269 14L269 14Q205 14 153 -15Q101 -45 71 -105Q40 -165 40 -254L40 -254Q40 -342 71 -403Q102 -465 158 -498Q213 -531 282 -531Z"],
+  t: ["M215 -681L215 -681L215 -516L343 -516L343 -496L215 -496L215 -98Q215 -62 228 -47Q241 -32 265 -32L265 -32Q288 -32 307 -49Q326 -67 341 -108L341 -108L359 -100Q344 -51 313 -18Q281 14 224 14L224 14Q190 14 167 6Q143 -3 126 -19L126 -19Q104 -42 97 -74Q89 -106 89 -159L89 -159L89 -496L1 -496L1 -516L89 -516L89 -655Q125 -656 156 -662Q187 -668 215 -681Z"],
+};
+const SKETCH = { letterGap: 110, letterMs: 1100, fillAt: 1500, fillMs: 500, subAt: 1900, subMs: 600, ruleAt: 2350, ruleMs: 400 };
+function sketchImpactHero() {
+  const h1 = document.querySelector('.ix-sketch-title'), sub = document.querySelector('.ix-sketch-sub');
+  if (!h1 || !sub) return;
+  const NS = 'http://www.w3.org/2000/svg', el = (tag, attrs, parent) => {
+    const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n;
+  };
+  // the subtitle's rule (decorative, under the text, outside the layout): a short line with a dot at each end
+  const rule = el('svg', { class: 'ix-sub-rule', viewBox: '0 0 104 8', width: 104, height: 8, 'aria-hidden': 'true', focusable: 'false' });
+  const line = el('line', { x1: 4, y1: 4, x2: 100, y2: 4, pathLength: 1 }, rule);
+  const ends = [el('circle', { cx: 4, cy: 4, r: 2.6 }, rule), el('circle', { cx: 100, cy: 4, r: 2.6 }, rule)];
+  sub.appendChild(rule);
+  const show = () => { h1.classList.add('is-sketched'); sub.classList.add('is-sketched'); };
+  if (reduceMotion) return show();
+  const node = h1.firstChild, text = node && node.nodeType === 3 ? node.data : '';
+  if (!text || [...text].some(ch => !IMPACT_TITLE_GLYPHS[ch])) return show();
+  const font = '600 100px "Playfair Display"';
+  let started = false;
+  const fail = setTimeout(() => { if (!started) { started = true; show(); } }, 2500);   // the font is late: no sketch
+  document.fonts.load(font).then(() => {
+    if (started) return; started = true; clearTimeout(fail);
+    if (!document.fonts.check(font)) return show();   // a fallback font: the outlines would not match
+    run();
+  }, () => { if (!started) { started = true; clearTimeout(fail); show(); } });
+
+  function run() {
+    const EASE = 'cubic-bezier(0.33, 1, 0.68, 1)', easeAt = p => 1 - Math.cbrt(1 - p);   // ease-out cubic; when it reaches p
+    const F = IMPACT_TITLE_FONT, S = SKETCH, box = h1.getBoundingClientRect(), z = box.width / h1.offsetWidth || 1;
+    const s = parseFloat(getComputedStyle(h1).fontSize) / F.upm;
+    const svg = el('svg', { class: 'ix-title-sketch', width: h1.offsetWidth, height: h1.offsetHeight, 'aria-hidden': 'true', focusable: 'false' });
+    const ink = el('g', {}, svg), dots = el('g', {}, svg);
+    h1.appendChild(svg);
+    const range = document.createRange(), anims = [];
+    [...text].forEach((ch, i) => {
+      range.setStart(node, i); range.setEnd(node, i + 1);
+      const r = range.getBoundingClientRect(), x = (r.left - box.left) / z;
+      const y = (r.top - box.top) / z + (r.height / z) * F.asc / (F.asc - F.desc);   // the baseline in the line box
+      const g = el('g', { transform: `translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${s.toFixed(5)})` }, ink);
+      const delay = i * S.letterGap;
+      IMPACT_TITLE_GLYPHS[ch].forEach((d, k) => {
+        const p = el('path', { d, pathLength: 1 }, g);
+        anims.push(p.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: S.letterMs, delay, easing: EASE, fill: 'both' }));
+        if (k) return;
+        // a node where the outline reaches the letter's top (and the foot of a descender): sampled along the path
+        const L = p.getTotalLength(), pts = [];
+        for (let j = 0; j <= 120; j++) { const q = p.getPointAtLength(L * j / 120); pts.push({ x: q.x, y: q.y, f: j / 120 }); }
+        const pick = [pts.reduce((a, b) => b.y < a.y ? b : a)];
+        const low = pts.reduce((a, b) => b.y > a.y ? b : a); if (low.y > 120) pick.push(low);
+        pick.forEach(q => {
+          const c = el('circle', { cx: (x + q.x * s).toFixed(2), cy: (y + q.y * s).toFixed(2), r: 2.4 }, dots);
+          anims.push(c.animate([{ opacity: 0, transform: 'scale(0.3)' }, { opacity: 1, transform: 'scale(1)' }],
+            { duration: 220, delay: delay + easeAt(Math.min(q.f, 0.999)) * S.letterMs, easing: 'cubic-bezier(.34,1.56,.64,1)', fill: 'both' }));
+        });
+      });
+    });
+    // the solid heading fades in over the outlines; the outlines and dots fade away, and the overlay goes
+    const fill = setTimeout(() => {
+      h1.classList.add('is-filling', 'is-sketched');
+      svg.animate([{ opacity: 1 }, { opacity: 0 }], { duration: S.fillMs + 150, easing: 'ease', fill: 'forwards' });
+    }, S.fillAt);
+    const done = setTimeout(() => { h1.classList.remove('is-filling'); svg.remove(); }, S.fillAt + S.fillMs + 250);
+    // the subtitle fades up; then its rule draws on, a dot at each end
+    rule.classList.add('is-pending');
+    const up = setTimeout(() => sub.classList.add('is-sketched'), S.subAt);
+    const draw = setTimeout(() => {
+      rule.classList.remove('is-pending');
+      line.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: S.ruleMs, easing: EASE, fill: 'both' });
+      ends.forEach((c, k) => c.animate([{ opacity: 0, transform: 'scale(0.3)' }, { opacity: 1, transform: 'scale(1)' }],
+        { duration: 220, delay: k * S.ruleMs, easing: 'cubic-bezier(.34,1.56,.64,1)', fill: 'both' }));
+    }, S.ruleAt);
+    // if the heading changes size mid-sketch (a resize), skip to the end
+    let first = true;
+    const ro = new ResizeObserver(() => {
+      if (first) { first = false; return; }
+      ro.disconnect(); [fill, done, up, draw].forEach(clearTimeout); anims.forEach(a => a.cancel());
+      svg.remove(); rule.classList.remove('is-pending'); h1.classList.remove('is-filling'); show();
+    });
+    ro.observe(h1);
+    setTimeout(() => ro.disconnect(), S.ruleAt + S.ruleMs + 300);
+  }
+}
+
 // One entry per featured case study (search keywords: problem, did, stat). id names its anchor (/impact/#impact-<id>).
 const IMPACT = [
   {
@@ -194,7 +292,7 @@ const CONSTELLATION_STEPS = {
   anchors: [3000, 3400], total: 3450,
 };
 
-// Renders the constellation into holder. Plays the grow-in once per session (?intro=1 replays it; so does clicking
+// Renders the constellation into holder. Plays the grow-in on each page load, with the heading's sketch (so does clicking
 // the dove); otherwise, and with reduced motion, it starts finished. Afterwards: a gentle drift and twinkle on the
 // dots (not on phones or with reduced motion) and the dove's own blink and wing flutter.
 // opts.teaser: the homepage's decorative copy (no entries, no seed or flight, no replay, a still globe): the drawing
@@ -212,8 +310,8 @@ function buildConstellation(holder, { forceStill = false, teaser = false } = {})
   const phone = window.matchMedia('(max-width: 900px)').matches;
   const still = forceStill || reduceMotion;
   let replay = false;
-  if (!teaser) try { replay = /[?&]intro=1\b/.test(location.search) || sessionStorage.getItem('apImpactIntroSeen') !== '1'; sessionStorage.setItem('apImpactIntroSeen', '1'); } catch (e) {}
-  const K = phone ? 2.5 / 3.45 : 1;   // phones: the same sequence, ~2.5s
+  if (!teaser) replay = true;
+  const K = phone ? 2.5 / 3.45 : 2.9 / 3.45;   // the same sequence in ~2.9s (~2.5s on phones), in step with the heading's sketch
   const svg = document.createElementNS(NS, 'svg');
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('class', 'impact-constellation');
   if (teaser) { svg.setAttribute('aria-hidden', 'true'); svg.classList.add('is-teaser'); }

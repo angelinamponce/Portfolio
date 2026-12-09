@@ -38,7 +38,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/Assets/css/site.css?v=129">
+  <link rel="stylesheet" href="/Assets/css/site.css?v=132">
 </head>
 <body>
 
@@ -108,8 +108,8 @@
   <div class="hero-left">
     <div class="container page-hero-grid">
       <div class="page-hero-text">
-        <h1 class="page-hero-title hero-enter hero-enter-1" id="pageTitle" data-impact="title">Impact</h1>
-        <p class="page-hero-subtitle hero-enter hero-enter-2" data-impact="subtitle">Getting resources to the people markets underserve</p>
+        <h1 class="page-hero-title ix-sketch-title" id="pageTitle" data-impact="title">Impact</h1>
+        <p class="page-hero-subtitle ix-sketch-sub" data-impact="subtitle">Getting resources to the people markets underserve</p>
       </div>
       <!-- one dot per Impact entry (renderImpactConstellation in Assets/js/impact.js) -->
       <div class="page-hero-art hero-enter hero-enter-3" id="impactConstellation"></div>
@@ -135,7 +135,7 @@
         <li class="logo-slot"><span class="logo-item"><img class="logo-on-light" src="/public/logos/operation-smile-on-light.png" alt="Operation Smile" width="132" height="25" style="width: calc(132px * var(--logo-scale, 1)); height: calc(25px * var(--logo-scale, 1))"><img class="logo-on-dark" src="/public/logos/operation-smile-on-dark.png" alt="Operation Smile" width="132" height="25" style="width: calc(132px * var(--logo-scale, 1)); height: calc(25px * var(--logo-scale, 1))"></span></li>
         <li class="logo-slot"><span class="logo-item"><img class="logo-on-light" src="/public/logos/grace-community-church-on-light.png" alt="Grace Community Church" width="66" height="43" style="width: calc(66px * var(--logo-scale, 1)); height: calc(43px * var(--logo-scale, 1))"><img class="logo-on-dark" src="/public/logos/grace-community-church-on-dark.png" alt="Grace Community Church" width="66" height="43" style="width: calc(66px * var(--logo-scale, 1)); height: calc(43px * var(--logo-scale, 1))"></span></li>
         <li class="logo-slot"><span class="logo-item"><img class="logo-on-light" src="/public/logos/mothers-for-others-on-light.png" alt="Mothers for Others" width="66" height="44" style="width: calc(66px * var(--logo-scale, 1)); height: calc(44px * var(--logo-scale, 1))"><img class="logo-on-dark" src="/public/logos/mothers-for-others-on-dark.png" alt="Mothers for Others" width="66" height="44" style="width: calc(66px * var(--logo-scale, 1)); height: calc(44px * var(--logo-scale, 1))"></span></li>
-        <li class="logo-slot"><span class="logo-item"><img class="logo-on-light" src="/public/logos/greenwich-seal-on-light.png" alt="Town of Greenwich seal" width="46" height="45" style="width: calc(46px * var(--logo-scale, 1)); height: calc(45px * var(--logo-scale, 1))"><img class="logo-on-dark" src="/public/logos/greenwich-seal-on-dark.png" alt="Town of Greenwich seal" width="46" height="45" style="width: calc(46px * var(--logo-scale, 1)); height: calc(45px * var(--logo-scale, 1))"></span></li>
+        <li class="logo-slot"><span class="logo-item"><img class="logo-on-light" src="/public/logos/greenwich-seal-on-light.png" alt="Town of Greenwich seal" width="46" height="45" style="width: calc(46px * var(--logo-scale, 1)); height: calc(45px * var(--logo-scale, 1))"><img class="logo-on-dark" src="/public/logos/greenwich-seal-on-light.png" alt="Town of Greenwich seal" width="46" height="45" style="width: calc(46px * var(--logo-scale, 1)); height: calc(45px * var(--logo-scale, 1))"></span></li>
       </ul>
     </div>
   </div>
@@ -351,10 +351,11 @@
   </div>
 </footer>
 
-<script src="/Assets/js/impact.js?v=56"></script>
-<script src="/Assets/js/site.js?v=50"></script>
+<script src="/Assets/js/impact.js?v=58"></script>
+<script src="/Assets/js/site.js?v=52"></script>
 <script>
 renderImpactHero();
+sketchImpactHero();
 renderImpactConstellation(document.getElementById('impactConstellation'));
 // Photos open in the site's lightbox (caption: data-lb-title on each photo button; the image's data-full is shown)
 if (typeof addLightboxGallery === 'function') addLightboxGallery([...document.querySelectorAll('.ix-mirror .about-shot, .ix-mirror button.conf-img-wrap, .ix-mirror .exp-photo, .ix-mirror .ix-earlier-shot')]);
