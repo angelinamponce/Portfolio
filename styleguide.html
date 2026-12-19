@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Styleguide · Angelina Ponce</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Hidden on purpose: not linked from the site, and kept out of search results -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="/Assets/favicon.svg">
+  <script>
+    /* the site's theme: dark unless light was picked (same key as the main pages) */
+    (function () {
+      var theme = 'dark';
+      try { theme = localStorage.getItem('apTheme') === 'light' ? 'light' : 'dark'; } catch (e) {}
+      if (theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/Assets/css/site.css?v=126">
+  <style>
+    /* Styleguide-only layout (.sg-*). Everything it demonstrates comes from site.css. */
+    body { background: var(--page); color: var(--page-ink-2); font-family: var(--font-body); }
+    .sg-top { position: sticky; top: 0; z-index: 10; background: var(--page); border-bottom: var(--border-rule); }
+    .sg-top .container { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding-block: var(--space-4); }
+    .sg-brand { font-family: var(--font-display); font-size: var(--fs-xl); font-weight: 600; color: var(--page-ink); }
+    .sg-brand small { margin-left: var(--space-2); font-family: var(--font-mono); font-size: var(--fs-2xs); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--page-accent); }
+    .sg-toggle { padding: var(--space-2) var(--space-4); border: var(--border-rule); border-radius: var(--radius-pill); background: none; color: var(--page-ink); font: 500 var(--fs-2xs) var(--font-mono); letter-spacing: var(--track-label); text-transform: uppercase; cursor: pointer; }
+    .sg-toggle:hover { border-color: var(--page-accent); color: var(--page-accent); }
+    .sg-nav { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); padding-block: var(--space-3); font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: var(--track-mono); text-transform: uppercase; }
+    .sg-nav a { padding: 0; border-radius: 0; font-size: inherit; letter-spacing: inherit; color: var(--page-ink-3); text-decoration: none; }   /* undo the site's generic nav a styles */
+    .sg-nav a:hover { color: var(--page-accent); }
+    main { padding-bottom: var(--space-24); }
+    .sg-section { padding-top: var(--space-16); scroll-margin-top: 120px; }
+    .sg-h2 { margin-bottom: var(--space-2); font-family: var(--font-display); font-size: var(--fs-h3-lg); font-weight: 600; color: var(--page-ink); }
+    .sg-note { max-width: 70ch; margin-bottom: var(--space-6); font-size: var(--fs-base); line-height: 1.7; color: var(--page-ink-3); }
+    .sg-note code, .sg-label code { font-family: var(--font-mono); font-size: 0.92em; color: var(--page-accent); }
+    .sg-h3 { margin: var(--space-8) 0 var(--space-3); font-family: var(--font-mono); font-size: var(--fs-2xs); font-weight: 500; letter-spacing: var(--track-label); text-transform: uppercase; color: var(--page-ink-3); }
+    .sg-demo { padding: var(--space-8); border: var(--border-rule); border-radius: var(--radius-md) var(--radius-md) 0 0; background: var(--page); }
+    .sg-demo--band { background: var(--forest); }
+    .sg-code { margin: 0 0 var(--space-6); padding: var(--space-4) var(--space-5); overflow-x: auto; border: var(--border-rule); border-top: 0; border-radius: 0 0 var(--radius-md) var(--radius-md); background: rgba(var(--rgb-forest), 0.04); font: var(--fs-sm)/1.6 var(--font-mono); color: var(--page-ink-2); white-space: pre; }
+    [data-theme="dark"] .sg-code { background: rgba(var(--rgb-cream), 0.03); }
+    .sg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-4); }
+    .sg-swatch { border: var(--border-rule); border-radius: var(--radius-sm); overflow: hidden; }
+    .sg-swatch i { display: block; height: 64px; }
+    .sg-swatch div, .sg-label { padding: var(--space-2) var(--space-3); font: var(--fs-xs)/1.5 var(--font-mono); color: var(--page-ink-2); word-break: break-all; }
+    .sg-swatch span { display: block; color: var(--page-ink-3); }
+    .sg-rows > div { display: grid; grid-template-columns: 160px minmax(0, 1fr); align-items: center; gap: var(--space-4); padding: var(--space-2) 0; border-top: var(--border-rule); }
+    .sg-rows > div:last-child { border-bottom: var(--border-rule); }
+    .sg-rows .sg-label { padding: 0; }
+    .sg-bar { height: 12px; background: var(--brass); border-radius: var(--radius-2xs); }
+    .sg-radius { width: 72px; height: 48px; border: 1.5px solid var(--brass); background: rgba(var(--rgb-brass), 0.12); }
+    .sg-shadow { height: 88px; border-radius: var(--radius-md); background: var(--surface-card); }
+    .sg-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-6); }
+    @media (max-width: 640px) { .sg-top { position: static; } .sg-demo { padding: var(--space-5); } .sg-rows > div { grid-template-columns: 110px minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+
+<div class="sg-top">
+  <div class="container">
+    <div class="sg-brand">Styleguide <small>Phase 1 · tokens &amp; components</small></div>
+    <button type="button" class="sg-toggle" id="sgTheme">Theme: dark</button>
+  </div>
+  <div class="container">
+    <nav class="sg-nav" aria-label="Styleguide sections">
+      <a href="#colors">Colors</a><a href="#type">Type</a><a href="#space">Spacing</a><a href="#radii">Radii &amp; borders</a><a href="#shadows">Shadows</a>
+      <a href="#status-strip">status-strip</a><a href="#stat-block">stat-block</a><a href="#card">card</a><a href="#tag-chip">tag-chip</a><a href="#section-header">section-header</a>
+    </nav>
+  </div>
+</div>
+
+<main class="container">
+
+  <!-- ─── TOKENS ─── -->
+  <section class="sg-section" id="colors">
+    <h2 class="sg-h2">Colors</h2>
+    <p class="sg-note">All defined in <code>:root</code> in <code>Assets/css/site.css</code>. For a see-through palette colour, use its channels: <code>rgba(var(--rgb-forest), 0.1)</code>. The theme tokens (<code>--page*</code>, <code>--rule</code>, <code>--up</code>, <code>--surface-card</code>…) change under <code>[data-theme="dark"]</code>; flip the theme to see them move.</p>
+    <h3 class="sg-h3">Palette</h3>
+    <div class="sg-grid" data-swatches="--green-950 --green-900 --green-850 --green-800 --green-700 --forest --green-band --surface-dark --cream --cream-hi --brass --brass-hi --brass-ink --brass-pale"></div>
+    <h3 class="sg-h3">Jewel &amp; market accents</h3>
+    <div class="sg-grid" data-swatches="--jewel-emerald --jewel-sapphire --jewel-bronze --jewel-oxblood --market-up --market-down --up --down"></div>
+    <h3 class="sg-h3">Theme (follows light / dark)</h3>
+    <div class="sg-grid" data-swatches="--page --page-ink --page-ink-2 --page-ink-3 --page-accent --rule --page-line-strong --surface-card --on-dark --on-dark-2"></div>
+  </section>
+
+  <section class="sg-section" id="type">
+    <h2 class="sg-h2">Type</h2>
+    <p class="sg-note">Playfair Display for headings and figures (<code>--font-display</code>), Inter for text (<code>--font-body</code>), IBM Plex Mono for status lines and data (<code>--font-mono</code>). The ticker and ASCII dove keep the system mono (<code>--font-mono-system</code>).</p>
+    <h3 class="sg-h3">Families</h3>
+    <div class="sg-rows">
+      <div><span class="sg-label">--font-display</span><span style="font: 600 var(--fs-h3)/1.2 var(--font-display); color: var(--page-ink)">Finance &amp; AI Builder</span></div>
+      <div><span class="sg-label">--font-body</span><span style="font: 300 var(--fs-body)/1.6 var(--font-body)">Monitored a $353M portfolio of 10,000+ units.</span></div>
+      <div><span class="sg-label">--font-mono</span><span style="font: var(--fs-md)/1.6 var(--font-mono); letter-spacing: var(--track-mono)">CPC $353M PORTFOLIO · DSCR ▲</span></div>
+    </div>
+    <h3 class="sg-h3">Scale</h3>
+    <div class="sg-rows" data-typescale="--fs-h2 --fs-h3-lg --fs-h3 --fs-2xl --fs-xl --fs-lg --fs-body-plus --fs-body --fs-base-plus --fs-base --fs-md-plus --fs-md --fs-sm-plus --fs-sm --fs-xs-plus --fs-xs --fs-2xs --fs-3xs"></div>
+  </section>
+
+  <section class="sg-section" id="space">
+    <h2 class="sg-h2">Spacing</h2>
+    <p class="sg-note">A 4px scale: <code>--space-N</code> is N × 4px.</p>
+    <div class="sg-rows" data-spacing="--space-1 --space-2 --space-3 --space-4 --space-5 --space-6 --space-7 --space-8 --space-10 --space-12 --space-14 --space-16 --space-18 --space-20 --space-24 --space-30 --space-35"></div>
+  </section>
+
+  <section class="sg-section" id="radii">
+    <h2 class="sg-h2">Radii &amp; borders</h2>
+    <div class="sg-grid" data-radii="--radius-2xs --radius-xs --radius-s --radius-sm --radius-md --radius --radius-pill --radius-round"></div>
+    <h3 class="sg-h3">Borders</h3>
+    <div class="sg-rows">
+      <div><span class="sg-label">--border-rule</span><span style="display:block; border-top: var(--border-rule)"></span></div>
+      <div><span class="sg-label">--border-brass</span><span style="display:block; border-top: var(--border-brass)"></span></div>
+      <div><span class="sg-label">--border-dark</span><span style="display:block; height: 24px; background: var(--forest); border-top: var(--border-dark)"></span></div>
+    </div>
+  </section>
+
+  <section class="sg-section" id="shadows">
+    <h2 class="sg-h2">Shadows</h2>
+    <p class="sg-note">Named by role. Components use the theme-aware aliases <code>--elev-card</code> / <code>--elev-card-hover</code>; the rest keep explicit <code>-dark</code> twins for the dark theme rules.</p>
+    <div class="sg-grid" data-shadows="--elev-card --elev-card-hover --shadow-photo --shadow-panel --shadow-pill --shadow-fab --shadow-float --shadow-toast"></div>
+  </section>
+
+  <!-- ─── COMPONENTS ─── (each .sg-demo's markup is printed below it by the script) -->
+  <section class="sg-section" id="status-strip">
+    <h2 class="sg-h2">status-strip</h2>
+    <p class="sg-note">A terminal-style status line. Items are separated by hairlines; use <code>__key</code> / <code>__val</code> pairs, a live <code>__dot</code>, and <code>.is-up</code> / <code>.is-down</code> for changes. <code>.status-strip--band</code> sits on the green band.</p>
+    <h3 class="sg-h3">Default</h3>
+    <div class="sg-demo">
+<div class="status-strip">
+  <span class="status-strip__item"><span class="status-strip__dot" aria-hidden="true"></span><span class="status-strip__val">Open to roles</span></span>
+  <span class="status-strip__item"><span class="status-strip__key">Loc</span><span class="status-strip__val">New York, NY</span></span>
+  <span class="status-strip__item"><span class="status-strip__key">Grad</span><span class="status-strip__val">2027</span></span>
+  <span class="status-strip__item"><span class="status-strip__key">StackHacks</span><span class="is-up">▲ 600%</span></span>
+</div>
+    </div>
+    <pre class="sg-code"></pre>
+    <h3 class="sg-h3">On the band</h3>
+    <div class="sg-demo sg-demo--band">
+<div class="status-strip status-strip--band">
+  <span class="status-strip__item"><span class="status-strip__key">CPC</span><span class="status-strip__val">$353M</span></span>
+  <span class="status-strip__item"><span class="status-strip__key">HackMIT</span><span class="status-strip__val">Top 10%</span></span>
+  <span class="status-strip__item"><span class="status-strip__key">LNTH PT</span><span class="status-strip__val">$130.00</span></span>
+  <span class="status-strip__item"><span class="status-strip__key">Members</span><span class="is-up">▲ 600%</span></span>
+</div>
+    </div>
+    <pre class="sg-code"></pre>
+  </section>
+
+  <section class="sg-section" id="stat-block">
+    <h2 class="sg-h2">stat-block</h2>
+    <p class="sg-note">One figure: a mono label, serif numerals (with an optional <code>__unit</code>), and a mono footnote. Group them in <code>.stat-row</code>.</p>
+    <div class="sg-demo">
+<div class="stat-row">
+  <div class="stat-block">
+    <span class="stat-block__label">Portfolio monitored</span>
+    <span class="stat-block__value">$353<span class="stat-block__unit">M</span></span>
+    <span class="stat-block__meta">10,000+ units · CPC</span>
+  </div>
+  <div class="stat-block">
+    <span class="stat-block__label">Membership growth</span>
+    <span class="stat-block__value">600<span class="stat-block__unit">%</span></span>
+    <span class="stat-block__meta is-up">▲ StackHacks</span>
+  </div>
+  <div class="stat-block">
+    <span class="stat-block__label">HackMIT acceptance</span>
+    <span class="stat-block__value">Top 10<span class="stat-block__unit">%</span></span>
+    <span class="stat-block__meta">5,000+ applicants</span>
+  </div>
+</div>
+    </div>
+    <pre class="sg-code"></pre>
+  </section>
+
+  <section class="sg-section" id="card">
+    <h2 class="sg-h2">card</h2>
+    <p class="sg-note">A raised surface: cream on the light page, deep green on the dark one. Parts: <code>__eyebrow</code>, <code>__title</code>, <code>__body</code>, <code>__foot</code>. <code>.card--interactive</code> lifts on hover; <code>.card--flat</code> is the open, ruled version.</p>
+    <div class="sg-demo">
+<div class="sg-cards">
+  <article class="card card--interactive">
+    <span class="card__eyebrow">Hackathon · 2025</span>
+    <h3 class="card__title">Prosperity</h3>
+    <p class="card__body">Full-stack financial planning platform built in 24 hours at MIT.</p>
+    <div class="card__foot tag-list"><span class="tag-chip">Python</span><span class="tag-chip">JavaScript</span></div>
+  </article>
+  <article class="card card--flat">
+    <span class="card__eyebrow">Flat variant</span>
+    <h3 class="card__title">Equity Research</h3>
+    <p class="card__body">BUY recommendation on LNTH with a $130.00 price target.</p>
+  </article>
+</div>
+    </div>
+    <pre class="sg-code"></pre>
+  </section>
+
+  <section class="sg-section" id="tag-chip">
+    <h2 class="sg-h2">tag-chip</h2>
+    <p class="sg-note">A small mono label in a hairline pill. Variants: <code>--accent</code>, <code>--solid</code>, <code>--up</code>, <code>--down</code>. Group them in <code>.tag-list</code>.</p>
+    <div class="sg-demo">
+<div class="tag-list">
+  <span class="tag-chip">DSCR analysis</span>
+  <span class="tag-chip tag-chip--accent">Asset management</span>
+  <span class="tag-chip tag-chip--solid">Featured</span>
+  <span class="tag-chip tag-chip--up">▲ 600%</span>
+  <span class="tag-chip tag-chip--down">▼ 14%</span>
+</div>
+    </div>
+    <pre class="sg-code"></pre>
+  </section>
+
+  <section class="sg-section" id="section-header">
+    <h2 class="sg-h2">section-header</h2>
+    <p class="sg-note">Use a <code>&lt;div&gt;</code>, not <code>&lt;header&gt;</code> (the site's header rules apply to every <code>&lt;header&gt;</code>). A mono index line, the serif title, an optional sub, and a faint watermark word (<code>__ghost</code>, kept <code>aria-hidden</code> so screen readers skip it). It can hold the site's existing ornament divider (<code>.sec-divider</code>). <code>--left</code> aligns it left.</p>
+    <h3 class="sg-h3">Centred</h3>
+    <div class="sg-demo">
+<div class="section-header">
+  <span class="section-header__ghost" aria-hidden="true">Experience</span>
+  <span class="section-header__index">02 / Experience</span>
+  <h2 class="section-header__title">Professional Experience</h2>
+  <div class="sec-divider" aria-hidden="true"><svg viewBox="0 0 56 14" width="56" height="14" focusable="false"><path d="M4 8 16 5 28 8 40 5 52 8"/><circle cx="4" cy="8" r="1.3"/><circle cx="16" cy="5" r="1.5"/><circle cx="28" cy="8" r="2.4"/><circle cx="40" cy="5" r="1.5"/><circle cx="52" cy="8" r="1.3"/></svg></div>
+  <p class="section-header__sub">Asset management, private equity and building a student organization.</p>
+</div>
+    </div>
+    <pre class="sg-code"></pre>
+    <h3 class="sg-h3">Left-aligned</h3>
+    <div class="sg-demo">
+<div class="section-header section-header--left">
+  <span class="section-header__ghost" aria-hidden="true">Projects</span>
+  <span class="section-header__index">04 / Projects</span>
+  <h2 class="section-header__title">Featured Projects</h2>
+</div>
+    </div>
+    <pre class="sg-code"></pre>
+  </section>
+
+</main>
+
+<script>
+(function () {
+  var root = document.documentElement, btn = document.getElementById('sgTheme');
+  function label() { btn.textContent = 'Theme: ' + (root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'); }
+  btn.addEventListener('click', function () {
+    var dark = root.getAttribute('data-theme') !== 'dark';
+    if (dark) root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
+    try { localStorage.setItem('apTheme', dark ? 'dark' : 'light'); } catch (e) {}
+    label(); refresh();
+  });
+  label();
+
+  var cs = function (name) { return getComputedStyle(document.body).getPropertyValue(name).trim(); };
+  var list = function (el, attr) { return el.getAttribute(attr).split(/\s+/); };
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  // Swatches, scales, radii and shadows, drawn from the live token values
+  function refresh() {
+    document.querySelectorAll('[data-swatches]').forEach(function (box) {
+      box.textContent = '';
+      list(box, 'data-swatches').forEach(function (t) {
+        var s = el('div', 'sg-swatch'), chip = el('i'), cap = el('div', null, t);
+        chip.style.background = 'var(' + t + ')'; cap.appendChild(el('span', null, cs(t)));
+        s.append(chip, cap); box.appendChild(s);
+      });
+    });
+    document.querySelectorAll('[data-typescale]').forEach(function (box) {
+      box.textContent = '';
+      list(box, 'data-typescale').forEach(function (t) {
+        var row = el('div'), lab = el('span', 'sg-label', t + ' · ' + cs(t)), sample = el('span', null, 'Finance meets AI · $353M');
+        sample.style.cssText = 'font-size: var(' + t + '); line-height: 1.25; color: var(--page-ink); font-family: ' + (/h2|h3/.test(t) ? 'var(--font-display); font-weight: 600' : 'var(--font-body)');
+        row.append(lab, sample); box.appendChild(row);
+      });
+    });
+    document.querySelectorAll('[data-spacing]').forEach(function (box) {
+      box.textContent = '';
+      list(box, 'data-spacing').forEach(function (t) {
+        var row = el('div'), bar = el('span', 'sg-bar');
+        bar.style.width = 'var(' + t + ')'; row.append(el('span', 'sg-label', t + ' · ' + cs(t)), bar); box.appendChild(row);
+      });
+    });
+    document.querySelectorAll('[data-radii]').forEach(function (box) {
+      box.textContent = '';
+      list(box, 'data-radii').forEach(function (t) {
+        var s = el('div'), shape = el('div', 'sg-radius');
+        shape.style.borderRadius = 'var(' + t + ')'; s.append(shape, el('div', 'sg-label', t + ' · ' + cs(t))); box.appendChild(s);
+      });
+    });
+    document.querySelectorAll('[data-shadows]').forEach(function (box) {
+      box.textContent = '';
+      list(box, 'data-shadows').forEach(function (t) {
+        var s = el('div'), shape = el('div', 'sg-shadow');
+        shape.style.boxShadow = 'var(' + t + ')'; s.append(shape, el('div', 'sg-label', t)); box.appendChild(s);
+      });
+    });
+  }
+  refresh();
+
+  // Each demo's markup, printed in the code block that follows it
+  document.querySelectorAll('.sg-demo').forEach(function (demo) {
+    var pre = demo.nextElementSibling;
+    if (pre && pre.classList.contains('sg-code')) pre.textContent = demo.innerHTML.trim().replace(/<svg[\s\S]*?<\/svg>/g, '<svg>…</svg>');
+  });
+})();
+</script>
+</body>
+</html>
