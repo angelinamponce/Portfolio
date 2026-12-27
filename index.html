@@ -60,7 +60,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="Assets/css/site.css?v=126">
+  <link rel="stylesheet" href="Assets/css/site.css?v=138">
   <style>
     /* fragment URLs resolve against the stylesheet's location, so this one stays with the SVG filter it points at */
     .gpa-dot { filter: url(#glow); }
@@ -244,6 +244,11 @@
       <div class="hero-btns hero-enter hero-enter-5">
         <a href="Angelina%20Ponce%20Resume.pdf" download="Angelina-Ponce-Resume.pdf" class="btn-mag btn-primary-mag">↓ Download Resume</a>
         <a href="#contact" class="btn-mag btn-ghost-mag">Let's Connect →</a>
+        <ul class="hero-social" aria-label="Find me online">
+          <li><a class="hero-social-link" href="https://www.linkedin.com/in/angelina-ponce" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)" title="LinkedIn"><svg class="i" aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
+          <li><a class="hero-social-link" href="https://github.com/angelinamponce" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)" title="GitHub"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg></a></li>
+          <li><a class="hero-social-link" href="mailto:angelinaponce163@gmail.com" aria-label="Email angelinaponce163@gmail.com" title="Email"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg></a></li>
+        </ul>
       </div>
     </div>
   </div>
@@ -413,99 +418,104 @@
   <div class="ticker-viewport"><div class="ticker-track"><ul class="ticker-set"></ul></div></div>
 </section>
 
-<section class="section exp-section" id="experience">
+<section class="section exp-section xp-section" id="experience">
   <div class="container">
     <div class="sec-head reveal">
       <h2 class="section-title">Professional Experience</h2>
       <div class="sec-divider" aria-hidden="true"><svg viewBox="0 0 56 14" width="56" height="14" focusable="false"><path d="M4 8 16 5 28 8 40 5 52 8"/><circle cx="4" cy="8" r="1.3"/><circle cx="16" cy="5" r="1.5"/><circle cx="28" cy="8" r="2.4"/><circle cx="40" cy="5" r="1.5"/><circle cx="52" cy="8" r="1.3"/></svg></div>
     </div>
-    <div class="timeline">
-      <div class="timeline-progress" aria-hidden="true"></div>
-
-      <div class="timeline-item reveal reveal-delay-1" id="exp-cpc">
-        <div class="timeline-dot"></div>
-        <div class="exp-card">
-          <div class="exp-header">
-            <div class="exp-title">
-              <h3>Asset Management Summer Analyst</h3>
-              <p class="exp-company"><a href="https://communityp.com" target="_blank" rel="noopener" aria-label="Community Preservation Corporation website (opens in a new tab)">Community Preservation <span class="nowrap">Corporation <svg class="i" aria-hidden="true"><use href="#i-external-link"/></svg></span></a></p>
-              <p class="exp-location">New York, NY</p>
-              <button type="button" class="exp-photo" style="--pos: 35%" aria-label="View larger: Angelina Ponce in front of the illuminated CPC logo at Community Preservation Corporation"><span class="exp-photo-clip"><img src="Assets/img/cpc-internship-640.jpg" width="640" height="526" loading="lazy" decoding="async" data-full="Assets/img/cpc-internship-1600.jpg" alt="Angelina Ponce in front of the illuminated CPC logo at Community Preservation Corporation"><span class="exp-photo-zoom" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg>Enlarge</span></span></button>
-            </div>
-            <div class="exp-date">Summer 2026</div>
-          </div>
-          <ul class="exp-bullets">
-            <li>Monitored a $353M portfolio of 10,000+ units in CPC's residential real estate non-agency sector, conducting rigorous monthly DSCR analysis and watchlist tracking to proactively flag at-risk loans and support credit risk mitigation efforts</li>
-            <li>Supported asset management for CPC's $5.9B Community Stabilization Partners portfolio, contributing to compliance reviews and property inspections across 35,000+ rent-regulated units while liaising with borrowers and ensuring investor satisfaction</li>
-          </ul>
-        </div>
+    <!-- Timeline: a sticky rail on the left (year, counter, progress, organization; filled by the Experience script below)
+         and the roles on a vertical line on the right. Each .xp-item's data-year / data-org feed the rail. -->
+    <div class="xp" id="xpTimeline">
+      <div class="xp-rail" aria-hidden="true">
+        <p class="xp-rail-year" id="xpYear">2026</p>
+        <p class="xp-rail-count"><span id="xpIndex">01</span> / <span id="xpTotal">05</span></p>
+        <div class="xp-rail-bar"><span class="xp-rail-fill" id="xpBar"></span></div>
+        <p class="xp-rail-org" id="xpOrg">Community Preservation Corporation</p>
       </div>
 
-      <div class="timeline-item reveal reveal-delay-2" id="exp-brightshore">
-        <div class="timeline-dot"></div>
-        <div class="exp-card">
-          <div class="exp-header">
-            <div class="exp-title">
-              <h3>Private Equity Summer Analyst</h3>
-              <p class="exp-company"><a href="https://brightshore.com" target="_blank" rel="noopener" aria-label="Brightshore Capital website (opens in a new tab)">Brightshore <span class="nowrap">Capital <svg class="i" aria-hidden="true"><use href="#i-external-link"/></svg></span></a> (formerly GTIS Partners)</p>
-              <p class="exp-location">New York, NY</p>
-              <button type="button" class="exp-photo" style="--pos: 28%" aria-label="View larger: Angelina Ponce beside the GTIS Partners sign at the firm's office"><span class="exp-photo-clip"><img src="Assets/img/gtis-internship-640.jpg" width="640" height="562" loading="lazy" decoding="async" data-full="Assets/img/gtis-internship-1150.jpg" alt="Angelina Ponce beside the GTIS Partners sign at the firm's office"><span class="exp-photo-zoom" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg>Enlarge</span></span></button>
-            </div>
-            <div class="exp-date">Summer 2025</div>
-          </div>
-          <ul class="exp-bullets">
-            <li>Organized and categorized deal pipeline with Opportunity Zone classifications to streamline investment sourcing and enhance portfolio diversification strategies</li>
-            <li>Conducted comprehensive Microsoft licensing analysis across Brightshore Capital in collaboration with vendors, optimizing enterprise agreements and projecting approximately 15% cost savings</li>
-            <li>Mentored by 10+ senior leaders, including Head of Asset Management, Head of Investor Relations, and Head of Fund Finance on analytical methodologies and workflow optimization</li>
-          </ul>
-        </div>
-      </div>
+      <div class="xp-list">
+        <span class="xp-line" aria-hidden="true"><span class="xp-line-fill"></span></span>
 
-      <div class="timeline-item reveal reveal-delay-3" id="exp-stackhacks">
-        <div class="timeline-dot"></div>
-        <div class="exp-card">
-          <div class="exp-header">
-            <div class="exp-title">
-              <h3>President &amp; Co-Founder</h3>
-              <p class="exp-company"><a href="https://stackhacksbu.com/" target="_blank" rel="noopener noreferrer" aria-label="StackHacks (opens in a new tab)">StackHacks <svg class="i" aria-hidden="true"><use href="#i-external-link"/></svg></a></p>
-              <p class="exp-location">Binghamton University</p>
-              <button type="button" class="exp-photo" style="--pos: 42%" aria-label="View larger: Angelina Ponce with the StackHacks executive board at the end-of-year banquet"><span class="exp-photo-clip"><img src="Assets/img/stackhacks-leadership-640.jpg" width="640" height="448" loading="lazy" decoding="async" data-full="Assets/img/stackhacks-leadership-1241.jpg" alt="Angelina Ponce with the StackHacks executive board at the end-of-year banquet"><span class="exp-photo-zoom" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg>Enlarge</span></span></button>
-            </div>
-            <div class="exp-date">2024 – Present</div>
+        <article class="xp-item reveal" id="exp-cpc" data-year="2026" data-org="Community Preservation Corporation">
+          <span class="xp-dot" aria-hidden="true"></span>
+          <p class="xp-meta"><span class="xp-date">Summer 2026</span><span class="xp-cat">Asset Management</span></p>
+          <h3 class="xp-org-name"><a href="https://communityp.com" target="_blank" rel="noopener" aria-label="Community Preservation Corporation website (opens in a new tab)">Community Preservation <span class="nowrap">Corporation <svg class="i" aria-hidden="true"><use href="#i-external-link"/></svg></span></a></h3>
+          <p class="xp-role">Asset Management Summer Analyst</p>
+          <p class="xp-loc">New York, NY</p>
+          <div class="xp-body">
+            <ul class="xp-bullets">
+              <li>Monitored a $353M portfolio of 10,000+ units in CPC's residential real estate non-agency sector, conducting rigorous monthly DSCR analysis and watchlist tracking to proactively flag at-risk loans and support credit risk mitigation efforts</li>
+              <li>Supported asset management for CPC's $5.9B Community Stabilization Partners portfolio, contributing to compliance reviews and property inspections across 35,000+ rent-regulated units while liaising with borrowers and ensuring investor satisfaction</li>
+            </ul>
+            <button type="button" class="exp-photo" style="--pos: 35%" aria-label="View larger: Angelina Ponce in front of the illuminated CPC logo at Community Preservation Corporation"><span class="exp-photo-clip"><img src="Assets/img/cpc-internship-640.jpg" width="640" height="526" loading="lazy" decoding="async" data-full="Assets/img/cpc-internship-1600.jpg" alt="Angelina Ponce in front of the illuminated CPC logo at Community Preservation Corporation"><span class="exp-photo-zoom" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg>Enlarge</span></span></button>
           </div>
-          <ul class="exp-bullets">
-            <li>Scaled software engineering organization through strategic recruitment and engagement initiatives, achieving 600% membership growth</li>
-            <li>Manage 10-member executive board and oversee four project tracks (AI, Cybersecurity, Web Dev, Recreating Apps), coordinating deliverables and mentoring development</li>
-            <li>Partner with COO, CIO, and CTO to manage Spring 2026 internship program including structured mentorship, technical interviews, and cross-functional team placements</li>
-            <li>Coordinate technical workshops, networking events, and faculty/alumni partnerships to expand campus presence and professional development opportunities</li>
-          </ul>
-        </div>
-      </div>
+          <ul class="xp-skills" aria-label="Skills"><li>DSCR Analysis</li><li>Credit Risk</li><li>Compliance</li></ul>
+        </article>
 
-      <div class="exp-earlier reveal" role="group" aria-labelledby="earlierTitle">
-        <h3 class="exp-earlier-label" id="earlierTitle">Earlier Experience</h3>
-        <div class="exp-earlier-row">
-          <p class="exp-earlier-year">2024</p>
-          <div class="exp-earlier-body">
+        <article class="xp-item reveal" id="exp-brightshore" data-year="2025" data-org="Brightshore Capital">
+          <span class="xp-dot" aria-hidden="true"></span>
+          <p class="xp-meta"><span class="xp-date">Summer 2025</span><span class="xp-cat">Private Equity</span></p>
+          <h3 class="xp-org-name"><a href="https://brightshore.com" target="_blank" rel="noopener" aria-label="Brightshore Capital website (opens in a new tab)">Brightshore <span class="nowrap">Capital <svg class="i" aria-hidden="true"><use href="#i-external-link"/></svg></span></a> <span class="xp-org-note">(formerly GTIS Partners)</span></h3>
+          <p class="xp-role">Private Equity Summer Analyst</p>
+          <p class="xp-loc">New York, NY</p>
+          <div class="xp-body">
+            <ul class="xp-bullets">
+              <li>Organized and categorized deal pipeline with Opportunity Zone classifications to streamline investment sourcing and enhance portfolio diversification strategies</li>
+              <li>Conducted comprehensive Microsoft licensing analysis across Brightshore Capital in collaboration with vendors, optimizing enterprise agreements and projecting approximately 15% cost savings</li>
+              <li>Mentored by 10+ senior leaders, including Head of Asset Management, Head of Investor Relations, and Head of Fund Finance on analytical methodologies and workflow optimization</li>
+            </ul>
+            <button type="button" class="exp-photo" style="--pos: 28%" aria-label="View larger: Angelina Ponce beside the GTIS Partners sign at the firm's office"><span class="exp-photo-clip"><img src="Assets/img/gtis-internship-640.jpg" width="640" height="562" loading="lazy" decoding="async" data-full="Assets/img/gtis-internship-1150.jpg" alt="Angelina Ponce beside the GTIS Partners sign at the firm's office"><span class="exp-photo-zoom" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg>Enlarge</span></span></button>
+          </div>
+          <ul class="xp-skills" aria-label="Skills"><li>Deal Sourcing</li><li>Cost Analysis</li><li>Opportunity Zones</li></ul>
+        </article>
+
+        <article class="xp-item reveal" id="exp-stackhacks" data-year="2024" data-org="StackHacks">
+          <span class="xp-dot" aria-hidden="true"></span>
+          <p class="xp-meta"><span class="xp-date">2024 – Present</span><span class="xp-cat">Leadership</span></p>
+          <h3 class="xp-org-name"><a href="https://stackhacksbu.com/" target="_blank" rel="noopener noreferrer" aria-label="StackHacks (opens in a new tab)">StackHacks <svg class="i" aria-hidden="true"><use href="#i-external-link"/></svg></a></h3>
+          <p class="xp-role">President &amp; Co-Founder</p>
+          <p class="xp-loc">Binghamton University</p>
+          <div class="xp-body">
+            <ul class="xp-bullets">
+              <li>Scaled software engineering organization through strategic recruitment and engagement initiatives, achieving 600% membership growth</li>
+              <li>Manage 10-member executive board and oversee four project tracks (AI, Cybersecurity, Web Dev, Recreating Apps), coordinating deliverables and mentoring development</li>
+              <li>Partner with COO, CIO, and CTO to manage Spring 2026 internship program including structured mentorship, technical interviews, and cross-functional team placements</li>
+              <li>Coordinate technical workshops, networking events, and faculty/alumni partnerships to expand campus presence and professional development opportunities</li>
+            </ul>
+            <button type="button" class="exp-photo" style="--pos: 42%" aria-label="View larger: Angelina Ponce with the StackHacks executive board at the end-of-year banquet"><span class="exp-photo-clip"><img src="Assets/img/stackhacks-leadership-640.jpg" width="640" height="448" loading="lazy" decoding="async" data-full="Assets/img/stackhacks-leadership-1241.jpg" alt="Angelina Ponce with the StackHacks executive board at the end-of-year banquet"><span class="exp-photo-zoom" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg>Enlarge</span></span></button>
+          </div>
+          <ul class="xp-skills" aria-label="Skills"><li>Recruitment</li><li>Team Management</li><li>Mentorship</li></ul>
+        </article>
+
+        <h3 class="xp-earlier-label" id="earlierTitle">Earlier Experience</h3>
+
+        <article class="xp-item xp-item--compact reveal" data-year="2024" data-org="Pathways of Greenwich">
+          <span class="xp-dot" aria-hidden="true"></span>
+          <p class="xp-meta"><span class="xp-date">2024</span><span class="xp-cat">Client Services</span></p>
+          <div class="xp-compact">
             <span class="exp-earlier-logo"><img src="Assets/pathways-logo.png" width="160" height="81" loading="lazy" decoding="async" alt="Pathways logo"></span>
-            <div class="exp-earlier-text">
-              <p class="exp-earlier-role">Summer Intern, Pathways of Greenwich, CT</p>
-              <p class="exp-earlier-desc">Applied behavioral research and psychological principles to improve client engagement and support client independence.</p>
+            <div>
+              <h4 class="xp-org-name" id="exp-pathways-org">Pathways of Greenwich, CT</h4>
+              <p class="xp-role">Summer Intern</p>
+              <p class="xp-desc">Applied behavioral research and psychological principles to improve client engagement and support client independence.</p>
             </div>
           </div>
-        </div>
-        <div class="exp-earlier-row">
-          <p class="exp-earlier-year">2023</p>
-          <div class="exp-earlier-body">
-            <span class="exp-earlier-logo"><img src="Assets/greenwich-seal.png" width="160" height="156" loading="lazy" decoding="async" alt="Seal of the Town of Greenwich, Connecticut"></span>
-            <div class="exp-earlier-text">
-              <p class="exp-earlier-role">Intern, Office of the First Selectman, Town of Greenwich, CT</p>
-              <p class="exp-earlier-desc">Assisted the First Selectman and drove Latino community outreach for a municipal re-election campaign, strengthening voter engagement and turnout.</p>
-            </div>
-          </div>
-        </div>
-      </div>
+        </article>
 
+        <article class="xp-item xp-item--compact reveal" data-year="2023" data-org="Town of Greenwich">
+          <span class="xp-dot" aria-hidden="true"></span>
+          <p class="xp-meta"><span class="xp-date">2023</span><span class="xp-cat">Government</span></p>
+          <div class="xp-compact">
+            <span class="exp-earlier-logo"><img src="Assets/greenwich-seal.png" width="160" height="156" loading="lazy" decoding="async" alt="Seal of the Town of Greenwich, Connecticut"></span>
+            <div>
+              <h4 class="xp-org-name" id="exp-greenwich-org">Office of the First Selectman, Town of Greenwich, CT</h4>
+              <p class="xp-role">Intern</p>
+              <p class="xp-desc">Assisted the First Selectman and drove Latino community outreach for a municipal re-election campaign, strengthening voter engagement and turnout.</p>
+            </div>
+          </div>
+        </article>
+      </div>
     </div>
   </div>
 </section>
@@ -534,64 +544,61 @@
       <h2 class="section-title">Featured Projects</h2>
       <div class="sec-divider" aria-hidden="true"><svg viewBox="0 0 56 14" width="56" height="14" focusable="false"><path d="M4 8 16 5 28 8 40 5 52 8"/><circle cx="4" cy="8" r="1.3"/><circle cx="16" cy="5" r="1.5"/><circle cx="28" cy="8" r="2.4"/><circle cx="40" cy="5" r="1.5"/><circle cx="52" cy="8" r="1.3"/></svg></div>
     </div>
-    <div class="filter-tabs reveal reveal-delay-1">
-      <button class="filter-tab active" data-filter="all">All</button>
-      <button class="filter-tab" data-filter="finance">Finance</button>
-      <button class="filter-tab" data-filter="tech">Tech</button>
-      <button class="filter-tab" data-filter="research">Research</button>
-      <button class="filter-tab" data-filter="strategy">Strategy</button>
+    <div class="filter-tabs reveal reveal-delay-1" role="group" aria-label="Filter projects by category">
+      <button type="button" class="filter-tab active" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="filter-tab" data-filter="finance" aria-pressed="false">Finance</button>
+      <button type="button" class="filter-tab" data-filter="tech" aria-pressed="false">Tech</button>
+      <button type="button" class="filter-tab" data-filter="research" aria-pressed="false">Research</button>
+      <button type="button" class="filter-tab" data-filter="strategy" aria-pressed="false">Strategy</button>
     </div>
     <div class="filter-note" id="filterNote" hidden>
       <span>Projects using <strong id="filterNoteSkill"></strong></span>
       <button type="button" class="filter-note-clear" id="filterNoteClear">Clear <svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
-    <!-- Showcase: filled by the script from the project rows below (hidden without JavaScript, when only the rows show) -->
-    <div class="project-showcase reveal reveal-delay-1" id="projectShowcase" aria-roledescription="carousel" aria-label="Featured project" hidden>
-      <div class="showcase-frame">
-        <button type="button" class="showcase-arrow showcase-prev" id="showcasePrev" aria-label="Previous project"><svg class="i" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
-        <div class="showcase-stage" id="showcaseStage">
-          <button type="button" class="showcase-shot" id="showcaseShot" aria-haspopup="dialog"><img id="showcaseImg" alt="" decoding="async"><span class="project-chip" id="showcaseChip"></span></button>
-          <div class="showcase-body">
-            <h3 class="showcase-title" id="showcaseTitle"></h3>
-            <p class="project-meta" id="showcaseMeta"></p>
-            <p class="showcase-desc" id="showcaseDesc"></p>
-            <div class="project-tags" id="showcaseTags"></div>
-            <button type="button" class="showcase-more" id="showcaseMore" aria-haspopup="dialog">View details <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
-          </div>
+    <!-- Project cards. The arrow button (and a click anywhere on the card outside its links) opens the project modal, which
+         reads the card: title, meta, tags, the hidden .project-shot image and .project-icon, data-github / data-demo / data-report,
+         and the #story-<id> template below. The outcome line (.project-chip) is one fact already in the project's write-up. -->
+    <div class="projects-grid" id="projectsGrid">
+      <article class="project-card" data-cat="tech finance" data-id="prosperity" data-github="https://github.com/angelinamponce/Prosperity" data-demo="https://angelinamponce.github.io/Prosperity/">
+        <span class="pc-initial" aria-hidden="true">P</span>
+        <div class="pc-top">
+          <div class="pc-index"><span class="pc-num">01</span><span class="pc-cat">Tech / Finance</span></div>
+          <button type="button" class="pc-open" aria-haspopup="dialog" aria-label="View details: Prosperity"><svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
         </div>
-        <button type="button" class="showcase-arrow showcase-next" id="showcaseNext" aria-label="Next project"><svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
-      </div>
-      <div class="showcase-nav">
-        <span class="showcase-count" id="showcaseCount" aria-hidden="true"></span>
-        <div class="showcase-dots" id="showcaseDots" role="group" aria-label="Choose a project"></div>
-      </div>
-      <p class="sr-only" id="showcaseLive" aria-live="polite"></p>
-    </div>
-    <div class="projects-grid">
-      <div class="project-card reveal reveal-delay-1" data-cat="tech finance" data-id="prosperity" data-github="https://github.com/angelinamponce/Prosperity" data-demo="https://angelinamponce.github.io/Prosperity/" tabindex="0" role="button" aria-label="Prosperity: show in the featured showcase">
-        <div class="project-shot" data-shot-pos="top"><img src="Assets/img/prosperity.jpg" width="1600" height="921" loading="lazy" decoding="async" alt="Screenshot of Prosperity"><span class="project-chip">Built in 24 hours</span></div>
-        <div class="project-icon"><svg class="i" aria-hidden="true"><use href="#i-sprout"/></svg></div>
         <h3>Prosperity</h3>
         <p class="project-meta">HackMIT 2025 · Financial Literacy Platform</p>
+        <span class="project-chip">Built in 24 hours</span>
         <p>Full-stack financial planning platform built in 24 hours at MIT. Analyzes 20+ personal finance data points with real-time modeling, personalized insights, and 5+ interactive visualizations including cash flow waterfalls and compound growth charts.</p>
         <div class="project-tags"><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">React</span><span class="tag">Financial APIs</span></div>
-        <span class="project-more" aria-hidden="true">View details <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
-      </div>
-      <div class="project-card reveal reveal-delay-5" data-cat="tech research" data-id="promptforward" data-github="https://github.com/some-kim/PromptForward" tabindex="0" role="button" aria-label="PromptForward: show in the featured showcase">
-        <div class="project-shot" data-shot-pos="top"><img src="Assets/img/promptforward.png" width="1314" height="874" loading="lazy" decoding="async" alt="Screenshot of PromptForward"><span class="project-chip">HackMIT 2026</span></div>
-        <div class="project-icon"><svg class="i" aria-hidden="true"><use href="#i-book-open"/></svg></div>
+        <div class="pc-links"><a href="https://github.com/angelinamponce/Prosperity" target="_blank" rel="noopener" aria-label="Prosperity on GitHub (opens in a new tab)">GitHub <svg class="i" aria-hidden="true"><use href="#i-external-link"/></svg></a><a href="https://angelinamponce.github.io/Prosperity/" target="_blank" rel="noopener" aria-label="Prosperity live site (opens in a new tab)">Live site <svg class="i" aria-hidden="true"><use href="#i-external-link"/></svg></a></div>
+        <div class="project-shot" data-shot-pos="top" hidden><img src="Assets/img/prosperity.jpg" width="1600" height="921" loading="lazy" decoding="async" alt="Screenshot of Prosperity"></div>
+        <div class="project-icon" hidden><svg class="i" aria-hidden="true"><use href="#i-sprout"/></svg></div>
+      </article>
+      <article class="project-card" data-cat="tech research" data-id="promptforward" data-github="https://github.com/some-kim/PromptForward">
+        <span class="pc-initial" aria-hidden="true">P</span>
+        <div class="pc-top">
+          <div class="pc-index"><span class="pc-num">02</span><span class="pc-cat">Tech / Research</span></div>
+          <button type="button" class="pc-open" aria-haspopup="dialog" aria-label="View details: PromptForward"><svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+        </div>
         <h3>PromptForward</h3>
         <p class="project-meta">HackMIT 2026 · AI Literacy Platform</p>
+        <span class="project-chip">HackMIT 2026</span>
         <p>AI literacy platform that teaches prompt engineering through two modes. Training Mode helps professionals and college students build real prompting skill. Game Mode is a 1v1 party game where players race to recreate images with one prompt each. Every prompt is scored on efficiency, rewarding clear prompts with fewer tokens and fewer wasted generations.</p>
         <!-- TODO: add tech-stack tags (e.g. React, Python) once confirmed, and add promptforward to the matching skill chips' data-projects -->
         <div class="project-tags"><span class="tag">AI Literacy</span><span class="tag">Prompt Engineering</span><span class="tag">Gamification</span></div>
-        <span class="project-more" aria-hidden="true">View details <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
-      </div>
-      <div class="project-card reveal reveal-delay-2" data-cat="research tech" data-id="polyhedge" data-github="https://github.com/janesanjana4/PolyHedge" data-demo="https://devpost.com/software/polyhedge-alpha-engine-for-prediction-markets" tabindex="0" role="button" aria-label="PolyHedge: show in the featured showcase">
-        <div class="project-shot" data-shot-pos="top"><img src="Assets/img/polyhedge.jpg" width="1600" height="1035" loading="lazy" decoding="async" alt="Screenshot of PolyHedge"><span class="project-chip">YHack finalist</span></div>
-        <div class="project-icon"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg></div>
+        <div class="pc-links"><a href="https://github.com/some-kim/PromptForward" target="_blank" rel="noopener" aria-label="PromptForward on GitHub (opens in a new tab)">GitHub <svg class="i" aria-hidden="true"><use href="#i-external-link"/></svg></a></div>
+        <div class="project-shot" data-shot-pos="top" hidden><img src="Assets/img/promptforward.png" width="1314" height="874" loading="lazy" decoding="async" alt="Screenshot of PromptForward"></div>
+        <div class="project-icon" hidden><svg class="i" aria-hidden="true"><use href="#i-book-open"/></svg></div>
+      </article>
+      <article class="project-card" data-cat="research tech" data-id="polyhedge" data-github="https://github.com/janesanjana4/PolyHedge" data-demo="https://devpost.com/software/polyhedge-alpha-engine-for-prediction-markets">
+        <span class="pc-initial" aria-hidden="true">P</span>
+        <div class="pc-top">
+          <div class="pc-index"><span class="pc-num">03</span><span class="pc-cat">Research / Tech</span></div>
+          <button type="button" class="pc-open" aria-haspopup="dialog" aria-label="View details: PolyHedge"><svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+        </div>
         <h3>PolyHedge</h3>
         <p class="project-meta">YHack 2026 · Prediction Markets & AI</p>
+        <span class="project-chip">YHack finalist</span>
         <p>Full-stack prediction markets platform built with React/Vite and a Node.js backend, integrating the Polymarket API for live market data and K2 Think V2 via the Lava endpoint for AI-powered position analysis. Hex was used for real-time data pipelines and analytics. Selected for in-person main-track live judging finals across five sponsor tracks.</p>
         <div class="project-tags">
           <span class="tag">React / Vite</span>
@@ -600,35 +607,52 @@
           <span class="tag">Hex</span>
           <span class="tag">K2 Think V2</span>
         </div>
-        <span class="project-more" aria-hidden="true">View details <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
-      </div>
-      <div class="project-card reveal reveal-delay-3" data-cat="finance research" data-id="equity" tabindex="0" role="button" aria-label="Equity Research Analysis: show in the featured showcase">
-        <div class="project-shot" data-shot-pos="left-top"><img src="Assets/img/equity-lnth.png" width="1600" height="898" loading="lazy" decoding="async" alt="Cover slide of the Lantheus (NASDAQ: LNTH) equity research report"><span class="project-chip">BUY · $130 target</span></div>
-        <div class="project-icon"><svg class="i" aria-hidden="true"><use href="#i-trending-up"/></svg></div>
+        <div class="pc-links"><a href="https://github.com/janesanjana4/PolyHedge" target="_blank" rel="noopener" aria-label="PolyHedge on GitHub (opens in a new tab)">GitHub <svg class="i" aria-hidden="true"><use href="#i-external-link"/></svg></a><a href="https://devpost.com/software/polyhedge-alpha-engine-for-prediction-markets" target="_blank" rel="noopener" aria-label="PolyHedge on Devpost (opens in a new tab)">Devpost <svg class="i" aria-hidden="true"><use href="#i-external-link"/></svg></a></div>
+        <div class="project-shot" data-shot-pos="top" hidden><img src="Assets/img/polyhedge.jpg" width="1600" height="1035" loading="lazy" decoding="async" alt="Screenshot of PolyHedge"></div>
+        <div class="project-icon" hidden><svg class="i" aria-hidden="true"><use href="#i-target"/></svg></div>
+      </article>
+      <article class="project-card" data-cat="finance research" data-id="equity">
+        <span class="pc-initial" aria-hidden="true">E</span>
+        <div class="pc-top">
+          <div class="pc-index"><span class="pc-num">04</span><span class="pc-cat">Finance / Research</span></div>
+          <button type="button" class="pc-open" aria-haspopup="dialog" aria-label="View details: Equity Research Analysis"><svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+        </div>
         <h3>Equity Research Analysis</h3>
         <p class="project-meta">Barclays Equity Research Case Competition · Vestal, NY · Jan–Apr 2026</p>
+        <span class="project-chip">BUY · $130 target</span>
         <p>Competitor. Spearheaded equity research coverage for Lantheus Holdings (NASDAQ: LNTH) with an evidence-backed BUY recommendation. Built detailed analytical models incorporating WACC calculations (9.8%), revenue projections through 2028, and beta analysis (0.72), resulting in a $130.00 price target, 25.0% upside from $104.00 current trading.</p>
         <div class="project-tags"><span class="tag">Excel Modeling</span><span class="tag">DCF</span><span class="tag">WACC</span><span class="tag">Equity Research</span></div>
-        <span class="project-more" aria-hidden="true">View details <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
-      </div>
-      <div class="project-card reveal reveal-delay-4" data-cat="strategy" data-id="nike" tabindex="0" role="button" aria-label="Nike Digital Transformation: show in the featured showcase">
-        <div class="project-shot" data-shot-pos="center"><img src="Assets/img/nike.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Screenshot of Nike Digital Transformation"><span class="project-chip">EY TechX</span></div>
-        <div class="project-icon"><svg class="i" aria-hidden="true"><use href="#i-footprints"/></svg></div>
+        <div class="project-shot" data-shot-pos="left-top" hidden><img src="Assets/img/equity-lnth.png" width="1600" height="898" loading="lazy" decoding="async" alt="Cover slide of the Lantheus (NASDAQ: LNTH) equity research report"></div>
+        <div class="project-icon" hidden><svg class="i" aria-hidden="true"><use href="#i-trending-up"/></svg></div>
+      </article>
+      <article class="project-card" data-cat="strategy" data-id="nike">
+        <span class="pc-initial" aria-hidden="true">N</span>
+        <div class="pc-top">
+          <div class="pc-index"><span class="pc-num">05</span><span class="pc-cat">Strategy</span></div>
+          <button type="button" class="pc-open" aria-haspopup="dialog" aria-label="View details: Nike Digital Transformation"><svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+        </div>
         <h3>Nike Digital Transformation</h3>
         <p class="project-meta">EY TechX Case Competition · Digital Strategy</p>
+        <span class="project-chip">EY TechX</span>
         <p>Led a three-person team in building a digital transformation strategy for Nike, whose stock fell from ~$170 to ~$90–100 as direct sales declined 14%. Diagnosed a fragmented digital ecosystem, benchmarked Nike against Adidas, Lululemon, and Apple, and proposed an AI-powered 'Nike Hub' with a three-point plan, an 18-month rollout, and a risk and change-management framework.</p>
         <div class="project-tags"><span class="tag">Tech Consulting</span><span class="tag">Digital Strategy</span><span class="tag">Competitive Analysis</span><span class="tag">AI Strategy</span></div>
-        <span class="project-more" aria-hidden="true">View details <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
-      </div>
-      <div class="project-card reveal reveal-delay-1" data-cat="strategy" data-id="brand" tabindex="0" role="button" aria-label="Brand Partnership Campaign: show in the featured showcase">
-        <div class="project-shot" data-shot-pos="center"><img src="Assets/img/edikted.png" width="773" height="786" loading="lazy" decoding="async" alt="Screenshot of Brand Partnership Campaign"><span class="project-chip">15,500+ views</span></div>
-        <div class="project-icon"><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg></div>
+        <div class="project-shot" data-shot-pos="center" hidden><img src="Assets/img/nike.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Screenshot of Nike Digital Transformation"></div>
+        <div class="project-icon" hidden><svg class="i" aria-hidden="true"><use href="#i-footprints"/></svg></div>
+      </article>
+      <article class="project-card" data-cat="strategy" data-id="brand">
+        <span class="pc-initial" aria-hidden="true">B</span>
+        <div class="pc-top">
+          <div class="pc-index"><span class="pc-num">06</span><span class="pc-cat">Strategy</span></div>
+          <button type="button" class="pc-open" aria-haspopup="dialog" aria-label="View details: Brand Partnership Campaign"><svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+        </div>
         <h3>Brand Partnership Campaign</h3>
         <p class="project-meta">Edikted · Social Media & Design</p>
+        <span class="project-chip">15,500+ views</span>
         <p>Paid brand partnership generating 15,500+ views and reaching 3,538 accounts for Binghamton and Brooklyn events. Led to repeat collaboration achieving 4,342 total views for the Brooklyn Warehouse Sale.</p>
         <div class="project-tags"><span class="tag">Adobe Suite</span><span class="tag">Canva</span><span class="tag">Brand Design</span><span class="tag">Social Media</span></div>
-        <span class="project-more" aria-hidden="true">View details <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
-      </div>
+        <div class="project-shot" data-shot-pos="center" hidden><img src="Assets/img/edikted.png" width="773" height="786" loading="lazy" decoding="async" alt="Screenshot of Brand Partnership Campaign"></div>
+        <div class="project-icon" hidden><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg></div>
+      </article>
     </div>
 
     <!-- Project case studies. Links: add data-github / data-demo / data-report on the matching .project-card
@@ -794,7 +818,7 @@
         </div>
       </div>
       <div class="conf-card reveal reveal-delay-3">
-        <button type="button" class="conf-img-wrap" data-shot-fit="contain" aria-label="View larger: Photo from Harvard WECode"><img src="Assets/img/wecode-photo-800.jpg" srcset="Assets/img/wecode-photo-800.jpg 800w, Assets/img/wecode-photo-1600.jpg 1600w" sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 420px" width="800" height="406" loading="lazy" decoding="async" data-full="Assets/img/wecode-photo-1600.jpg" alt="Photo from Harvard WECode" class="conf-img"><span class="conf-zoom" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg></span></button>
+        <button type="button" class="conf-img-wrap" data-shot-fit="wide" aria-label="View larger: Photo from Harvard WECode"><img src="Assets/img/wecode-photo-800.jpg" srcset="Assets/img/wecode-photo-800.jpg 800w, Assets/img/wecode-photo-1600.jpg 1600w" sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 420px" width="800" height="406" loading="lazy" decoding="async" data-full="Assets/img/wecode-photo-1600.jpg" alt="Photo from Harvard WECode" class="conf-img"><span class="conf-zoom" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg></span></button>
         <div class="conf-body">
           <div class="conf-icon-row"><div class="conf-icon"><svg class="i" aria-hidden="true"><use href="#i-graduation-cap"/></svg></div><div><h3>Harvard WECode</h3><p class="conf-loc">Boston, Massachusetts</p></div></div>
           <p>Attended Harvard's Women Engineers Code conference, the largest student-run tech conference for women in the US. Participated in diversity in engineering workshops and networked with global tech leaders.</p>
@@ -845,6 +869,22 @@
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- Outside of Work: a short ruled list (label left, one line right; stacked on phones). Not in the top nav: the nav
+     highlight and side dots count it as Education, the section it follows (navParent below); site search lists it. -->
+<section class="section outside-section" id="outside" aria-labelledby="outsideTitle">
+  <div class="container">
+    <div class="sec-head reveal">
+      <h2 class="section-title" id="outsideTitle">Outside of Work</h2>
+      <div class="sec-divider" aria-hidden="true"><svg viewBox="0 0 56 14" width="56" height="14" focusable="false"><path d="M4 8 16 5 28 8 40 5 52 8"/><circle cx="4" cy="8" r="1.3"/><circle cx="16" cy="5" r="1.5"/><circle cx="28" cy="8" r="2.4"/><circle cx="40" cy="5" r="1.5"/><circle cx="52" cy="8" r="1.3"/></svg></div>
+    </div>
+    <dl class="outside-list reveal reveal-delay-1">
+      <div class="outside-row"><dt>Weight training</dt><dd>I like weight training.</dd></div>
+      <div class="outside-row"><dt>Volunteering</dt><dd>I like volunteering.</dd></div>
+      <div class="outside-row"><dt>Movies</dt><dd>I like 2000s movies.</dd></div>
+    </dl>
   </div>
 </section>
 
@@ -1121,7 +1161,7 @@ window.addEventListener('scroll', () => {
 let lastScrollY = window.scrollY, qvTimer = null, qvMutedUntil = 0, qvCheckedAt = 0, qvCovered = false;
 const muteQuickView = () => { qvMutedUntil = performance.now() + 1500; };
 const QV_CONTENT = 'p, li, a, button, h1, h2, h3, h4, img, figure, .tag, .skill-tag, .value-card, .project-card, '
-  + '.exp-card, .skill-card, .conf-card, .edu-card, .highlight-box, .filter-tabs, .logo-row, .timeline-dot';
+  + '.xp-item, .xp-rail, .skill-card, .conf-card, .edu-card, .highlight-box, .filter-tabs, .logo-row, .xp-dot';
 function quickViewCovers() {
   // its footprint when shown: centred, 36px off the bottom (plus a little breathing room)
   const w = quickView.offsetWidth, h = quickView.offsetHeight, pad = 12;
@@ -1156,10 +1196,11 @@ function updateQuickView(st, docH) {
 
 
 // Active section for the header nav and side dots: the section crossing a reading line 30% down the screen. Sections
-// without their own nav entry count as the one they follow (Where I fit and Testimonials sit under About). At the very
+// without their own nav entry count as the one they follow (Where I fit and Testimonials sit under About, Outside of
+// Work under Education). At the very
 // bottom the last section wins, since a short Contact can never reach the line.
 const sideDots  = document.querySelectorAll('.side-dot');
-const navParent = { fit: 'about', testimonials: 'about' };
+const navParent = { fit: 'about', testimonials: 'about', outside: 'education' };
 const navSections = [...document.querySelectorAll('main section[id]')];
 let lineSection = 'hero', currentSection = null;
 function updateSideDots() {
@@ -1316,13 +1357,24 @@ function applyFilter(filter) {
     });
   });
 }
+// the pressed tab: .active for the style, aria-pressed for screen readers
+function setActiveTab(filter) {
+  document.querySelectorAll('.filter-tab').forEach(t => {
+    const on = t.dataset.filter === filter;
+    t.classList.toggle('active', on);
+    t.setAttribute('aria-pressed', String(on));
+  });
+}
+// show every project again (a skill highlight or a "Where I fit" link needs the full set)
+function showAllProjects() {
+  setActiveTab('all');
+  projectCards.forEach(c => { c.classList.remove('hidden'); finishReveal(c); });
+}
 document.querySelectorAll('.filter-tab').forEach(tab => {
   tab.addEventListener('click', () => {
-    document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
-    tab.classList.add('active');
+    setActiveTab(tab.dataset.filter);
     clearSkillHighlight();
     applyFilter(tab.dataset.filter);
-    syncShowcase();
   });
 });
 
@@ -1341,9 +1393,7 @@ function highlightSkill(chip) {
   activeSkill = chip;
   chip.classList.add('is-active');
   const ids = chip.dataset.projects.split(' ');
-  document.querySelectorAll('.filter-tab').forEach(t => t.classList.toggle('active', t.dataset.filter === 'all'));
-  projectCards.forEach(c => { c.classList.remove('hidden'); finishReveal(c); });
-  syncShowcase();
+  showAllProjects();
   projectCards.forEach(c => {
     const hit = ids.includes(c.dataset.id);
     c.classList.toggle('is-related', hit);
@@ -1468,7 +1518,6 @@ function stepProject(dir) {
   const shown = visibleProjects();
   if (shown.length < 2) return;
   renderProject(shown[(shown.indexOf(modal.lastCard) + dir + shown.length) % shown.length]);
-  featureProject(modal.lastCard, { dir, announce: false });   // the showcase behind follows along
   // the focused element can vanish with the old project (e.g. its "How I built it" or a link); keep focus in the modal
   if (!modal.contains(document.activeElement) || document.activeElement.closest('[hidden]')) modal.querySelector('.modal-close').focus({ preventScroll: true });
   modal.scrollTop = 0;
@@ -1481,9 +1530,14 @@ modal.addEventListener('keydown', e => {
   if (e.key === 'ArrowRight') stepProject(1);
 });
 modal.addEventListener('close', () => {
-  const back = modal.returnTo || modal.lastCard;   // a "Where I fit" link that opened the modal gets focus back instead of the card
+  // focus goes back to what opened it: a "Where I fit" link, or the card's arrow button (also after stepping to another project)
+  const back = modal.returnTo || (modal.lastCard && modal.lastCard.querySelector('.pc-open'));
+  const fromCard = !modal.returnTo;
   modal.returnTo = null;
-  if (back) back.focus({ preventScroll: true });
+  if (!back) return;
+  back.focus({ preventScroll: true });
+  // stepping in the modal can end on a card that is off screen: bring it into view
+  if (fromCard) back.closest('.project-card').scrollIntoView({ block: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' });
 });
 // "Where I fit" evidence links: a project link opens that project's modal (clearing any filter that hides it);
 // a section link scrolls under the fixed header and moves keyboard focus there
@@ -1493,10 +1547,8 @@ document.querySelectorAll('.fit-evidence a').forEach(a => a.addEventListener('cl
   const card = a.dataset.project && projectCards.find(c => c.dataset.id === a.dataset.project);
   if (card) {
     if (card.classList.contains('hidden')) {
-      document.querySelectorAll('.filter-tab').forEach(t => t.classList.toggle('active', t.dataset.filter === 'all'));
       clearSkillHighlight();
-      projectCards.forEach(c => { c.classList.remove('hidden'); finishReveal(c); });
-      syncShowcase();
+      showAllProjects();
     }
     openProject(card);
     modal.returnTo = a;
@@ -1520,114 +1572,20 @@ document.querySelectorAll('.fit-evidence a').forEach(a => a.addEventListener('cl
   projectCards.forEach(c => c.querySelectorAll('.tag').forEach(t => { t.dataset.tip = 'Used in ' + byTag.get(key(t)).join(' · '); }));
 })();
 
-// ── Project showcase: the block above the list features one project at a time, filled from its row. The arrows, the
-// dots and ←/→ (on the controls) step through the projects the filter shows, wrapping at both ends; clicking a row
-// features it; the image and "View details" open the modal, and stepping inside the modal keeps the showcase in step.
-const showcase = document.getElementById('projectShowcase'), showcaseStage = document.getElementById('showcaseStage');
-const scEl = name => document.getElementById('showcase' + name);
+// ── Project cards: the arrow button opens the project modal; so does a click anywhere else on the card, except on its
+// links or while text is being selected. Keyboard users reach the arrow button and the links, both real controls.
+// Closing the modal puts focus on the arrow button of the project it showed last (see the modal's close handler).
 const activeFilter = () => { const t = document.querySelector('.filter-tab.active'); return t ? t.dataset.filter : 'all'; };
 const inFilter = c => activeFilter() === 'all' || (c.dataset.cat || '').split(' ').includes(activeFilter());
-const showcaseList = () => projectCards.filter(inFilter);   // by the active tab, so it is right before the filter's fade ends
-let featured = null, showcaseRun = 0, dotsKey = '';
-function fillShowcase(card) {
-  const title = card.querySelector('h3').textContent, shot = card.querySelector('.project-shot'), img = shot.querySelector('img');
-  const big = scEl('Img'), chip = card.querySelector('.project-chip');
-  scEl('Shot').dataset.shotPos = shot.dataset.shotPos || 'top';
-  big.src = img.getAttribute('src'); big.alt = img.alt;
-  big.width = img.getAttribute('width'); big.height = img.getAttribute('height');
-  scEl('Chip').textContent = chip ? chip.textContent : '';
-  scEl('Chip').hidden = !chip;
-  scEl('Title').textContent = title;
-  scEl('Meta').textContent = card.querySelector('.project-meta').textContent;
-  scEl('Desc').textContent = card.querySelector('p:not(.project-meta)').textContent;
-  scEl('Tags').innerHTML = card.querySelector('.project-tags').innerHTML;
-  scEl('Shot').setAttribute('aria-label', `View details: ${title}`);
-  scEl('More').setAttribute('aria-label', `View details: ${title}`);
-}
-function updateShowcaseNav() {
-  const list = showcaseList(), pad = n => String(n).padStart(2, '0');
-  scEl('Count').innerHTML = `<strong>${pad(list.indexOf(featured) + 1)}</strong> / ${pad(list.length)}`;
-  scEl('Prev').hidden = scEl('Next').hidden = list.length < 2;
-  // the dots are rebuilt only when the set changes, so a focused dot keeps focus while it is pressed
-  const k = list.map(c => c.dataset.id).join(' ');
-  if (k !== dotsKey) {
-    dotsKey = k;
-    scEl('Dots').replaceChildren(...list.map(c => {
-      const b = document.createElement('button');
-      b.type = 'button'; b.className = 'showcase-dot'; b.dataset.id = c.dataset.id;
-      b.setAttribute('aria-label', c.querySelector('h3').textContent);
-      b.addEventListener('click', () => { const l = showcaseList(); featureProject(c, { dir: Math.sign(l.indexOf(c) - l.indexOf(featured)) }); });
-      return b;
-    }));
-  }
-  scEl('Dots').querySelectorAll('.showcase-dot').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id === (featured && featured.dataset.id))));
-}
-// Scroll the showcase into view when its top is off screen (or always, with force)
-function bringShowcaseIntoView(force) {
-  const top = showcase.getBoundingClientRect().top, navH = document.getElementById('header').offsetHeight;
-  if (force || top < navH || top > window.innerHeight * 0.6) scrollToSection(showcase, 24);
-}
-// dir: 1 slides the new project in from the right, -1 from the left
-function featureProject(card, { dir = 1, announce = true, scroll = false } = {}) {
-  if (!card) return;
-  if (scroll) bringShowcaseIntoView();
-  if (card === featured) { updateShowcaseNav(); return; }
-  const first = !featured;
-  featured = card;
-  projectCards.forEach(c => {
-    c.classList.toggle('is-active', c === card);
-    if (c === card) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current');
-  });
-  updateShowcaseNav();
-  if (announce) {
-    const list = showcaseList();
-    scEl('Live').textContent = `Featured project ${list.indexOf(card) + 1} of ${list.length}: ${card.querySelector('h3').textContent}`;
-  }
-  const run = ++showcaseRun, parts = [scEl('Shot'), showcaseStage.querySelector('.showcase-body')];
-  if (first || reduceMotion) { fillShowcase(card); return; }
-  // out: the stage slides away; in: image, then text, slide in from the other side (once the new image can paint)
-  const dx = (dir || 1) * 28;
-  [showcaseStage, ...parts].forEach(el => el.getAnimations().forEach(a => a.cancel()));
-  showcaseStage.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${-dx}px)` }],
-    { duration: 170, easing: 'ease-in', fill: 'forwards' }).finished
-    .then(() => {
-      if (run !== showcaseRun) return;
-      fillShowcase(card);
-      return Promise.race([scEl('Img').decode().catch(() => {}), new Promise(r => setTimeout(r, 350))]);
-    })
-    .then(() => {
-      if (run !== showcaseRun) return;
-      showcaseStage.getAnimations().forEach(a => a.cancel());
-      parts.forEach((el, i) => el.animate([{ opacity: 0, transform: `translateX(${dx}px)` }, { opacity: 1, transform: 'none' }],
-        { duration: 460, delay: i * 70, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' }));
-    })
-    .catch(() => {});   // a newer swap cancelled this one
-}
-function stepShowcase(dir) {
-  const list = showcaseList();
-  if (list.length < 2) return;
-  featureProject(list[(list.indexOf(featured) + dir + list.length) % list.length], { dir });
-}
-// After a filter or skill highlight changes the set: keep the featured project if it is still in it
-function syncShowcase() {
-  if (featured && inFilter(featured)) updateShowcaseNav();
-  else featureProject(showcaseList()[0], { dir: 1 });
-}
-scEl('Prev').addEventListener('click', () => stepShowcase(-1));
-scEl('Next').addEventListener('click', () => stepShowcase(1));
-showcase.addEventListener('keydown', e => {
-  if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && e.target.closest('.showcase-arrow, .showcase-dot')) {
-    e.preventDefault(); stepShowcase(e.key === 'ArrowLeft' ? -1 : 1);
-  }
-});
-[scEl('Shot'), scEl('More')].forEach(btn => btn.addEventListener('click', () => { openProject(featured); modal.returnTo = btn; }));
 projectCards.forEach(card => {
-  const pick = () => { const list = showcaseList(); featureProject(card, { dir: Math.sign(list.indexOf(card) - list.indexOf(featured)) || 1, scroll: true }); };
-  card.addEventListener('click', pick);
-  card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+  const btn = card.querySelector('.pc-open');
+  btn.addEventListener('click', () => openProject(card));
+  card.addEventListener('click', e => {
+    if (e.target.closest('a, button')) return;
+    if (String(window.getSelection && window.getSelection()).trim()) return;
+    openProject(card);
+  });
 });
-showcase.hidden = false;
-featureProject(projectCards[0], { announce: false });
 
 // ── Clamped text: project descriptions (5 lines) get a "Read more" cue, the card itself opens the full story;
 // conference write-ups (4 lines) get a "Read more" button that opens them in place. Re-measured on every resize.
@@ -1829,10 +1787,45 @@ const US_OUTLINE = '-122.8,49.0,-95.2,49.0,-94.8,49.4,-94.3,48.7,-91.6,48.1,-88.
 })();
 
 addLightboxGallery([document.querySelector('.about-shot')]);   // a single photo: caption from its data-lb-title / data-lb-desc
-addLightboxGallery([...document.querySelectorAll('.exp-photo')], btn => { const c = btn.closest('.exp-card'); return [tidy(c.querySelector('.exp-company')), tidy(c.querySelector('h3'))]; });
+addLightboxGallery([...document.querySelectorAll('#experience .exp-photo')], btn => { const c = btn.closest('.xp-item'); return [tidy(c.querySelector('.xp-org-name')), tidy(c.querySelector('.xp-role'))]; });
 
-// ── Experience timeline (the scroll-drawn line and node script is initTimeline in Assets/js/site.js)
-initTimeline(document.querySelector('#experience .timeline'));
+// ── Experience timeline. The role whose top has passed a reading line 40% down the screen is the active one (the first
+// role until then): it gets .is-active, earlier ones .is-past, and the line fills in brass down to its dot (--fill, in the
+// list's own CSS px, so the page's content zoom doesn't skew it). The sticky rail (desktop only, aria-hidden: it repeats
+// what the roles say) shows the active role's year, its place (01 / 05), a progress bar and its organization, from the
+// role's data-year / data-org. Dimming of the other roles and the rail are CSS (desktop only); with reduced motion the
+// states still change, only without transitions.
+(function experienceTimeline() {
+  const root = document.getElementById('xpTimeline');
+  if (!root) return;
+  const list = root.querySelector('.xp-list'), items = [...root.querySelectorAll('.xp-item')];
+  if (!items.length) return;
+  const $ = id => document.getElementById(id), pad = n => String(n).padStart(2, '0');
+  const year = $('xpYear'), index = $('xpIndex'), bar = $('xpBar'), org = $('xpOrg');
+  $('xpTotal').textContent = pad(items.length);
+  let active = -1, raf = 0;
+  const update = () => {
+    raf = 0;
+    const line = window.innerHeight * 0.4;
+    let i = 0;
+    items.forEach((it, k) => { if (it.getBoundingClientRect().top <= line) i = k; });
+    const lr = list.getBoundingClientRect(), z = lr.height / (list.offsetHeight || 1);   // screen px per CSS px
+    const d = items[i].querySelector('.xp-dot').getBoundingClientRect();
+    list.style.setProperty('--fill', Math.max(0, (d.top + d.height / 2 - lr.top) / z).toFixed(1) + 'px');
+    if (i === active) return;
+    active = i;
+    items.forEach((it, k) => { it.classList.toggle('is-active', k === i); it.classList.toggle('is-past', k < i); });
+    year.textContent = items[i].dataset.year;
+    index.textContent = pad(i + 1);
+    bar.style.transform = `scaleX(${(i + 1) / items.length})`;
+    org.textContent = items[i].dataset.org;
+  };
+  const queue = () => { if (!raf) raf = requestAnimationFrame(update); };
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  if ('ResizeObserver' in window) new ResizeObserver(queue).observe(list);   // photos and fonts loading move the dots
+  update();
+})();
 
 
 document.getElementById('copyEmail').addEventListener('click', async e => {
@@ -1853,17 +1846,21 @@ document.getElementById('modalLinks').addEventListener('click', async e => {
 
 // (the conference photos' scroll parallax lives in Assets/js/site.js)
 
+// ── Outside of Work has no header nav link, so search lists it with the sections (unshift: straight after them)
+Site.search.unshift(() => [{ group: 'Sections', label: 'Outside of Work', keywords: 'hobbies interests weight training volunteering movies',
+  run: () => { const el = document.getElementById('outside'); muteQuickView(); scrollToSection(el, 16); el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true }); } }]);
+
 // ── Search entries for this page (the palette itself lives in Assets/js/site.js): Impact case studies open /impact,
-// projects are featured in the showcase, events scroll to their card
+// projects scroll to their card (showing every project if a filter hides it), events scroll to their card
 Site.search.push(() => [
   ...impactSearchItems(id => { location.href = '/impact/#' + id; }),
   ...projectCards.map(c => ({
     group: 'Projects', label: c.querySelector('h3').textContent, hint: c.querySelector('.project-meta').textContent,
     run: () => {
-      if (!inFilter(c)) document.querySelector('.filter-tab[data-filter="all"]').click();
-      featureProject(c);
-      bringShowcaseIntoView(true);
-      scEl('More').focus({ preventScroll: true });
+      if (!inFilter(c) || c.classList.contains('is-dimmed')) { clearSkillHighlight(); showAllProjects(); }
+      muteQuickView();
+      scrollToSection(c, 24);
+      c.querySelector('.pc-open').focus({ preventScroll: true });
     },
   })),
   ...[...document.querySelectorAll('.conf-card')].map(c => ({
