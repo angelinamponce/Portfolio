@@ -1349,10 +1349,70 @@ header {
 .outside-row dt {
   font: 500 var(--fs-xs)/1.5 var(--font-mono); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--page-accent);
 }
-.outside-row dd { margin: 0; font-size: var(--fs-body-plus); line-height: 1.6; font-weight: 400; color: var(--page-ink-2); }
+.outside-row dd { margin: 0; min-width: 0; font-size: var(--fs-body-plus); line-height: 1.6; font-weight: 400; color: var(--page-ink-2); }
 .content-zoom .outside-row dd { font-size: calc(var(--fs-body-plus) / var(--content-scale)); }
+/* Weight training: the photo under the line, a fixed 4:3 frame with the site's thin photo outline */
+.outside-photo {
+  margin: var(--space-4) 0 0; max-width: 340px; aspect-ratio: 4 / 3; overflow: hidden;
+  border-radius: var(--radius-md); border: 1px solid var(--img-line); background: var(--green-800);
+}
+.outside-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.outside-photo.is-missing { display: none; }
+/* Volunteering: the whole row links to /impact (the link's ::after covers the row); gold on hover and focus */
+.outside-row--link { position: relative; transition: background-color 0.25s ease; }
+.outside-link { color: inherit; transition: color 0.25s ease; }
+.outside-link::after { content: ''; position: absolute; inset: 0; }
+.outside-arrow { display: inline-block; margin-left: var(--space-1); color: var(--page-accent); transition: transform 0.25s ease; }
+.outside-row--link:hover, .outside-row--link:focus-within { background: rgba(var(--rgb-brass), 0.06); }
+.outside-row--link:hover .outside-link, .outside-link:focus-visible { color: var(--page-accent); }
+.outside-row--link:hover .outside-arrow, .outside-link:focus-visible .outside-arrow { transform: translateX(4px); }
+.outside-link:focus-visible { outline: none; }
+.outside-row--link:has(.outside-link:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+/* Movies: a sideways row of posters that snaps each card to its start; titles in the label style under each poster */
+.movie-carousel { margin-top: var(--space-5); }
+.movie-track {
+  display: flex; gap: var(--space-4); margin: 0; padding: 0 0 var(--space-3); list-style: none;
+  overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+  scrollbar-width: thin; scrollbar-color: var(--page-line-strong) transparent;
+}
+.movie-track::-webkit-scrollbar { height: 4px; }
+.movie-track::-webkit-scrollbar-thumb { background: var(--page-line-strong); border-radius: 2px; }
+.movie-track:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; border-radius: var(--radius-sm); }
+.movie-track.is-dragging { scroll-snap-type: none; cursor: grabbing; user-select: none; }
+.movie-card { flex: 0 0 150px; scroll-snap-align: start; min-width: 0; }
+.movie-poster {
+  position: relative; aspect-ratio: 2 / 3; overflow: hidden; border-radius: var(--radius-sm);
+  border: 1px solid var(--rule); background: linear-gradient(160deg, var(--green-800), var(--forest));
+}
+.movie-poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; }
+/* the thin gold inner frame sits above the poster image as well as the placeholder */
+.movie-poster::after { content: ''; position: absolute; inset: 7px; z-index: 1; pointer-events: none; border: 1px solid rgba(var(--rgb-brass-hi), 0.35); border-radius: 4px; }
+.movie-poster.is-missing img { display: none; }
+/* the placeholder card under each poster (seen when its image is missing): the title in the serif, cream, inside a
+   thin gold inner frame */
+.movie-ph {
+  position: absolute; inset: 0; display: grid; place-items: center; padding: var(--space-4); text-align: center;
+  font-family: var(--font-display); font-weight: 600; font-size: 17px; line-height: 1.2; color: var(--cream);
+}
+.movie-title {
+  margin-top: var(--space-2);
+  font: 500 var(--fs-xs)/1.4 var(--font-mono); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--page-accent);
+}
+.movie-nav { display: flex; justify-content: flex-end; gap: var(--space-2); margin-top: var(--space-2); }
+.movie-btn {
+  display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0; cursor: pointer;
+  border-radius: var(--radius-round); border: 1px solid var(--page-line-strong); background: transparent; color: var(--page-ink);
+  transition: border-color 0.25s ease, color 0.25s ease, opacity 0.25s ease;
+}
+.movie-btn .i { width: 16px; height: 16px; }
+.movie-btn:hover:not(:disabled), .movie-btn:focus-visible { border-color: var(--brass); color: var(--page-accent); }
+.movie-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.movie-btn:disabled { opacity: 0.35; cursor: default; }
+@media (max-width: 768px) { .movie-nav { display: none; } }   /* phones and tablets swipe */
 @media (max-width: 640px) {
   .outside-row { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-1); }
+  .outside-photo { max-width: none; }
+  .movie-card { flex-basis: calc((100% - var(--space-4)) / 1.5); }   /* about one and a half cards, so it reads as swipeable */
 }
 
 .filter-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-top: var(--space-10); margin-bottom: var(--space-14); }

@@ -63,3 +63,13 @@ originals stay as they are (the Leadership list still uses some of them).
 
 Pixels were reassigned by nearest colour (dark ink vs. the brand colours kept). These are stand-ins, not official
 reversed logos; replace any of them with the brand's own dark-background file under the same name.
+
+## Harvest Time Church (Impact strip)
+
+Added 2026-12-28 from the logo file supplied by the site owner (harvesttimechurch-trim.png, original kept in
+source-assets/impact-logos/).
+
+| File | Made from | Change |
+|---|---|---|
+| harvest-time-church-on-light.png | harvesttimechurch-trim.png (359×286) | Resized to 400×318; no other change |
+| harvest-time-church-on-dark.png | harvest-time-church-on-light.png | Navy #263748 ink → #EFEBE1 by nearest colour (alpha kept); both teals kept |
