@@ -1363,9 +1363,70 @@ header {
 .outside-link { color: inherit; transition: color 0.25s ease; }
 .outside-link::after { content: ''; position: absolute; inset: 0; }
 .outside-arrow { display: inline-block; margin-left: var(--space-1); color: var(--page-accent); transition: transform 0.25s ease; }
+/* the exercise row's runner: an original solid silhouette of a woman jogging in profile (forward lean, ponytail
+   streaming back in tapered strands, one open hand up by the face and the other arm swinging back, knee lifted in front,
+   back foot lifted behind), in the arrow's gold. The ponytail is one continuous shape that sways about its tie with the stride. 1.8em tall and centred on the text; negative block margins let it count
+   as 1.3em in its line, so the line never grows. Fixed size, overflow visible so swinging limbs never clip or move the
+   text. Head, ponytail, torso, upper and lower arms, upper and lower legs are separate shapes, each nested at its
+   joint (shoulder, elbow, hip, knee) and turning about it; the far limbs run half a stride behind. One easy jogging
+   stride is --run. Static mid-stride with reduced motion; paused off screen (.is-running, set by an IntersectionObserver). */
+.outside-runner {
+  --run: 0.76s;
+  width: 1.44em; height: 1.8em; margin: -0.25em 0 -0.25em var(--space-1); vertical-align: -0.35em; overflow: visible;
+  color: var(--page-accent); fill: currentColor;
+}
+.outside-runner .run-far { opacity: 0.55; }
+.outside-runner .run-near .run-thigh { transform: rotate(-62deg); }   /* the static pose: knee lifted in front ... */
+.outside-runner .run-near .run-shin  { transform: rotate(82deg); }
+.outside-runner .run-far  .run-thigh { transform: rotate(28deg); }    /* ... the other leg behind, foot lifted */
+.outside-runner .run-far  .run-shin  { transform: rotate(58deg); }
+.outside-runner .run-near .run-upper { transform: rotate(42deg); }    /* one arm swinging back ... */
+.outside-runner .run-near .run-fore  { transform: rotate(-100deg); }
+.outside-runner .run-far  .run-upper { transform: rotate(-52deg); }   /* ... one bent up, open hand by the face */
+.outside-runner .run-far  .run-fore  { transform: rotate(-118deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .outside-runner .run-thigh { animation: runThigh var(--run) linear infinite; }
+  .outside-runner .run-shin  { animation: runShin var(--run) linear infinite; }
+  .outside-runner .run-upper { animation: runArm var(--run) ease-in-out infinite; }
+  .outside-runner .run-fore  { animation: runFore var(--run) ease-in-out infinite; }
+  .outside-runner .run-far :is(.run-thigh, .run-shin, .run-upper, .run-fore) { animation-delay: calc(var(--run) / -2); }
+  .outside-runner .run-body { animation: runBounce calc(var(--run) / 2) ease-in-out infinite; }
+  .outside-runner .run-tail { animation: runTail calc(var(--run) / 2) ease-in-out infinite; animation-delay: calc(var(--run) / -8); }   /* a beat behind the bounce */
+  .outside-runner:not(.is-running) * { animation-play-state: paused; }
+}
+@keyframes runThigh { 0% { transform: rotate(-62deg); } 25% { transform: rotate(-18deg); } 50% { transform: rotate(28deg); } 64% { transform: rotate(26deg); } 82% { transform: rotate(-22deg); } 100% { transform: rotate(-62deg); } }
+@keyframes runShin  { 0% { transform: rotate(82deg); } 25% { transform: rotate(18deg); } 50% { transform: rotate(40deg); } 64% { transform: rotate(78deg); } 82% { transform: rotate(108deg); } 100% { transform: rotate(82deg); } }
+@keyframes runArm   { 0%, 100% { transform: rotate(42deg); } 50% { transform: rotate(-52deg); } }
+@keyframes runFore  { 0%, 100% { transform: rotate(-100deg); } 50% { transform: rotate(-118deg); } }
+@keyframes runBounce { 0%, 100% { transform: translateY(-0.5px); } 50% { transform: translateY(0.45px); } }
+@keyframes runTail { 0%, 100% { transform: rotate(-7deg) skewY(4deg) scaleY(1.06); } 50% { transform: rotate(6deg) skewY(-5deg) scaleY(0.92); } }
+.outside-keep { white-space: nowrap; }
 .outside-row--link:hover, .outside-row--link:focus-within { background: rgba(var(--rgb-brass), 0.06); }
 .outside-row--link:hover .outside-link, .outside-link:focus-visible { color: var(--page-accent); }
 .outside-row--link:hover .outside-arrow, .outside-link:focus-visible .outside-arrow { transform: translateX(4px); }
+/* the volunteering row's icon: one person on the top step pulling another up by the hand (an original drawing), in the
+   arrow's gold and line weight, 1.5em tall and centred on the text (it fits the 1.6 line height, so the line never
+   grows). Over a 2s loop the helper leans back about her feet and the climber is lifted up and forward by exactly the
+   distance her hand travels, so their hands stay joined; they hold, then ease back. The arrow nudges every 1.5s. On hover
+   or focus both speed up and the steps brighten. Static with reduced motion, where the arrow keeps its hover shift. */
+.outside-helpup {
+  width: 2em; height: 1.5em; margin-left: var(--space-1); vertical-align: -0.45em; overflow: visible;
+  color: var(--page-accent); fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+}
+.outside-helpup .pu-head { fill: currentColor; stroke: none; }
+.outside-helpup .pu-steps { stroke-width: 1.4; opacity: 0.7; transition: opacity 0.25s ease; }
+.outside-helpup .pu-helper { transform-box: view-box; transform-origin: 26.2px 12.5px; }   /* her feet */
+.outside-row--link:hover .pu-steps, .outside-link:focus-visible .pu-steps { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .outside-helpup .pu-helper { animation: puLean 2s ease-in-out infinite; }
+  .outside-helpup .pu-climber { animation: puLift 2s ease-in-out infinite; }
+  .outside-arrow { animation: arrowNudge 1.5s ease-in-out infinite; }
+  .outside-row--link:hover :is(.pu-helper, .pu-climber), .outside-link:focus-visible :is(.pu-helper, .pu-climber) { animation-duration: 1s; }
+  .outside-row--link:hover .outside-arrow, .outside-link:focus-visible .outside-arrow { animation-duration: 0.6s; }
+}
+@keyframes puLean { 0%, 100% { transform: rotate(0); } 45%, 65% { transform: rotate(12deg); } }
+@keyframes puLift { 0%, 100% { transform: translate(0, 0); } 45%, 65% { transform: translate(1.02px, -1.32px); } }
+@keyframes arrowNudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
 .outside-link:focus-visible { outline: none; }
 .outside-row--link:has(.outside-link:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
 /* Movies: a sideways row of posters that snaps each card to its start; titles in the label style under each poster */
@@ -1388,6 +1449,61 @@ header {
 /* the thin gold inner frame sits above the poster image as well as the placeholder */
 .movie-poster::after { content: ''; position: absolute; inset: 7px; z-index: 1; pointer-events: none; border: 1px solid rgba(var(--rgb-brass-hi), 0.35); border-radius: 4px; }
 .movie-poster.is-missing img { display: none; }
+/* a poster that is not 2:3 (Meet the Robinsons, a square still): shown whole, never cropped, on its own dark edge colours */
+.movie-poster--fit img { object-fit: contain; object-position: center; background: linear-gradient(#1d0902, #2d1808); }
+.movie-poster--fit { background: linear-gradient(#1d0902, #2d1808); }   /* its own dark edges, behind the image too */
+.movie-poster--fit:not(.is-missing) .movie-ph { visibility: hidden; }  /* the title card only when the image is missing */
+/* the image and its fireworks canvas, as one piece (the spring-up entrance moves this, inside the card's frame) */
+.movie-spring { position: absolute; inset: 0; display: block; }
+/* its waving-flags canvas and, above it, its fireworks canvas: over the image, under the gold frame, and never in
+   the way of clicks, drags or swipes */
+.movie-fx, .movie-flags { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.movie-poster.is-missing :is(.movie-fx, .movie-flags) { display: none; }
+@media (prefers-reduced-motion: reduce) { .movie-fx, .movie-flags { display: none; } }   /* the poster, still */
+/* Avatar: Appa floats over the sky he was cut from, faint clouds drift between the two, the treetops stay in front.
+   Every layer is the poster's own size and fit, so they line up with it exactly; the card's overflow clips the clouds. */
+.av-scene { position: absolute; inset: 0; display: block; pointer-events: none; opacity: 0; transition: opacity 0.4s ease; }
+.av-scene.is-live { opacity: 1; }
+.av-clouds { position: absolute; left: 0; width: 200%; background-repeat: repeat-x; background-size: 50% 100%; }
+.av-clouds--far  { top: 19%; height: 34%; opacity: 0.56; background-image: url(../../public/images/outside-of-work/movies/avatar-layers/clouds-far.webp); }
+.av-clouds--near { top: 47%; height: 26%; opacity: 0.66; background-image: url(../../public/images/outside-of-work/movies/avatar-layers/clouds-near.webp); }
+.av-appa { transform-origin: 100% 50%; }   /* pivots at the tail, which runs off the card's right edge */
+.movie-poster.is-missing .av-scene { display: none; }
+@media (prefers-reduced-motion: reduce) { .av-scene { display: none; } }   /* the original poster, still */
+@media (prefers-reduced-motion: no-preference) {
+  .av-appa { animation: avFloat 5s linear infinite; will-change: transform; }
+  .av-clouds { will-change: transform; }
+  .av-clouds--far  { animation: avDrift 79s linear infinite; }
+  .av-clouds--near { animation: avDrift 46s linear infinite; }
+  .av-scene:not(.is-running) :is(.av-appa, .av-clouds) { animation-play-state: paused; }
+}
+@keyframes avFloat {   /* 8px rise and fall, 4px drift (always right of where he was cut, so the tail stays at the edge), 1.5° of tilt */
+  0% { transform: translate(3.93px, -0.00px) rotate(0.00deg); }
+  8.33% { transform: translate(4.60px, -0.54px) rotate(0.37deg); }
+  16.67% { transform: translate(4.79px, -2.00px) rotate(0.65deg); }
+  25% { transform: translate(4.45px, -4.00px) rotate(0.75deg); }
+  33.33% { transform: translate(3.66px, -6.00px) rotate(0.65deg); }
+  41.67% { transform: translate(2.65px, -7.46px) rotate(0.37deg); }
+  50% { transform: translate(1.67px, -8.00px) rotate(0.00deg); }
+  58.33% { transform: translate(1.00px, -7.46px) rotate(-0.38deg); }
+  66.67% { transform: translate(0.81px, -6.00px) rotate(-0.65deg); }
+  75% { transform: translate(1.15px, -4.00px) rotate(-0.75deg); }
+  83.33% { transform: translate(1.94px, -2.00px) rotate(-0.65deg); }
+  91.67% { transform: translate(2.95px, -0.54px) rotate(-0.38deg); }
+  100% { transform: translate(3.93px, -0.00px) rotate(-0.00deg); }
+}
+}
+@keyframes avDrift { from { transform: translateX(0); } to { transform: translateX(-50%); } }   /* one tile: the texture repeats seamlessly */
+@media (prefers-reduced-motion: no-preference) {
+  .movie-spring.is-waiting { opacity: 0; transform: translateY(22%); }
+  .movie-spring.is-sprung { animation: posterSpring 0.95s linear both; }
+}
+/* a gentle spring: rises, overshoots a little, settles (the keyframes sample a damped spring, so the easing is linear) */
+@keyframes posterSpring {
+  0% { opacity: 0; transform: translateY(22%); } 12% { opacity: 1; transform: translateY(11%); } 26% { transform: translateY(1.5%); }
+  38% { transform: translateY(-2.6%); } 52% { transform: translateY(-1.6%); } 66% { transform: translateY(0.4%); }
+  80% { transform: translateY(0.5%); } 90% { transform: translateY(0.1%); } 100% { opacity: 1; transform: translateY(0); }
+}
 /* the placeholder card under each poster (seen when its image is missing): the title in the serif, cream, inside a
    thin gold inner frame */
 .movie-ph {
